@@ -1,0 +1,112 @@
+% =====================================================================
+%  main.tex — Documento principal
+%  Artículo: El teorema de aproximación universal de Cybenko
+%  Revista: SahuarUS (Universidad de Sonora) — número especial
+%
+%  Este archivo solo arma el documento: los textos viven en secciones/.
+%  No escribir contenido aquí; editar el archivo de cada sección.
+% =====================================================================
+\documentclass[12pt,letterpaper,oneside]{book}
+
+% showyourwork: enlaza cada figura con el código que la genera.
+% No borrar ni mover: debe ir antes de estilo/paquetes.
+\usepackage{showyourwork}
+\input{estilo/paquetes}
+
+% --- Encabezado de páginas interiores (lo pide la plantilla) ---------
+\newcommand{\encabezadotitulo}{El teorema de Cybenko}
+\newcommand{\encabezadoautores}{Peña, González y Díaz Infante}
+
+\input{estilo/sahuarus}
+\input{estilo/teoremas}
+\input{estilo/macros}
+
+\begin{document}
+\renewcommand{\chaptername}{}
+\chapter*{}
+
+% --- Título y autores ------------------------------------------------
+% TODO: confirmar título y afiliación completa en Cinvestav.
+\begin{center}
+	\LARGE{Un fundamento esencial para Machine Learning: El teorema de aproximación universal de Cybenko}
+	\linebreak
+	\linebreak
+	\small{\textbf{David Peña\textsuperscript{1}\corresp,
+			David González\textsuperscript{2} y
+			Saúl Díaz Infante\textsuperscript{1}}
+		\linebreak
+		\textsuperscript{1}Universidad de Sonora
+		\linebreak
+		\textsuperscript{2}Cinvestav}
+\end{center}
+
+\notaautores{%
+	\datosautor{David Peña}{penaperaltadavid@gmail.com}{0009-0009-5264-2949}
+	\datosautor{David González}{david.glzsnz@gmail.com}{0000-0003-0944-2844}
+	\datosautor{Saúl Díaz Infante}{saul.diazinfante@unison.mx}{0000-0001-9559-1293}
+	\textsuperscript{*}Autor de correspondencia.}
+
+\input{secciones/00-resumen}
+
+% --- Datos editoriales (los llena la revista) -------------------------
+\begin{flushleft}
+	\scriptsize{\textbf{DOI:} }\\
+	\scriptsize{\textbf{Recibido:} }\\
+	\scriptsize{\textbf{Aceptado:} }
+\end{flushleft}
+
+% --- Cuerpo ------------------------------------------------------------
+\section{Introducción}\label{sec:introduccion}
+\input{secciones/01-introduccion}
+
+\section{Revisión de literatura}\label{sec:literatura}
+\input{secciones/02-revision-literatura}
+
+\section{Contexto: redes neuronales}\label{sec:contexto}
+\subsection{Motivación}\label{sec:motivacion}
+\input{secciones/03-contexto/motivacion}
+% \input{secciones/03-contexto/problema-aprendizaje}
+\subsection{Notación}\label{sec:notacion}
+\input{secciones/03-contexto/notacion}
+\subsection{Construcción}\label{sec:construccion}
+\input{secciones/03-contexto/construccion}
+\subsection{Principales retos}\label{sec:retos}
+\input{secciones/03-contexto/retos}
+\subsection{Un ejemplo de juguete}\label{sec:ejemplo-juguete}
+\input{secciones/03-contexto/ejemplo-juguete}
+
+\section{El teorema de Cybenko}\label{sec:cybenko}
+\subsection{Resultados preliminares}\label{sec:preliminares}
+\input{secciones/04-cybenko/preliminares}
+\subsection{Demostración}\label{sec:demostracion}
+\input{secciones/04-cybenko/demostracion}
+
+\section{Ejemplo ilustrativo}\label{sec:ejemplo}
+\input{secciones/05-ejemplo-simulacion}
+
+\section{Conclusiones y discusión}\label{sec:conclusiones}
+\input{secciones/06-conclusiones}
+
+% --- Agradecimientos -----------------------------------------------------
+\section*{Agradecimientos}
+\todo{[SDI] Agradecimientos y financiamiento.}
+
+% --- Referencias -----------------------------------------------------------
+\vspace*{0.75cm}
+\renewcommand{\bibname}{\Large{Referencias}}
+\bibliographystyle{bibliografia/Sahuarus_IEEEtranS}
+\begingroup
+\let\clearpage\relax
+\bibliography{bibliografia/referencias}
+\endgroup
+
+\begin{flushleft}
+	\scriptsize{\textbf{Cómo citar este artículo:} }
+\end{flushleft}
+
+% --- Apéndices (opcional) ------------------------------------------------
+% \appendix
+% \section{Resultados auxiliares}\label{sec:apendice-auxiliares}
+% \input{secciones/apendices/resultados-auxiliares}
+
+\end{document}

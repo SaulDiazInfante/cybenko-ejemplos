@@ -1,0 +1,59 @@
+% =====================================================================
+%  secciones/02-revision-literatura.tex
+%  Responsable: Saúl Díaz Infante y David Peña
+% =====================================================================
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    El Deep Learning es una área dentro lo conocido como aprendizaje automático. 
+Sus bases se localizan a partir de los años 40. En 1943 se publicó el trabajo de McCulloch y Pitts
+\cite{McCulloch1943}. Trabajo donde se muestra que la actividad nerviosa, 
+eventos neuronales y sus relaciones podían expresarse mediante lógica proposicional.
+Al punto que para una expresión lógica dada, bajo ciertas suposiciones, podrías 
+encontrar una red que la representaba. Siendo esté trabajo el precursor del 
+uso de neuronas dentro del lenguaje matemático.
+
+    Con la semilla plantada. Avanzamos a 1958 cuando se publicó el trabajo de McCulloch y Pitts
+\cite{Rosenblatt1958}. En su trabajo presentó un modelo neuronal teórico denominado 
+Perceptron. El cual buscaba mostrar procesos del cerebro (como retener y procesar 
+información) mediante unidades tipo <<A>>, lo que en términos más recientes sería una 
+red neuronal de una capa.
+
+    En 1986 se publicó \cite{Rumelhart1986} abordando una de las 
+problemáticas actuales del Deep Learning, el entrenamiento. El trabajo explica el 
+uso de capas <<ocultas>> entre la entrada y salida de datos para ajustar las 
+relaciones entre las neuronas, lo que hoy conocemos como entrenar la red neuronal. 
+Además, se introducen ideas que hoy conocemos como funciones de activación y 
+funciones de pérdida.
+
+    Otro de los problemas conocidos es la gestión de recursos. A medida que las 
+redes neuronales se vuelven más extensas (numero de neuronas, capas) requieren 
+más recurso computacional. El problema fue abordado desde los 2000 con el uso de las 
+GPU (Graphic Proccessing Units). Dispositivos creados para usarse en los videojuegos 
+ahora representan una herramienta en las redes neuronales. Un ejemplo se presentó en 
+ImageNet, un concurso de clasificación de imágenes. Krizhevsky, Sutskever y Hinton \cite{Krizhevsky2012} 
+presentaron una red neuronal convolucional. Que usó algoritmos eficientes para GPU y
+fue capaz de obtener los mejores lugares.
+
+    En 2017 se presentó una variante de la red convolucional, la red <<transformer>>. 
+Vaswani et al. \cite{Vaswani2017} revisaron el problema en el procesamiento y 
+transformación de una secuencias de datos (A <<sequence transduction model>>). El 
+problema era abordado mediante redes recurrentes o convolucionales con un paso 
+intermedio para convertir los datos de entrada en algo manejable para la red 
+neuronal (Encoder) y al final para interpretar los resultados (Decoder). El trabajo 
+\cite{Vaswani2017} presentó la red transformer. Un sistema Encoder/Decoder que 
+usa mecanismos de atención para modelar dependencia sin importar el tamaño de la 
+secuencia. Siendo probado en maquinas de traducción Ingles-Alemán y Ingles-Francés 
+mostró ser mejor que los modelos de su tiempo.
+
+    El Deep Learning es una área que centra sus esfuerzos en la resolución de 
+problemas. Gran parte de los conceptos que se vieron en trabajos pasados siguen 
+vigentes bajo otra denominación. Como ejemplo reciente están las redes transformer. 
+Está comenzó como una herramienta para la traducción de textos y actualmente es 
+la base de herramientas como ChatGPT. Actualmente, el 
+Deep Learning posee muchas aplicaciones practicas: Las maquinas de 
+traducción mencionadas anteriormente, resolver ecuaciones complejas (optimización, 
+ecuaciones diferenciales), diseñar trayectorias optimas, entre otras más. Definiendo 
+al Deep Learning con el paso del tiempo en una alternativa valida para resolver 
+problemas complejos.

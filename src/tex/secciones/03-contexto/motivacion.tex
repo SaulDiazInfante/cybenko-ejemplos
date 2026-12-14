@@ -1,0 +1,42 @@
+% =====================================================================
+%  secciones/03-contexto/motivacion.tex
+%  Responsable: David Peña
+% =====================================================================
+
+Hoy en dia las redes neuronales son vistas resolviendo distintos problemas.
+En esta ocasión usaremos como ejemplo un problema clásico de clasificiación
+de imagenes. El conjunto de datos MNIST.
+
+El conjunto de datos MNIST (Modified National Institute of Standards
+and Technology database) es un conjunto de imagenes de digitos (numéros
+entre 0 y 9) en blanco y negro escritos a mano de tamaño $28\times28$
+pixeles. Fue construido en 1994 por la oficina del Censo de los Estados
+Unidos por el intéres de automatizar la digitalización de formatos
+censales.
+
+El problema es sencillo, reconocer el digito escrito en la imagen.
+Sin embargo, usando métodos convencionales es problemático. Una imagen
+de MNIST puede verse como una matriz de $28$ renglones y 28 columnas
+donde cada componente es el color del pixel, 1 si es blanco, 0 si
+es negro. Entonces nuestro algoritmo debe procesar una matriz de 784
+componentes e identificar el digito escrito en 70,000 imagenes distintas,
+donde los digitos pueden deformarse ligeramente y/o haber digitos
+diferentes pero similares bajo la vista (Por ejemplo, el 8 y el 3
+escritos a mano).
+
+La forma estándar de resolver MNIST con redes neuronales, o con aprendizaje
+supervisado, parte de dividir las imagenes en dos conjuntos de datos.
+Los datos de entrenamiento, un conjunto que usará la red neuronal
+para <<aprender>> a identificar los numéros y los datos de validación,
+el conjunto que se usará para evaluar su aprendizaje.
+
+El conjunto de datos MNIST fue construido de forma artificial. Sin
+embargo, fue resultado de resolver un problema real como la digitalización
+de documentos escritos a mano. Actualmente es el conjunto de datos
+introductorio en las redes neuronales dedicadas al procesamiento de
+imágenes.
+
+En los siguientes apartados aterrizaremos conceptos como datos de
+entrenamiento, de validación y el concepto de <<aprender>> en una
+red neuronal. 
+

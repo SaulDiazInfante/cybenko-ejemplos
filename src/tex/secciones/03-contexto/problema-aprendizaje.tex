@@ -1,0 +1,30 @@
+% =====================================================================
+%  secciones/03-contexto/problema-aprendizaje.tex
+%  Responsable: David Peña
+% =====================================================================
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    El área de Deep Learning responde al siguiente problema. Considere un 
+conjunto de observaciones $\left\{\left(x_m,y_m\right)\right\}_{m=1}^M$ y 
+queremos encontrar un modelo $\mathfrak{m}$ que relacione los datos de salida 
+$\left\{y_m\right\}_{m=1}^M$ con datos de entrada $\left\{x_m\right\}_{m=1}^M$. 
+En general el modelo $\mathfrak{m}$ es una función de la forma 
+$$
+    \mathfrak{m}:\mathcal{X}\times \Theta \to \mathcal{Y}.
+$$
+    Entonces, debemos encontrar una colección de parámetros $\theta^*\in \Theta$ 
+tal que $\mathfrak{m}(x_m;\theta)$ nos de la mejor información posible de 
+$y_m$. 
+
+    Representando el problema con lenguaje más preciso. Debemos encontrar el 
+conjunto de parámetros $\theta^*\in \Theta$ tal que minimice la función de pérdida
+$$
+    \Lambda(\theta)= \dfrac{1}{M}\sum_{m=1}^M\ell_{y_m}(\mathfrak{m}(x_m;\theta)).
+$$
+Lo anterior se puede resumir en una sola ecuación usando el concepto de 
+argumento mínimo ($\arg\min$)
+\begin{equation}
+    \label{eq:DLObjective}
+     \theta^* = \arg \min_{\theta'\in\Theta}\Lambda(\theta')
+\end{equation}

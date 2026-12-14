@@ -1,5 +1,29 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
 .DS_Store
+
+# Snakemake y showyourwork (temporales)
+**/.snakemake
+**/.showyourwork*
+
+# Salidas de showyourwork (se regeneran)
+/*.pdf
+report.html
+arxiv.tar.gz
+src/tex/figures/*
+!src/tex/figures/.gitignore
+
+# Auxiliares de LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.tdo

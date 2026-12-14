@@ -1,0 +1,33 @@
+% =====================================================================
+%  macros.tex — Notación común del artículo (contrato de notación)
+%  Responsable: David Peña. Cualquier cambio se acuerda con el equipo.
+% =====================================================================
+
+% --- Conjuntos numéricos -------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+% --- Operadores ----------------------------------------------------
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\DEF}{\stackrel{\text{def}}{=}}
+
+% --- Aprendizaje (secciones 2-3) -----------------------------------
+\newcommand{\VECTOR}[1]{\mathbf{#1}}
+\newcommand{\REAL}{\mathbb{R}}            % equivalente a \R (heredado)
+\newcommand{\DATASET}{\mathcal{D}}
+\newcommand{\TRAINSET}{\mathcal{D}_{\text{train}}}
+\newcommand{\TESTSET}{\mathcal{D}_{\text{test}}}
+
+% --- Aproximación universal (sección 4) ----------------------------
+\newcommand{\In}{I_n}                                  % cubo [0,1]^n
+\newcommand{\Cn}{C(\In)}                               % continuas en I_n
+\newcommand{\Mn}{M(\In)}                               % medidas de Borel con signo
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\normsup}[1]{\norm{#1}_{\infty}}
+% Red de una capa oculta: \red{x} = \sum_{j=1}^N \alpha_j \sigma(w_j^T x + \theta_j)
+\newcommand{\red}[1]{G(#1)}

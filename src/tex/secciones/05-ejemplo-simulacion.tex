@@ -1,0 +1,29 @@
+% =====================================================================
+%  secciones/05-ejemplo-simulacion.tex — Ejemplo ilustrativo
+%  Responsables: Saúl Díaz Infante y David Peña
+%  Acuerdo (reunión 10-dic):
+%   - Función de R^2 a R, rugosa / no diferenciable (p. ej. trayectoria de
+%     un proceso estocástico 2D) o datos reales de un problema relevante
+%     para México. Pendiente elegir.
+%   - Sin código en el artículo: describir la función, la topología de la
+%     red y cómo se construye la arquitectura; visualizaciones.
+%   - El código vive en un repositorio aparte, citado en nota al pie.
+%  Figuras: guardar en figuras/ como PDF, p. ej. figuras/ejemplo-superficie.pdf
+% =====================================================================
+
+\todo{[SDI/DP] Elegir ejemplo y redactar.}
+
+% --- Figura generada por código (showyourwork) -----------------------
+% Provisional: ejemplo del tamaño final SIR para probar el flujo.
+% El archivo figures/sir-superficies.pdf lo genera src/scripts/ejemplo_sir.py
+% en el repositorio cybenko-ejemplos; no subirlo a mano a Overleaf.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=\linewidth]{sir-superficies.pdf}
+	\caption{Tamaño final $z(R_0,p)$ de una epidemia SIR con vacunación:
+		solución exacta (izquierda), red de Cybenko con $N=512$ neuronas
+		(centro) y error absoluto (derecha). La línea discontinua marca el
+		umbral de inmunidad de rebaño $R_0(1-p)=1$.}
+	\label{fig:sir-superficies}
+	\script{ejemplo_sir.py}
+\end{figure}

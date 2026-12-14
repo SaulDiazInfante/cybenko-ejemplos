@@ -1,0 +1,236 @@
+% =====================================================================
+%  secciones/03-contexto/notacion.tex
+%  Responsable: David Peña
+% =====================================================================
+En esta sección comenzaremos a dar nombre y forma a algunos conceptos
+que usaremos más adelante. 
+
+En el problema de MNIST mencionamos que una imagen puede verse como
+una matriz de $28\times28$ pixeles. Una imagen, llamemosla $p$,
+de MNIST podemos representarla como la siguiente matriz
+\[
+p=\begin{array}{c}
+\left[\begin{array}{cccc}
+p_{1,1} & p_{1,2} & \cdots & p_{1,28}\\
+p_{2,1} & p_{2,2} & \cdots & p_{2,28}\\
+\vdots & \vdots & \ddots & \vdots\\
+p_{28,1} & p_{28,2} & \cdots & p_{28,28}
+\end{array}\right]\end{array},
+\]
+donde $p_{i,j}$ es el color del pixel en la posición $\left(i,j\right)$.
+Notemos que $i,j$ pueden tomar valores enteros desde $1$ al 28.
+Además, vimos que $p_{i,j}=1$ si el pixel en la posición $\left(i,j\right)$
+es blanco,y $p_{i,j}=0$ si el pixel es negro. Con todo lo anterior,
+podemos ver el conjunto de datos MNIST como el conjunto de todas las
+matrices de $28\times28$ tales que $p_{i,j}=1$ o $p_{i,j}=0$. Escrito,
+usando la notación del articulo sería 
+\[
+\text{MNIST}\stackrel{\text{def}}{=}\left\{ p\in\mathbb{R}^{28\times28}:p_{ij}\in\left\{ 0,1\right\} ,\forall i,j=1,\ldots,28\right\} .
+\]
+Puede verse confusa, pero todo son equivalencias de la descripción
+anterior. El simbolo $\stackrel{\text{def}}{=}$ representa la construcción
+de un objeto. En este caso, las llaves $\left\{ \cdot\right\} $ denotan
+un conjunto. Un conjunto es un listado de objetos que satisfacen ciertas
+condiciones. Por ejemplo, $p\in\mathbb{R}^{28\times28}$ reprsenta
+a todos los objetos $p$ que pertenecen al conjunto $\mathbb{R}^{28\times28}$,
+donde $\mathbb{R}^{28\times28}$ es el conjunto de todas las matrices
+con coeficientes reales $\left(\mathbb{R}\right)$ de tamaño $28\times28$,
+aplicando las ideas anteriores tendriamos que para $m,n$ enteros
+positivos
+\[
+\mathbb{R}^{m\times n}=\left\{ \left[a_{ij}\right]^{m\times n}:a_{ij}\in\mathbb{R}\right\} ,
+\]
+donde 
+\[
+\left[a_{ij}\right]^{m\times n}=\left[\begin{array}{cccc}
+a_{1,1} & a_{1,2} & \cdots & a_{1,n}\\
+a_{2,1} & a_{2,2} & \cdots & a_{2,n}\\
+\vdots & \vdots & \ddots & \vdots\\
+a_{m,1} & a_{m,2} & \cdots & a_{m,n}
+\end{array}\right].
+\]
+Retomando el conjunto MNIST. El lado derecho con respecto al separador\footnote{El separador $:$ dentro de la definición de un conjunto se lee como
+<<tal que>>. Dependiendo del conjunto a definir puede cambiarse
+por una barra vertical $|$ y en proposiciones logicas suele usarse
+$\backepsilon$. } $:$ define las reglas que deben satisfacer los elementos $p$ (Matrices
+en nuestro caso) para pertenecer al conjunto $\text{MNIST}$. La regla
+$p_{ij}=\left\{ 0,1\right\} $ exigue que $p_{ij}$ valga $1$ o cero
+y los rangos $\forall i,j=1,\ldots,28$ indican que debe cumplirse
+para todos los $i$ y $j$ enteros que esten entre $1$ y $28$, otra
+forma de escribirlo es con las ideas de pertenencia y conjunto 
+\begin{align*}
+p_{i,j}=\left\{ 0,1\right\} , & i\in\left\{ 1,2,\ldots,28\right\} ,j\in\left\{ 1,2,\ldots,28\right\} .
+\end{align*}
+En este caso, al ser el mismo conjunto, puede compactarse mediante
+$p_{i,j}=\left\{ 0,1\right\} ;i,j\in\left\{ 1,2,\ldots,28\right\} .$
+
+También, mencionamos que un método convencional es un algoritmo que
+debe procesar una matriz y adivinar el número que dibuja. Es decir,
+el algorimo recibe una matriz $p\in\text{MINST}$ y debe regresar
+un valor $y$. Entonces, podemos ver el algoritmo como una función
+$f$. Como fue construido para las imagenes de MNIST, podemos decir
+que $f$ esta <<definida>> en MNIST, y al tener que identificar
+el digito escrito podemos concluir que $y\in\left\{ 0,1,\ldots,9\right\} $.
+Esto permite expresar el algoritmo como una función $f:\text{MINST}\to\left\{ 0,1,\ldots,9\right\} $
+y 
+\[
+y=f\left(p\right),
+\]
+donde $f\left(p\right)$ representar aplicar el algoritmo $f$ a la
+imagenHoy en dia las redes neuronales son vistas resolviendo distintos
+problemas. En esta ocasión usaremos como ejemplo un problema clásico
+de clasificiación de imagenes. El conjunto de datos MNIST.
+
+El conjunto de datos MNIST (Modified National Institute of Standards
+and Technology database) es un conjunto de imagenes de digitos (numéros
+entre 0 y 9) en blanco y negro escritos a mano de tamaño $28\times28$
+pixeles. Fue construido en 1994 por la oficina del Censo de los Estados
+Unidos por el intéres de automatizar la digitalización de formatos
+censales.
+
+El problema es sencillo, reconocer el digito escrito en la imagen.
+Sin embargo, usando métodos convencionales es problemático. Una imagen
+de MNIST puede verse como una matriz de $28$ renglones y 28 columnas
+donde cada componente es el color del pixel, 1 si es blanco, 0 si
+es negro. Entonces nuestro algoritmo debe procesar una matriz de 784
+componentes e identificar el digito escrito en 70,000 imagenes distintas,
+donde los digitos pueden deformarse ligeramente y/o haber digitos
+diferentes pero similares bajo la vista (Por ejemplo, el 8 y el 3
+escritos a mano).
+
+La forma estándar de resolver MNIST con redes neuronales, o con aprendizaje
+supervisado, parte de dividir las imagenes en dos conjuntos de datos.
+Los datos de entrenamiento, un conjunto que usará la red neuronal
+para <<aprender>> a identificar los numéros y los datos de validación,
+el conjunto que se usará para evaluar su aprendizaje.
+
+El conjunto de datos MNIST fue construido de forma artificial. Sin
+embargo, fue resultado de resolver un problema real como la digitalización
+de documentos escritos a mano. Actualmente es el conjunto de datos
+introductorio en las redes neuronales dedicadas al procesamiento de
+imágenes.
+
+En los siguientes apartados aterrizaremos conceptos como datos de
+entrenamiento, de validación y el concepto de <<aprender>> en una
+red neuronal. $p$ obteniendo el digito $y$.
+
+La resolución general de MINST requiere conceptos como datos de entrenamiento
+y datos de validación. Primero definiremos que es un dato.
+
+Un dato \footnote{En función de la naturaleza de los datos, pueden referirse a ellos
+como observaciones. } consiste en un par ordenado $\left(\mathbf{x},\mathbf{y}\right)$,
+donde $d,s$ son numeros enteros y $\mathbf{x}\in\mathbb{R}^{d},\mathbf{y}\in\mathbb{R}^{s}$.
+La componente $\VECTOR x$ se conoce como caracteristica y la compenente
+$\VECTOR y$ como etiqueta. En el problema MNIST las caracteristicas
+son las imagenes y las etiquetas los digitos. 
+
+Un conjunto de datos $\mathcal{D}$ consiste en una lista de datos
+y a partir del concepto de conjunto puede exprsarse con
+\[
+\mathcal{D}\DEF\left\{ \left(\VECTOR x,\VECTOR y\right):\VECTOR x\in\mathbb{R}^{n},\VECTOR y\in\mathbb{R}^{m}\right\} .
+\]
+Por lo general, un conjunto de datos tiene un número fiinito de elementos.
+Entonces, denotaremos los conjuntos de datos como 
+\[
+\mathcal{D}^{N}\DEF\left\{ \left(\VECTOR x_{i},\VECTOR y_{i}\right)\in\mathcal{D},i=1,\ldots,N\right\} .
+\]
+
+Los conjuntos de datos, en redes neuronales, se dividen en 2 tipos:
+De entrenamiento y de validación. El conjunto de entenamiento $\mathcal{D}_{\text{train}}$
+es la lista de datos que la red neuronal usará <<aprender>>. Por
+consecuencia, $\mathcal{D}_{\text{train}}$ debe reflejar el comportamiento
+de interés. Por ejemplo, en MNIST 
+\[
+\left(\left[0\right],0\right)\in\TRAINSET,
+\]
+donde $\left[0\right]$ representa una imagen con el cero dibujado.
+
+Luego, el aprendizaje debe ser revisado con el conjunto de validación
+$\mathcal{D}_{\text{test}}$. En problemas como MNIST, cuando los
+datos de entrenamiento y de validación provienen del mismo conjunto
+de datos. Se genera un conjunto de datos auxiliar, que denotaremos
+como $\DATASET_{\text{pred}}$
+\[
+\DATASET_{\text{pred}}\left(f\right)\DEF\left\{ \left(\VECTOR x,f\left(\VECTOR x\right)\right),\mathbf{x}\in\TESTSET\right\} ,
+\]
+donde $f\left(\VECTOR x\right)$ es evaluar nuestra red neuronal en
+la caracteristica $\VECTOR x$. Luego, para cada caracteristica $\VECTOR x$
+debemos calcular la discrepancia $\ell:\DATASET_{\text{test}}\times\DATASET_{\text{pred}}\left(f\right)\to\REAL$
+entre el dato de validación $\left(\VECTOR x,\VECTOR y\right)$ y
+la predicción de nuestra red neuronal $\left(\VECTOR x,f\left(\VECTOR x\right)\right)$
+\[
+\ell\left(\left(\VECTOR x,\VECTOR y\right),\left(\VECTOR x,f\left(\VECTOR x\right)\right)\right)\DEF g\left(\VECTOR y,f\left(\VECTOR x\right)\right),
+\]
+donde $g$ se define según el problema. En MINST la discrepancia $\ell$
+medira si la predicción coincide con el valor de validación
+\[
+\ell\left(\left(\VECTOR x,\VECTOR y\right),\left(\VECTOR x,f\left(\VECTOR x\right)\right)\right)\DEF\begin{cases}
+0 & \VECTOR y=f\left(\VECTOR x\right)\\
+1 & \VECTOR y\ne f\left(\VECTOR x\right)
+\end{cases}.
+\]
+La discrepancia mide el error de la red en un dato. La discrepancia
+total $\Lambda:\mathcal{D}_{\text{test}}\times\DATASET_{\text{pred}}\to\REAL$
+mide el fallo de la red neuronal con respecto a todo el conjunto de
+validación $\TESTSET$ 
+\[
+\Lambda\left(\TESTSET,\DATASET_{\text{pred}}\right)=G\left(\TESTSET,\DATASET_{\text{pred}}\right),
+\]
+donde $G$ esta condicionada por el problema. En MINST, como nos interesa
+saber que tan bueno es identificando digitos, la discrepancia total
+es el numero de fallos (cuantos $1$'s arrojo $\ell$) entre el número
+de intentos (El número de datos en $\TESTSET$, $N$)
+\[
+\Lambda\left(\TESTSET,\DATASET_{\text{pred}},f\right)=\dfrac{1}{N}\sum^{N}_{n=1}\ell\left(\left(\VECTOR x_{n},\VECTOR y_{n}\right),\left(\VECTOR x_{n},f\left(\VECTOR x_{n}\right)\right)\right),
+\]
+donde $\TESTSET=\left\{ \left(\VECTOR x_{n},\VECTOR y_{n}\right)\right\} ^{N}_{n=1},\DATASET_{\text{pred}}\left(f\right)=\left\{ \left(\VECTOR x_{n},f\left(\VECTOR x_{n}\right)\right)\right\} ^{N}_{n=1}.$
+\begin{observacion}
+Los conjuntos de entrenamiento y validación siempre son finitos. Por
+lo tanto, a menos que se espefique asuma que $\TESTSET\equiv\TESTSET^{N},\TRAINSET\equiv\TRAINSET^{L},\DATASET_{\text{pred}}\equiv\DATASET^{N}_{\text{pred}}$
+con $N$ y $L$ numeros enteros. 
+\end{observacion}
+
+La Notación va a presentarse en dos partes. La primera para entender
+la construcción y la segunda para poder introducir los Teoremas de
+Aproximación. Lo visto en este apartado corresponde a la primera parte.
+A continuación mostraremos una tabla a modo de resumen de los elementos
+suficientes para entender la construcción. 
+
+
+\begin{center}
+    
+\begin{tabular}{|c|c|c|}
+\hline 
+Simbolo & Término & Equivalente\tabularnewline
+\hline 
+\hline 
+$\left[a_{ij}\right]$ & Matriz & \tabularnewline
+\hline 
+$\REAL^{m\times n}$ & Conjunto de Matrices & \tabularnewline
+\hline 
+$\DEF$ & Definición & \tabularnewline
+\hline 
+$\left\{ \cdot\right\} $ & Conjunto & \tabularnewline
+\hline 
+$\left(\VECTOR x,\VECTOR y\right)$ & Dato & \tabularnewline
+\hline 
+$\DATASET$ & Conjunto de Datos & \tabularnewline
+\hline 
+$\TRAINSET$ & Conjunto Entrenamiento & \tabularnewline
+\hline 
+$\TESTSET$ & Conjunto Validación & \tabularnewline
+\hline 
+$\DATASET_{\text{pred}}\left(f\right)$ & Conjunto Predicción & \tabularnewline
+\hline 
+$\ell$ & Función de Error & Discrepancia\tabularnewline
+\hline 
+$\Lambda$ & Función de Pérdida & Discrepancia total\tabularnewline
+\hline 
+\end{tabular}
+\end{center}
+
+La columna Término indica los nombres que se utilizaran a partir de
+este momento, la columna Equivalente indica nombres con fin explicativo.
+A lo largo del articulo hay posibilidad que cambie la noración a lo
+largo del articulo. Sin embargo, seran cambios menores que no afectan
+al concepto revisado en esta parte. 

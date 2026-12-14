@@ -1,0 +1,42 @@
+% =====================================================================
+%  paquetes.tex — Paquetes del documento
+%  Basado en la plantilla oficial de SahuarUS. Agregar paquetes nuevos
+%  al final de este archivo y avisar al equipo.
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico]{babel}
+
+% --- Matemáticas ----------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathrsfs}           % \mathscr
+\usepackage{nicefrac}
+
+% --- Formato, figuras y tablas -------------------------------------
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{url}
+% figures/: figuras generadas por código (showyourwork las sube; no editar).
+% figuras/: figuras hechas a mano por el equipo.
+\graphicspath{{figures/}{figuras/}{estilo/logos/}}
+
+% --- Enlaces y referencias cruzadas (cleveref va al final) ----------
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue}
+\usepackage[spanish]{cleveref}
+
+% --- Colaboración ---------------------------------------------------
+% Notas con iniciales: \todo{[DG] falta citar Riesz}.
+% Para la versión final cambiar a: \usepackage[disable]{todonotes}
+\usepackage[spanish,textsize=scriptsize]{todonotes}
+\setlength{\marginparwidth}{2cm}
