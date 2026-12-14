@@ -1,0 +1,34 @@
+% =====================================================================
+%  secciones/03-contexto/ejemplo-juguete.tex
+%  Responsable: David Peña
+% =====================================================================
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    En un problema de regresión $\mathcal{X}=\mathbb{R}^d$ y 
+$\mathcal{Y}\in \mathbb{R}$, entonces, 
+$\mathfrak{m}:\mathbb{R}^d \times \Theta \to \mathbb{R}$. Por lo general, este 
+problema resuelve minimizando el error cuadrático medio 
+\begin{equation}
+    \label{eq:MSE}
+    MSE(\theta) = \dfrac{1}{M}\sum_{i=1}^M (y_m-f(x_m;\theta))^2,
+\end{equation}
+donde la función $f$ dota al problema de nombres conocidos como regresión 
+lineal $f(x;\theta) = \theta^\top x.\mathcal{X}\in \mathbb{R}^d, \theta\in \mathbb{R}^d$ 
+o exponencial ($f(x;\theta) = a\exp(bx)$) cuando $\mathcal{X}\in \mathbb{R}$.
+
+    Reescribiendo el problema bajo la nociones que estamos trabajando. El error 
+de predicción esta dado por $\ell_y(y') = (y-y')^2$, la función $f$ es nuestro 
+modelo $f(x_m,\theta) = \mathfrak{m}(x_m;\theta)$ y nuestra función de pérdida 
+es la siguiente 
+\begin{equation}
+    \label{eq:loss_function-regression}
+    \Lambda(\theta) = \dfrac{1}{M}\sum_{i=1}^M (y_m - \mathfrak{m}(x_m;\theta))^2.
+\end{equation}
+Viendo el problema de regresión como un caso especial de \eqref{eq:DLObjective}. 
+
+    En general, un problema de optimización puede cambiar según la forma en 
+que medimos el error de nuestra aproximación $\Lambda(\theta)$ y como encontrar 
+el modelo $\mathfrak{m}$ óptimo consiste en eso. Dedicaremos la siguiente 
+sección a profundizar en el error 

@@ -1,0 +1,63 @@
+% =====================================================================
+%  secciones/03-contexto/retos.tex
+%  Responsable: David Peña
+% =====================================================================
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    El problema anterior, en términos generales, define un problema de 
+optimización. La diferencia principal con métodos de regulares está en el uso de 
+redes neuronales. En Deep Learning, $\mathfrak{m}$ puede ser la versión más 
+simple de red neuronal
+\begin{equation}
+    \label{eq:ShallowNetwork}
+    \mathfrak{m}(x_m;\theta) = \sum_{i=1}^Nc\sigma(w^\top x_m + b^n).
+\end{equation}
+
+    Existen casos como la clasificación de imágenes donde las redes 
+neuronales ha obtenido mejores resultados que métodos convencionales. Sin 
+embargo, esta propuesta no se exenta de problemas y retos a la hora de 
+implementarlas. 
+
+     Otra diferencia con respecto a métodos convencionales es el uso de 
+observaciones, más conocidas como datos. Esto genera una incógnita, Dado un 
+problema, ¿Cuál sería la cantidad adecuada de información para un problema 
+dado?. La pregunta anterior define los primeros retos al usar redes neuronales: 
+El overfitting y la generalización. 
+
+\paragraph{Overfitting} El Overfitting consiste en ajustar un modelo 
+$\mathfrak{m}$ a un conjunto de datos $\mathcal{D}$ de tal forma que el 
+modelo sea incapaz de ajustar nueva información.
+
+    Considere un conjunto con una observación 
+$\mathcal{D}=\left\{(x_0,y_0)\right\}$. Existen varios modelos que pueden 
+predecir el conjunto de observaciones como 
+$y_1=y_0$, $y_2=\nicefrac{y_0}{x_0}x, x_0\neq 0$. Sin embargo, los modelos 
+tenderán a fallar cuando se consideran más observaciones.
+
+\paragraph{Generalización} Si el overfitting implica demasiados 
+parámetros para la cantidad de observaciones, entonces la generalización 
+describe el problema contrario. No tener la cantidad de información suficiente 
+de nuestro problema. Esto es, que el modelo $\mathfrak{m}$ con el conjunto de 
+observaciones $\mathcal{D}$ no sea suficiente para ajustarse a nuevas 
+observaciones.
+
+    Por lo anterior, a pesar del overfitting, procuramos obtener conjuntos de 
+datos $\mathcal{D}$ tan grandes como la calidad de los mismos lo permita. 
+Además que en el caso de Deep Learning las redes neuronales suelen tener 
+muchos parámetros por definición. 
+
+    En general, cuando se trabaja con redes neuronales, el proceso de 
+de entrenamiento parte de dividir tu conjunto de datos global $\mathcal{D}$ en 
+2 partes: Los datos de entrenamiento $\mathcal{D}_{\text{train}}$ y los 
+datos de validación $\mathcal{D}_{\text{test}}$. Entonces nuestro problema 
+se convierte en elegir la proporción adecuada de datos de entrenamiento.
+\begin{itemize}
+    \item Muchos datos de entrenamiento puede conllevar a Overfitting.
+    \item Pocos datos de entrenamiento puede implicar problemas con la 
+    generalización.
+\end{itemize}
+
+    Para ejemplificar la construcción de un problema donde involucramos Deep 
+Learning. Revisaremos uno de los problemas introductorios a los problemas de 
+optimización: El problema de regresión.

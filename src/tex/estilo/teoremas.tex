@@ -1,0 +1,36 @@
+% =====================================================================
+%  teoremas.tex — Ambientes tipo teorema (nombres de la plantilla)
+%  Usar SIEMPRE estos nombres: teorema, proposicion, lema, corolario,
+%  definicion, observacion, ejemplo, algoritmo y proof (demostración).
+% =====================================================================
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{algoritmo}[teorema]{Algoritmo}
+
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+
+% La plantilla define "demostracion" como teorema sin número; se
+% conserva por compatibilidad, pero se recomienda \begin{proof}.
+\newtheorem*{demostracion}{Demostración}
+
+% --- Nombres para \cref / \Cref --------------------------------------
+\crefname{figure}{figura}{figuras}             \Crefname{figure}{Figura}{Figuras}
+\crefname{table}{tabla}{tablas}                \Crefname{table}{Tabla}{Tablas}
+\crefname{section}{sección}{secciones}         \Crefname{section}{Sección}{Secciones}
+\crefname{equation}{ecuación}{ecuaciones}      \Crefname{equation}{Ecuación}{Ecuaciones}
+\crefname{teorema}{teorema}{teoremas}          \Crefname{teorema}{Teorema}{Teoremas}
+\crefname{proposicion}{proposición}{proposiciones} \Crefname{proposicion}{Proposición}{Proposiciones}
+\crefname{lema}{lema}{lemas}                   \Crefname{lema}{Lema}{Lemas}
+\crefname{corolario}{corolario}{corolarios}    \Crefname{corolario}{Corolario}{Corolarios}
+\crefname{definicion}{definición}{definiciones} \Crefname{definicion}{Definición}{Definiciones}
+\crefname{observacion}{observación}{observaciones} \Crefname{observacion}{Observación}{Observaciones}
+\crefname{ejemplo}{ejemplo}{ejemplos}          \Crefname{ejemplo}{Ejemplo}{Ejemplos}
+\crefname{algoritmo}{algoritmo}{algoritmos}    \Crefname{algoritmo}{Algoritmo}{Algoritmos}

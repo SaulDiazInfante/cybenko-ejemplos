@@ -1,0 +1,27 @@
+% Notación
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+   En Deep 
+Learning nos interesan las funciones del estilo 
+$\mathfrak{m}: \mathcal{X}\times \Theta\to\mathcal{Y}$ donde 
+$\mathcal{X}, \mathcal{Y}$ son espacios arbitrarios y $\Theta$ es un espacio de 
+parámetros.
+
+    En general, nuestro objetivo será usar $\mathfrak{m}(\cdot;\cdot)$ para 
+ajustar un conjunto de propiedades $\{y_m\}_{m=1}^M\subset\mathcal{Y}$ con 
+respecto a un conjunto de etiquetas $\{x_m\}\subset\mathcal{X}$. Cuando están 
+dadas por una problemática se conocen como observaciones. Cuando observaciones 
+provienen de un fenómeno o a partir de inferencia se denotan mediante $\mathcal{D}$ 
+usando pares ordenados, es decir,  $\mathcal{D}=\left\{(x_m,y_m)\right\}^{M}_{m=1}$, 
+donde $M$ es el número de observaciones.
+
+    Dicho ajuste estará dado por parámetros  $\theta\in\Theta$. En otras palabras, 
+buscamos un parámetro $\theta^*$ tal que 
+\begin{equation}
+    \label{eq:ideal_situation}
+    \mathfrak{m}(x_m;\theta^*) = y_m,\forall (x_m,y_m)\in\mathcal{D}. 
+\end{equation}
+Sin embargo, en la mayoría de ocasiones procuraremos aproximar el modelo. Es 
+decir, sea $\ell_y(y')$ el error entre $y'$ el valor aproximado y $y$, el valor 
+real $\ell_t(y')<\epsilon$ para $\epsilon$ suficientemente pequeño.
+

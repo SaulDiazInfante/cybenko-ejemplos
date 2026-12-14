@@ -1,0 +1,45 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+En está sección definiremos la notación utilizada en este trabajo. Para ello 
+primero presentaremos los elementos claves de un problema de Deep Learning: 
+los datos, los modelos y las funciones de error. 
+
+    Los datos distinguen los problemas de Deep Learning. Un conjunto de datos, 
+representado mediante $\mathcal{D}$, conforma la información que tenemos con 
+respecto a nuestro problema. En general, si el origen de los datos se considera 
+confiable (observaciones de un experimento, simulaciones sustentadas, entre 
+otros) se asume que los datos $\mathcal{D}$ provienen de una distribución de 
+probabilidad $\mathcal{P}$. En nuestro trabajo, $\mathcal{D}$ es un conjunto que 
+satisface dos puntos:
+\begin{itemize}
+    \item Los elementos de $\mathcal{D}$ pueden repetirse, 
+    \item El orden de los elementos en $\mathcal{D}$ no es importante.
+\end{itemize}
+El conjunto, formalmente llamado multiconjunto, $\mathcal{D}$ esta conformado 
+por pares ordenados $(x,y)$. En matemáticas, $x$ denota la variable 
+independiente e $y$ la variable dependiente. Esto debido a la relación 
+general $y=f(x)$. En Deep Learning se mantiene la noción bajo otros nombres: 
+$x$ se conoce como una característica e $y$ como una etiqueta. Por lo anterior, 
+$\mathcal{D}\subset\mathcal{X}\times \mathcal{Y}$ donde $\mathcal{X}$ es el 
+espacio de características y $\mathcal{Y}$ es el espacio de etiquetas y la 
+funciones $f$ se conocen como modelos.
+
+    Un modelo, denotado por $\mathfrak{m}$, es un mapeo
+$\mathfrak{m}(\cdot;\theta): \mathcal{X}\to \mathcal{Y}$, donde $\theta$ son 
+los parámetros del modelo. Un parámetro $\theta$ es un elemento predefinido en 
+el modelo, estos permiten construir modelos distintos bajo una 
+misma estructura. Por ejemplo, considere el modelo cuadrático
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+$$
+    \mathfrak{m}(x;\theta) = ax^2+bx+c 
+$$
+que tiene parámetro $\theta = \left[a,b,c\right]^\top$. Este define la 
+familia de modelos cuadráticos 
+$\{\mathfrak{m}(x;\theta):\theta \in \mathbb{R}^3\}$.
+Entonces, de forma general, un modelo es un mapeo de un espacio de 
+características $\mathcal{X}$ asociado con un espacio de parámetros $\Theta$ al
+conjunto de etiquetas $\mathcal{Y}$
+
+\begin{equation}
+    \label{eq:model}
+        \mathfrak{m}:\mathcal{X}\times \Theta \to \mathcal{Y}.
+\end{equation}

@@ -1,0 +1,165 @@
+% =====================================================================
+%  secciones/03-contexto/construccion.tex
+%  Responsable: David Peña
+% =====================================================================
+Una red neuronal esta conformada por neuronas, capas y funciones de
+activación. A lo largo de la construcción iremos revisando cada uno
+de sus elementos. Como una red neuronal esta caracterizada
+por su parámetros y su función de activación. y en particular las 
+las redes neuronales con una capa, también conocidas como Shallow
+Neural Networks.
+
+Una red neuronal, como su nombre indica, es un conjunto de redes interconectadas.
+Partiendo del comportamiento de una neurona, en terminos simples,
+está recibe descargas electricas de varias intensidades por sus dentritas,
+se acumulan en el núcleo y sale otra descarga, con intensidad no necesariamente
+parecida a la recibida, por el axón hacia otras neuronas. Esto, en
+conjunto a herramientas como las netes y el perceptron desarrollaron
+el concepto actual de una neurona.
+\begin{definicion}[Neurona]
+ Sea $\mathbf{x}=\left[x_{1},\ldots,x_{d}\right]^{\top},\mathbf{w}=\left[w_{1},\ldots,w_{d}\right]\in\mathbb{R}^{d}$,
+$b\in\REAL$ y el parámetro $\theta=\left(\VECTOR w,b\right)\in\REAL^{d+1}$.
+Una neurona $\eta\left(\cdot,\theta\right):\REAL^{d}\to\REAL$ se
+representa con 
+\[
+\eta\left(\VECTOR x,\theta,f\right)=f\left(\sum^{d}_{i=1}w_{i}x_{i}+b\right),
+\]
+donde $f:\REAL\to\REAL$.
+\end{definicion}
+
+Revisando la definición y el funcionamiento simplificado de una neurona
+podemos relacionar el vector de entrada $\mathbf{x}$ con la descarga,
+donde cada componente representa una dendrita, el vector $\VECTOR w$
+con las intensidades, o pesos de la descarga. Finalmente, el núcleo
+seria representado por 
+\[
+\sum^{d}_{i=1}w_{i}x_{i}+b
+\]
+y la salida por el axon por $\eta$.
+
+La función $\eta:\REAL^{d}\to\REAL$ representa una sola neurona.
+A partir de $\eta$ construiremos una red neuronal. Sea $m\left(\cdot,Z\right):\REAL^{d}\times\mathcal{N}\left(f\right)\to\REAL$
+una función donde $Z\subset\mathcal{N}\left(f\right)$ es un conjunto
+de neuronas con función de activación fija diremos que $m$ es una
+red neuronal si satisface las siguientes reglas: Primero, la red sin
+neuronas $m\left(\VECTOR x,\emptyset\right)$ esta dada por 
+\begin{align*}
+m\left(\VECTOR x,\emptyset\right) & =\left\{ \begin{array}{c}
+x_{1}\\
+x_{2}\\
+\vdots\\
+x_{d}
+\end{array}\right\} \\
+m\left(\VECTOR x,\emptyset\right) & =\sum^{d}_{i=1}w_{i}x_{i}.
+\end{align*}
+Es decir, la suma ponderada de $\VECTOR x$ con sus pesos $\VECTOR w$
+asociados. Si $m$ tiene una neurona $m\left(\VECTOR x,\theta\right)$
+usamos la definición de neurona
+\begin{align*}
+m\left(\VECTOR x,\theta\right) & =\left\{ \begin{array}{cc}
+x_{1} & \eta\left(\mathbf{x},\theta\right)\\
+x_{2}\\
+\vdots\\
+x_{d}
+\end{array}\right\} \\
+ & =f\left(\sum^{d}_{i=1}w_{i}x_{i}+b\right)
+\end{align*}
+La ultima regla es cuando tengamos más de una neurona $m\left(\VECTOR x,\left\{ \theta_{n}\right\} ^{N}_{n=1}\right),$
+con $N>1$
+\[
+m\left(\VECTOR x,\left\{ \theta_{n}\right\} ^{N}_{n=1}\right)=\left\{ \begin{array}{cc}
+x_{1} & \eta\left(\mathbf{x},\theta_{1}\right)\\
+x_{2} & \eta\left(\mathbf{x},\theta_{2}\right)\\
+\vdots & \vdots\\
+x_{d} & \eta\left(\mathbf{x},\theta_{N}\right)
+\end{array}\right\} .
+\]
+ En este caso, defina 
+\[
+\VECTOR x^{1}=\left[\begin{array}{c}
+\eta\left(\mathbf{x},\theta_{1}\right)\\
+\eta\left(\mathbf{x},\theta_{2}\right)\\
+\vdots\\
+\eta\left(\mathbf{x},\theta_{N}\right)
+\end{array}\right],
+\]
+y aplique regla 1 en $\VECTOR x^{1}$ obteniendo que
+\begin{align*}
+m\left(\VECTOR x,\left\{ \theta_{n}\right\} ^{N}_{n=1}\right) & =m\left(\VECTOR x^{1},\emptyset\right)\\
+ & =\left\{ \begin{array}{c}
+\eta\left(\mathbf{x},\theta_{1}\right)\\
+\eta\left(\mathbf{x},\theta_{2}\right)\\
+\vdots\\
+\eta\left(\mathbf{x},\theta_{N}\right)
+\end{array}\right\} .
+\end{align*}
+Que, por la primera regla sabemos que 
+\[
+m\left(\VECTOR x,\left\{ \theta_{n}\right\} ^{N}_{n=1}\right)=\sum^{N}_{i=1}c^{i}f\left(\VECTOR w^{i}\cdot\VECTOR x+b^{i}\right),
+\]
+donde $\VECTOR w^{i}\cdot\VECTOR x=\sum^{d}_{k=1}w^{i}_{k}x_{k}$.
+De forma ilustrativa, una red neuronal puede verse como un conjunto
+de columnas
+\[
+NN=\left\{ \left[\begin{array}{c}
+x_{1}\\
+x_{2}\\
+\vdots\\
+x_{d}
+\end{array}\right]\left[\begin{array}{c}
+\eta\left(\mathbf{x},\theta_{1}\right)\\
+\eta\left(\mathbf{x},\theta_{2}\right)\\
+\vdots\\
+\eta\left(\mathbf{x},\theta_{N}\right)
+\end{array}\right]\left[\begin{array}{c}
+\\m\left(\VECTOR x,\left\{ \theta_{n}\right\} ^{N}_{n=1}\right)\\
+\\\\\end{array}\right]\right\} .
+\]
+Cada columna representa las capas de la red neuronal. La primer columna $\VECTOR x$ se
+conoce como capa de entrada, la ultima como capa de salida $m\left(\VECTOR x,\left\{ \theta_{n}\right\} ^{N}_{n=1}\right)$
+y las capas intermedias se conocen como capas ocultas $\left\{ \theta_{n}\right\} ^{N}_{n=1}$.
+Mientras el numero de renglones de cada columna dicta el numero de
+neuonas en la capa ()En este caso $NN$ posee una capa de entrada,
+una de salida y otra oculta. Pero funciona para mas capas ocultas,
+considere una red neuronal con con $K$ capas ocultas
+
+\[
+\text{NN}=\left\{ \left[\begin{array}{c}
+x_{1}\\
+x_{2}\\
+\vdots\\
+x_{d}
+\end{array}\right]\left[\begin{array}{c}
+\eta\left(\mathbf{x},\theta_{11}\right)\\
+\eta\left(\mathbf{x},\theta_{21}\right)\\
+\vdots\\
+\eta\left(\mathbf{x},\theta_{N_{1}1}\right)
+\end{array}\right]\left[\begin{array}{c}
+\eta\left(\mathbf{x},\theta_{21}\right)\\
+\eta\left(\mathbf{x},\theta_{22}\right)\\
+\vdots\\
+\eta\left(\mathbf{x},\theta_{N_{2}2}\right)
+\end{array}\right],\ldots,\left[\begin{array}{c}
+\eta\left(\mathbf{x},\theta_{1K}\right)\\
+\eta\left(\mathbf{x},\theta_{1K}\right)\\
+\vdots\\
+\eta\left(\mathbf{x},\theta_{N_{K}K}\right)
+\end{array}\right]\left[\begin{array}{c}
+\\m\left(\VECTOR x,\left[\theta_{nk}\right]^{N\times K}\right)\\
+\\\\\end{array}\right]\right\} ,
+\]
+donde $\left\{ \eta\left(\VECTOR x,\theta_{nk}\right)\right\} ^{N_{k}}_{n=1}\in\mathcal{N}\left(f_{k}\right)$
+para $k=1,2,\ldots,K$, en otras palabras, cada columna puede tener
+una función $f$ y un numero de neuronas distinto. Aplicando la regla
+2 de izquierda a derecha obtenemos que 
+\[
+m\left(\VECTOR x,\left[\theta_{nk}\right]^{N\times K}\right)=\sum^{N_{K}}_{i=1}c^{i}f\left(\VECTOR w^{iK}\cdot\VECTOR x^{K}+b^{iK}\right),
+\]
+donde 
+\begin{align*}
+\VECTOR x^{0} & =\VECTOR x\\
+\VECTOR x^{k} & =\left[x^{k}_{1},\ldots,x^{k}_{N_{k}}\right]^{\top},x^{k}_{j}=f\left(\VECTOR w^{jk}\cdot\VECTOR x^{k-1}+b^{jk}\right),k=1,\ldots,K.
+\end{align*}
+
+
+

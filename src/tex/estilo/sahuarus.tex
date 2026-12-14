@@ -1,0 +1,75 @@
+% =====================================================================
+%  sahuarus.tex — Formato oficial de la revista SahuarUS
+%  NO MODIFICAR: encabezados, pies de página y márgenes de la revista.
+%  Solo actualizar \encabezadoautores y \encabezadotitulo en main.tex.
+% =====================================================================
+
+% --- Datos de autores ----------------------------------------------
+\newcommand{\corresp}{\textsuperscript{*}}
+\newcommand{\datosautor}[3]{%
+	#1: \href{mailto:#2}{#2} \quad
+	\orcidlink{#3}\,\url{https://orcid.org/#3}\par}
+
+\makeatletter
+\newcommand{\notaautores}[1]{%
+	\begingroup
+	\renewcommand\thefootnote{}%
+	\long\def\@makefntext##1{\parindent\z@\noindent##1}%
+	\footnotetext{#1}%
+	\endgroup}
+\makeatother
+
+% --- Primera página ------------------------------------------------
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyhead[L]{
+		\begin{picture}(0,0)
+			\put(0,0){\includegraphics[scale=0.15]{sahuarus-logo.jpg}}
+		\end{picture}
+		\put(110,15){Vol.XX / No.XX / Mes Año, pp. XX-XX}
+		\put(110,0){\textcolor{blue}{Sahuar\textbf{US}}}
+	}
+	\fancyhead[C]{}
+	\fancyhead[R]{
+		\begin{picture}(0,0)
+			\put(-140,0){\includegraphics[scale=0.5]{ru.png}}
+			\put(-55,0){\includegraphics[scale=0.2]{unison-logo.jpeg}}
+		\end{picture}}
+	\fancyfoot[L]{\tiny{ISSN 2448 5365 \linebreak
+			\textcolor{blue}{Universidad de Sonora}}}
+	\fancyfoot[C]{
+		\tiny{Los contenidos de este artículo están bajo una licencia de Creative \linebreak Commons Atribución No Comercial - Sin Obra Derivada 4.0 Internacional}}
+	\fancyfoot[R]{
+		\begin{picture}(0,0)
+			\put(-50,-10){\includegraphics[scale=0.04]{cc-by-nc-nd.png}}
+		\end{picture}
+	}
+	\renewcommand{\headrulewidth}{1pt}
+	\renewcommand{\footrulewidth}{1pt}
+}
+
+% --- Páginas siguientes --------------------------------------------
+\rhead{\encabezadotitulo}
+\lhead{\encabezadoautores}
+\chead{}
+\lfoot{}
+\rfoot{\thepage}
+\cfoot{
+	\begin{picture}(0,0)
+		\put(0,0){\includegraphics[scale=0.3]{pie-pagina.png}}
+	\end{picture}}
+
+% --- Márgenes y estilo de página -----------------------------------
+\geometry{letterpaper,left=25mm,right=25mm,top=30mm,bottom=30mm}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
+\pagestyle{fancy}
+\setlength{\headheight}{28.4pt}
+\setcounter{page}{1}
+
+% --- Capítulo vacío que usa la plantilla como contenedor -----------
+\titleformat{\chapter}[display]
+{\normalfont\tiny\bfseries}{\chaptertitlename\thechapter}{0pt}{\normalsize}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\appendixname}{Apéndice}
