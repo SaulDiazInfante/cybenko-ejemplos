@@ -6,7 +6,7 @@ ruidosos y se evalúa contra la z exacta en una malla fina.
 
 Muestra que con pocos datos y muchas neuronas la red aproxima el ruido (sobreajuste):
 el teorema garantiza que existe G cercana a z, no que el ajuste a datos ruidosos la encuentre.
-Uso:  python ejemplos/ejemplo_sir_ruido.py
+Uso:  python src/scripts/ejemplo_sir_ruido.py
 """
 import numpy as np
 

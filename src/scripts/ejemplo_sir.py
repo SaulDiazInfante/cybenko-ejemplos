@@ -3,7 +3,7 @@
 Modelo conocido con solución exacta (Kermack-McKendrick + función W de Lambert);
 continua pero no diferenciable sobre el umbral de inmunidad de rebaño R0 (1-p) = 1.
 Dominio: R0 en [0.5, 5], p en [0, 1], reescalado a [0,1]^2.
-Uso:  python ejemplos/ejemplo_sir.py [--adam]
+Uso:  python src/scripts/ejemplo_sir.py [--adam]
 """
 import argparse
 

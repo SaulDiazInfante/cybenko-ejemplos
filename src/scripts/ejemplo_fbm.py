@@ -1,7 +1,7 @@
 """Ejemplo 1: superficie browniana fraccionaria (continua, no diferenciable) en [0,1]^2.
 
 Ajuste en una malla 64x64 y evaluación del error sup en una malla 128x128.
-Uso:  python ejemplos/ejemplo_fbm.py [--adam]
+Uso:  python src/scripts/ejemplo_fbm.py [--adam]
 """
 import argparse
 
