@@ -11,4 +11,4 @@ jobs:
     permissions: write-all
     steps:
       - name: Process pull request
-        uses: showyourwork/showyourwork-action/process-pull-request@v1
+        uses: showyourwork/showyourwork-action/process-pull-request@9987603860836147f19f5022b902c2d43e7268e4  # main, 2026-03-03

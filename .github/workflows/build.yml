@@ -21,7 +21,7 @@ jobs:
 
       - name: Build the article PDF
         id: build
-        uses: showyourwork/showyourwork-action@v1
+        uses: showyourwork/showyourwork-action@9987603860836147f19f5022b902c2d43e7268e4  # main, 2026-03-03
         with:
           # Versión fija de showyourwork (la de PyPI, 0.4.3, ya no entra a Overleaf)
           showyourwork-spec: git+https://github.com/showyourwork/showyourwork@b1c274b351852c21db3fc8bfff0132b330f7b1a8
