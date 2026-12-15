@@ -41,6 +41,9 @@ def guardar_figura(fig, nombre):
 
 
 def _celda_tex(valor):
+    """Números con siunitx (\\num agrupa miles: 10000 -> 10 000); texto tal cual."""
+    if isinstance(valor, (int, float)) and not isinstance(valor, bool):
+        return rf"\num{{{valor}}}"
     return str(valor).replace("_", r"\_")
 
 

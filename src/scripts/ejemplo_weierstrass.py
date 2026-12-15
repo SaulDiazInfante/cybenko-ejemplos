@@ -66,14 +66,15 @@ lineas = [
     r"\begin{tabular}{cccccc}",
     r"\hline",
     r"$a$ & $3a$ & $\alpha$ & Pendiente & Pendiente & Error con \\",
-    r" & & (teórica) & escalera & mín.\ cuadrados & $N=8\to 1024$ \\",
+    r" & & (teórica) & escalera & mín.\ cuadrados & $N=\num{8}\to\num{1024}$ \\",
     r"\hline",
 ]
 for a, ab, alfa, t_esc, t_ale, e8, e1024 in filas:
     nota = r"\,$^{*}$" if ab < 1 else ""
     lineas.append(
-        f"${a}$ & ${ab}$ & ${alfa:.2f}${nota} & ${t_esc:.2f}$ & ${t_ale:.2f}$ & "
-        f"{100 * e8:.1f}\\,\\% $\\to$ {100 * e1024:.2f}\\,\\% \\\\"
+        rf"\num{{{a}}} & \num{{{ab}}} & \num{{{alfa:.2f}}}{nota} & \num{{{t_esc:.2f}}} & "
+        rf"\num{{{t_ale:.2f}}} & \qty{{{100 * e8:.1f}}}{{\percent}} $\to$ "
+        rf"\qty{{{100 * e1024:.2f}}}{{\percent}} \\"
     )
 lineas += [r"\hline", r"\end{tabular}", ""]
 (RESULTADOS / "weierstrass-tasas.tex").write_text("\n".join(lineas), encoding="utf-8")
