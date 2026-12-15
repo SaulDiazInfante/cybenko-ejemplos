@@ -28,28 +28,34 @@
 % una suma de N funciones sigmoides; por qué el tema importa hoy.
 % Borrador SDI/Claude, 15-dic: revisar.
 
-En aprendizaje automático (\emph{machine learning}) se busca reconstruir una
-función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$: la imagen de un
-dígito escrito a mano y el dígito que representa, o los parámetros de una
-epidemia y su tamaño final. Las redes neuronales lo hacen con una familia de
-funciones muy sencilla. Una red de una capa oculta con $N$ neuronas es una
-función de la forma
+Un algoritmo de aprendizaje automático (\emph{machine learning}) reconstruye
+una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$: la imagen de
+un dígito escrito a mano y el dígito que representa, o los parámetros de una
+epidemia y su tamaño final. Las redes neuronales resuelven esta tarea con una
+familia de funciones muy sencilla. Una red de una capa oculta con $N$ neuronas
+tiene la forma
 \begin{equation}\label{eq:red-cybenko}
 	\red{x} = \sum_{j=1}^{N} \alpha_j\, \sigma\bigl(y_j^{\top} x + \theta_j\bigr),
 	\qquad x\in\In=[0,1]^n,
 \end{equation}
-donde $y_j\in\R^n$ y $\alpha_j,\theta_j\in\R$ son parámetros y $\sigma$ es una
-función sigmoidal: continua, con $\sigma(t)\to 1$ cuando $t\to\infty$ y
-$\sigma(t)\to 0$ cuando $t\to-\infty$. Cada neurona es un escalón suave en la
-dirección $y_j$, y la red suma esos escalones con pesos $\alpha_j$.
+donde los vectores $y_j\in\R^n$ y los números $\alpha_j,\theta_j\in\R$ forman
+los parámetros de la red y $\sigma$ es una función sigmoidal: una función
+continua que tiende a $1$ cuando $t\to\infty$ y a $0$ cuando $t\to-\infty$.
+El ejemplo más común es la función logística
+\begin{equation}\label{eq:logistica}
+	\sigma(t) = \frac{1}{1+e^{-t}},
+\end{equation}
+que crece de $0$ a $1$ con forma de S y vale $1/2$ en $t=0$. Cada neurona
+produce un escalón suave que sube en la dirección $y_j$, y la red suma esos
+escalones con pesos $\alpha_j$.
 
 Las redes de este tipo, y sus versiones con muchas capas, han resuelto
 problemas que parecían fuera de alcance, desde clasificar imágenes~\cite{Krizhevsky2012}
-hasta traducir textos~\cite{Vaswani2017}. Una razón de fondo de ese éxito es
-un resultado de análisis real: las funciones~\eqref{eq:red-cybenko} aproximan
-tanto como se quiera a cualquier función continua en $\In$. Es el teorema de
-aproximación universal de Cybenko~\cite{Cybenko1989}, que desempeña para las
-redes neuronales el papel que el teorema de aproximación de Weierstrass
+hasta traducir textos~\cite{Vaswani2017}. Un resultado de análisis real
+explica buena parte de ese éxito: las funciones~\eqref{eq:red-cybenko}
+aproximan tanto como queramos a cualquier función continua en $\In$. Este
+resultado, el teorema de aproximación universal de
+Cybenko~\cite{Cybenko1989}, desempeña para las redes neuronales el papel que el teorema de aproximación de Weierstrass
 desempeña para los polinomios: para toda $f\in\Cn$ y todo $\varepsilon>0$
 existe una red $G$ de la forma~\eqref{eq:red-cybenko} con
 $\normsup{G-f}<\varepsilon$, es decir, con $|\red{x}-f(x)|<\varepsilon$ para
