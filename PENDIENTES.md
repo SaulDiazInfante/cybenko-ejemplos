@@ -33,7 +33,7 @@ gh run list --limit 3         # ver el último build
       (Peña, Díaz Infante, González).
 - [ ] `eq:DLObjective` indefinida: `problema-aprendizaje.tex` está comentado en `main.tex`.
 - [ ] Usar `\num{}` en las demás secciones (son de los colegas: p. ej. 28 × 28, 784).
-- [ ] Leyendas pequeñas en el tercer panel de la figura 2 (agrandar o separar).
+- [x] Leyendas pequeñas en el tercer panel de la figura 2 (15-dic: dos leyendas, la de estilo y la del acercamiento debajo del panel).
 - [ ] README de Overleaf (`src/tex/README.md`): actualizar el flujo (showyourwork,
       no subir nada a `figures/` ni `output/`).
 - [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,

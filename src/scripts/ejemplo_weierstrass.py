@@ -89,7 +89,7 @@ a0.plot(x_ev, y_vis, color="0.2", lw=0.5, label=f"$W(x)$, $a={A_VIS}$")
 for N, c in zip(N_VIS, ("#3b4cc0", "#d62728")):
     a0.plot(x_ev, redes_vis[N][1](x_ev[:, None]), color=c, lw=1.2, label=f"$G$, $N={N}$")
 a0.axvspan(0.30, 0.40, color="0.85", zorder=0)
-a0.set_xlabel("$x$"); a0.legend(fontsize=8, loc="upper right")
+a0.set_xlabel("$x$"); a0.legend(fontsize=9, loc="upper right")
 a0.set_title("Weierstrass y red shallow (mín. cuadrados)")
 
 m = (x_ev > 0.30) & (x_ev < 0.40)
@@ -98,7 +98,7 @@ a1.plot(x_ev[m], y_vis[m], color="0.2", lw=0.5, label="$W$")
 G_esc, G_ale = redes_vis[N_VIS[1]]
 a1.plot(x_ev[m], G_esc(x_ev[m]), color="#7570b3", lw=1.0, label=f"escalera, $N={N_VIS[1]}$")
 a1.plot(x_ev[m], G_ale(x_ev[m, None]), color="#d62728", lw=1.2, label=f"mín. cuadrados, $N={N_VIS[1]}$")
-a1.set_xlabel("$x$"); a1.legend(fontsize=8, loc="lower right")
+a1.set_xlabel("$x$"); a1.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False)
 a1.set_title(r"Acercamiento: $x\in[0.30,\,0.40]$")
 
 a2 = fig.add_subplot(rejilla[0, 2])
@@ -109,11 +109,17 @@ for a in VALORES_A:
     a2.loglog(Ns, e_ale, "o-", color=c, ms=4, label=fr"$a={a}$, $\alpha={alfa:.2f}$")
     a2.loglog(Ns, e_esc, "s:", color=c, ms=3, mfc="none")
     a2.loglog(Ns, e_ale[2] * (Ns / Ns[2]) ** (-alfa), "-", color=c, lw=3, alpha=0.18)
-a2.plot([], [], "ko-", ms=4, label="mín. cuadrados")
-a2.plot([], [], "ks:", ms=3, mfc="none", label="escalera")
-a2.plot([], [], "k-", lw=3, alpha=0.18, label=r"pendiente $-\alpha$")
+# Dos leyendas: color = valor de a (con su tasa) y estilo = método
+from matplotlib.lines import Line2D  # noqa: E402
+ley_a = a2.legend(fontsize=9, loc="lower left")
+a2.add_artist(ley_a)
+a2.legend(handles=[
+    Line2D([], [], color="k", marker="o", ms=4, label="mín. cuadrados"),
+    Line2D([], [], color="k", ls=":", marker="s", ms=3, mfc="none", label="escalera"),
+    Line2D([], [], color="k", lw=3, alpha=0.18, label=r"pendiente $-\alpha$"),
+], fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False,
+   handlelength=2.5, columnspacing=1.0)
 a2.set_xlabel("número de neuronas $N$"); a2.set_ylabel("error sup. relativo")
 a2.set_title(r"Error $\sim N^{-\alpha}$")
 a2.grid(True, which="both", alpha=0.3)
-a2.legend(fontsize=7, ncol=2, loc="lower left")
 guardar_figura(fig, "weierstrass")
