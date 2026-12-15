@@ -34,7 +34,7 @@ gh run list --limit 3         # ver el último build
 - [x] `eq:DLObjective` indefinida (15-dic: ecuación movida a `ejemplo-juguete.tex`; si se vuelve a incluir `problema-aprendizaje.tex`, quitar una de las dos etiquetas): `problema-aprendizaje.tex` está comentado en `main.tex`.
 - [ ] Usar `\num{}` en las demás secciones (son de los colegas: p. ej. 28 × 28, 784).
 - [x] Leyendas pequeñas en el tercer panel de la figura 2 (15-dic: dos leyendas, la de estilo y la del acercamiento debajo del panel).
-- [ ] README de Overleaf (`src/tex/README.md`): actualizar el flujo (showyourwork,
+- [x] README de Overleaf (15-dic) (`src/tex/README.md`): actualizar el flujo (showyourwork,
       no subir nada a `figures/` ni `output/`).
 - [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
       tag `v1.0` + DOI de Zenodo y `CITATION.cff`.
