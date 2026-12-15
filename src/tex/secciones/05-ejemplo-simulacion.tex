@@ -96,10 +96,12 @@ $3a\ge 1$, $W$ no es diferenciable en ningún punto~\cite{Hardy1916}. Su
 rugosidad se mide con el exponente de Hölder~\cite{Hardy1916}
 \begin{equation}\label{eq:holder-weierstrass}
 	\begin{aligned}
-		\alpha &= \frac{\ln(1/a)}{\ln 3},
-		\\
-		|W(x)-W(y)| &\le C\,|x-y|^{\alpha}
-		\quad\text{para } x,y\in[0,1],
+		|W(x) & - W(y)| 
+            \le C\,|x-y|^{\alpha}
+        \\
+        \alpha &
+            = \frac{\ln(1/a)}{\ln 3},
+            \quad x, y \in[0,1],
 	\end{aligned}
 \end{equation}
 y su gráfica es un fractal de dimensión $2-\alpha$~\cite{Kaplan1984}. Usamos
@@ -180,16 +182,29 @@ cuánto pesa en $f$ la oscilación de frecuencia $\omega$, y $C_f$ suma esos
 pesos multiplicados por la frecuencia, es decir, mide cuánta oscilación rápida
 contiene $f$. Si $C_f<\infty$ y $\mu$ es una medida de probabilidad en la bola
 de radio $r$, existe una red con $N$ neuronas sigmoides $f_N$ tal que
-$\bigl(\int (f-f_N)^2\,d\mu\bigr)^{1/2}\le 2rC_f/\sqrt{N}$: la tasa
-$N^{-1/2}$ no depende de la dimensión~\cite{Barron1993}. Como
-$\cos(3^{n}\pi x)=\tfrac12\bigl(e^{i3^{n}\pi x}+e^{-i3^{n}\pi x}\bigr)$, el
-espectro de $W$ está concentrado en las frecuencias $\pm 3^{n}\pi$, con peso
-$a^{n}/2$ cada una ($\hat W$ es una suma de deltas de Dirac), así que la
-integral se vuelve una serie y $C_W=\pi\sum_{n\ge 0}(3a)^{n}$, que diverge si
-$3a\ge 1$. La garantía de Barron deja de aplicar justamente cuando $W$ no es
-diferenciable. Las
-redes profundas, en cambio, aprovechan la autosimilitud
-$W(x)=\cos(\pi x)+a\,W(3x)$ y aproximan $W$ con un error que decae
-exponencialmente en el número de parámetros~\cite{Elbrachter2021}. Las redes
-de una capa son universales, pero el número de neuronas que necesitan crece
-rápidamente con la rugosidad de la función.
+$$
+    \left(
+        \int (f-f_N)^2\,d\mu
+    \right)^{1/2}\le 
+    \frac{2rC_f}{\sqrt{N}}.
+$$ 
+Aquí la tasa $N^{-1/2}$ no depende de la dimensión~\cite{Barron1993}. 
+Usando la identidad de Euler podemos inferir que
+$$
+    \cos(3^{n}\pi x)=\tfrac12\bigl(e^{i3^{n}\pi x}+e^{-i3^{n}\pi x}\bigr),
+$$ 
+luego, el espectro de $W$ está concentrado en las frecuencias 
+$\pm 3^{n}\pi$, con peso $a^{n}/2$ cada una 
+($\hat W$ es una suma de deltas de Dirac), 
+así que la integral se vuelve una serie y 
+$$
+    C_W=\pi\sum_{n\ge 0}(3a)^{n},
+$$ 
+diverge si $3a\ge 1$. 
+La garantía de Barron deja de aplicar justamente cuando $W$ no es
+diferenciable. Las redes profundas, en cambio, aprovechan 
+la autosimilitud $W(x)=\cos(\pi x)+a\,W(3x)$ y aproximan $W$ 
+con un error que decae exponencialmente en el número de 
+parámetros~\cite{Elbrachter2021}. Las redes de una capa son universales, pero 
+el número de neuronas que necesitan crece rápidamente con la rugosidad de la 
+función.

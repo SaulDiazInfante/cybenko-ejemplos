@@ -8,3 +8,75 @@
 % =====================================================================
 
 \todo{[SDI] Redactar introducción.}
+
+% ---------------------------------------------------------------------
+% Estructura según Wallwork, English for Writing Research Papers, 3.ª ed.
+% (Springer, 2023), cap. 14, secciones 14.4 y 14.5: diez partes; las marcadas
+% con (*) aparecen en casi toda introducción. Entre paréntesis, el número
+% de oraciones sugerido. Extensión total: no más del 20 % del artículo.
+% Tiempos: presente para el contexto conocido; pretérito perfecto
+% ("se ha estudiado", "hasta ahora no se ha...") para cómo se ha abordado
+% el problema hasta hoy. Comparar siempre lo que hicieron OTROS con lo que
+% hacemos NOSOTROS, y dejar claro de quién es cada trabajo.
+% Los encabezados \paragraph son andamiaje: quitarlos al terminar.
+% ---------------------------------------------------------------------
+
+\paragraph{Definition of the topic plus background}
+% (1--3 oraciones) Definir el tema y su contexto; aquí van notación y
+% términos clave. Idea: el aprendizaje automático aproxima funciones
+% desconocidas a partir de datos; una red neuronal de una capa oculta es
+% una suma de N funciones sigmoides; por qué el tema importa hoy.
+
+\paragraph{Accepted state of the art plus problem to be resolved}
+% (2--4 oraciones)* Lo que ya se acepta y el problema pendiente. Idea: el
+% teorema de Cybenko \cite{Cybenko1989} garantiza que estas redes aproximan
+% cualquier función continua; sin embargo, su prueba usa análisis funcional
+% (Hahn--Banach, Riesz) poco accesible para estudiantes, y el teorema no dice
+% cuántas neuronas hacen falta.
+
+\paragraph{Authors' objectives}
+% (1--2 oraciones)* Qué nos proponemos, en general. Idea: presentar el
+% teorema de manera autocontenida y mostrar con ejemplos qué garantiza y
+% qué no. Anticipar que es el resultado central que se demuestra en la
+% \cref{sec:cybenko}.
+
+\paragraph{Introduction to the literature}
+% (1--3 oraciones)* Puente hacia la literatura. Como la revisión va aparte
+% (acuerdo del 10-dic), basta con remitir a la \cref{sec:literatura}.
+
+\paragraph{Review of the literature}
+% (de unas oraciones a páginas)* Aquí, solo lo indispensable para la
+% dirección del artículo; el resto va en la \cref{sec:literatura}.
+% Candidatos: Cybenko \cite{Cybenko1989}, Pinkus \cite{Pinkus1999} (visión
+% general), Barron \cite{Barron1993} (tasa N^{-1/2}), Elbrächter et al.
+% \cite{Elbrachter2021} (redes profundas). Señalar qué dejan sin resolver.
+% \todo{[SDI] ¿Agregar Hornik et al. (1989) a referencias.bib?}
+
+\paragraph{Authors' contribution}
+% (1--2 oraciones)* Cómo este trabajo avanza sobre lo anterior (partes 2,
+% 4 y 5). Idea: una exposición en español, con demostración completa y
+% ejemplos reproducibles con código público. Verificar antes de afirmar
+% "hasta donde sabemos...".
+
+\paragraph{Aim of the present work}
+% (1--2 oraciones)* En párrafo propio: objetivo concreto y método, para
+% que el árbitro no tenga dudas. Idea: demostrar el teorema de Cybenko
+% (\cref{sec:cybenko}) e ilustrarlo con dos ejemplos numéricos
+% (\cref{sec:ejemplo}).
+
+\paragraph{Main results of the present work}
+% (1--4 oraciones) Opcional. Idea: una red con N=512 neuronas reproduce el
+% tamaño final de una epidemia SIR (\cref{sec:ejemplo-sir}); para la función
+% de Weierstrass el error baja como N^{-\alpha}, de modo que funciones más
+% rugosas exigen muchas más neuronas (\cref{sec:ejemplo-weierstrass}).
+
+\paragraph{Future implications of the work}
+% (1--2 oraciones) Opcional; puede quedarse para las conclusiones. Idea: la
+% existencia no basta; el número de neuronas y el entrenamiento son las
+% preguntas prácticas.
+
+\paragraph{Outline of structure}
+% (3--4 oraciones muy cortas) La \cref{sec:literatura} revisa la literatura;
+% la \cref{sec:contexto} presenta las redes neuronales y su notación; la
+% \cref{sec:cybenko} demuestra el teorema; la \cref{sec:ejemplo} lo ilustra
+% con ejemplos numéricos, y la \cref{sec:conclusiones} concluye.
