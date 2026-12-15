@@ -86,16 +86,18 @@ for a, ab, alfa, t_esc, t_ale, e8, e_ult in filas:
 lineas += [r"\hline", r"\end{tabular}", ""]
 (RESULTADOS / "weierstrass-tasas.tex").write_text("\n".join(lineas), encoding="utf-8")
 
-# Figura 2 (190 mm de ancho, proporción áurea): fila 1, W y redes en tres
-# acercamientos sucesivos (cada panel marca la ventana del siguiente, como en
-# indicate_inset_zoom); fila 2, error local |W - G_N| en escala log; fila 3, error
-# uniforme contra N.
+# Figura 2 (proporción áurea): fila 1, W y redes en tres acercamientos sucesivos
+# (cada panel marca la ventana del siguiente, como en indicate_inset_zoom); fila 2,
+# error local |W - G_N| en escala log; fila 3, error uniforme contra N.
+# Se guarda en dos anchos:
+#   weierstrass.pdf        165.9 mm = ancho de texto de SahuarUS (carta, márgenes de 25 mm)
+#   weierstrass-190mm.pdf  190 mm, respaldo para otros documentos o presentaciones
 from matplotlib.lines import Line2D  # noqa: E402
 from scipy.ndimage import maximum_filter1d  # noqa: E402
 
 MM = 1 / 25.4
-ANCHO = 190 * MM
-ALTO = ANCHO / ((1 + 5**0.5) / 2)
+PHI = (1 + 5**0.5) / 2
+ANCHOS_MM = {"weierstrass": 215.9 - 2 * 25, "weierstrass-190mm": 190}
 VENTANAS = [(0.0, 1.0), (0.30, 0.40), (0.33, 0.34)]
 PUNTOS = 8000
 COLOR_N = {16: "#3b4cc0", 128: "#d62728", N_FINO: "#e6a100"}
@@ -103,62 +105,73 @@ GROSOR_N = {16: 1.3, 128: 1.0, N_FINO: 0.8}
 
 plt.rcParams.update({"font.size": 7.5, "axes.titlesize": 8, "legend.fontsize": 7,
                      "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
-                     "savefig.bbox": "standard"})
-fig = plt.figure(figsize=(ANCHO, ALTO), layout="constrained")
-rejilla = fig.add_gridspec(3, 3, height_ratios=[1, 0.8, 1.1])
-ejes_f = [fig.add_subplot(rejilla[0, k]) for k in range(3)]
-ejes_e = [fig.add_subplot(rejilla[1, k], sharex=ejes_f[k]) for k in range(3)]
+                     "savefig.bbox": "standard"})  # tamaño exacto, sin recorte
 
-for k, (x0, x1) in enumerate(VENTANAS):
-    x = np.linspace(x0, x1, PUNTOS)
-    y = weierstrass(x, A_VIS)
-    af, ae = ejes_f[k], ejes_e[k]
-    # error local: máximo de |W - G| en ventanas móviles del 2 % del ancho del
-    # panel, pero nunca más angostas que 2/N_FINO (la escala de la red más fina)
-    ventana_max = int(max(0.02 * (x1 - x0), 2 / N_FINO) / (x[1] - x[0]))
-    af.plot(x, y, color="0.15", lw=0.4, label="$W$")
-    G_esc = redes_vis[N_FINO][0](x)
-    af.plot(x, G_esc, color=COLOR_N[N_FINO], lw=0.8, ls=(0, (1.5, 1.5)), label=f"escalera\n$N={N_FINO}$")
-    for N in N_VIS:
-        g = redes_vis[N][1](x[:, None])
-        af.plot(x, g, color=COLOR_N[N], lw=GROSOR_N[N], label=f"$G_{{{N}}}$ (mín. cuad.)")
-        ae.semilogy(x, maximum_filter1d(np.abs(y - g), ventana_max), color=COLOR_N[N], lw=0.8)
-    ae.semilogy(x, maximum_filter1d(np.abs(y - G_esc), ventana_max), color=COLOR_N[N_FINO],
-                lw=0.8, ls=(0, (1.5, 1.5)))
-    ae.set_ylim(3e-4, 1)
-    margen = 0.12 * (y.max() - y.min())
-    af.set_xlim(x0, x1)
-    af.set_ylim(y.min() - margen, y.max() + margen)  # las redes que se salen, se salen
-    af.tick_params(labelbottom=False)
-    ae.set_xlabel("$x$", labelpad=1)
-    af.set_title(rf"$x\in[{x0:g},\,{x1:g}]$" + ("" if k == 0 else rf"  ($\times{1 / (x1 - x0):.0f}$)"))
-for k in range(2):  # rectángulo y conectores hacia el siguiente acercamiento
-    ind = ejes_f[k].indicate_inset_zoom(ejes_f[k + 1], edgecolor="0.3", lw=0.6, alpha=1)
-    for artista in [ind, *getattr(ind, "connectors", ())]:
-        artista.set_in_layout(False)  # que los conectores no encojan los paneles
-ejes_f[0].set_ylabel("$W$ y $G_N$")
-ejes_e[0].set_ylabel(r"$|W-G_N|$ local")
-h, l = ejes_f[0].get_legend_handles_labels()
-orden = [0, 2, 3, 4, 1]  # W, redes de mínimos cuadrados por N, escalera al final
-ejes_f[2].legend([h[i] for i in orden], [l[i] for i in orden], loc="upper left",
-                 bbox_to_anchor=(1.04, 1), frameon=False, handlelength=1.6)
 
-a2 = fig.add_subplot(rejilla[2, :])
-Ns = np.array(NEURONAS)
-for a in VALORES_A:
-    e_esc, e_ale, alfa = errores[a]
-    c = COLORES[a]
-    a2.loglog(Ns, e_ale, "o-", color=c, ms=3, lw=1, label=fr"$a={a}$, $\alpha={alfa:.2f}$")
-    a2.loglog(Ns, e_esc, "s:", color=c, ms=2.5, lw=1, mfc="none")
-    a2.loglog(Ns, e_ale[2] * (Ns / Ns[2]) ** (-alfa), "-", color=c, lw=3, alpha=0.18)
-ley_a = a2.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False, title="color: $a$")
-a2.add_artist(ley_a)
-a2.legend(handles=[
-    Line2D([], [], color="k", marker="o", ms=3, lw=1, label="mín. cuadrados"),
-    Line2D([], [], color="k", ls=":", marker="s", ms=2.5, lw=1, mfc="none", label="escalera"),
-    Line2D([], [], color="k", lw=3, alpha=0.18, label=r"pendiente $-\alpha$"),
-], loc="lower left", bbox_to_anchor=(1.01, 0), frameon=False, title="estilo: método")
-a2.set_xlabel("número de neuronas $N$", labelpad=1); a2.set_ylabel("error sup. relativo")
-a2.set_xticks(Ns, [str(n) for n in Ns]); a2.minorticks_off()
-a2.grid(True, which="major", alpha=0.3)
-guardar_figura(fig, "weierstrass")
+def dibujar_figura(ancho_mm, nombre):
+    ANCHO = ancho_mm * MM
+    ALTO = ANCHO / PHI
+    fig = plt.figure(figsize=(ANCHO, ALTO), layout="constrained")
+    rejilla = fig.add_gridspec(3, 3, height_ratios=[1, 0.8, 1.1])
+    ejes_f = [fig.add_subplot(rejilla[0, k]) for k in range(3)]
+    ejes_e = [fig.add_subplot(rejilla[1, k], sharex=ejes_f[k]) for k in range(3)]
+
+    for k, (x0, x1) in enumerate(VENTANAS):
+        x = np.linspace(x0, x1, PUNTOS)
+        y = weierstrass(x, A_VIS)
+        af, ae = ejes_f[k], ejes_e[k]
+        # error local: máximo de |W - G| en ventanas móviles del 2 % del ancho del
+        # panel, pero nunca más angostas que 2/N_FINO (la escala de la red más fina)
+        ventana_max = int(max(0.02 * (x1 - x0), 2 / N_FINO) / (x[1] - x[0]))
+        af.plot(x, y, color="0.15", lw=0.4, label="$W$")
+        G_esc = redes_vis[N_FINO][0](x)
+        af.plot(x, G_esc, color=COLOR_N[N_FINO], lw=0.8, ls=(0, (1.5, 1.5)), label=f"escalera\n$N={N_FINO}$")
+        for N in N_VIS:
+            g = redes_vis[N][1](x[:, None])
+            af.plot(x, g, color=COLOR_N[N], lw=GROSOR_N[N], label=f"$G_{{{N}}}$ (mín. cuad.)")
+            ae.semilogy(x, maximum_filter1d(np.abs(y - g), ventana_max), color=COLOR_N[N], lw=0.8)
+        ae.semilogy(x, maximum_filter1d(np.abs(y - G_esc), ventana_max), color=COLOR_N[N_FINO],
+                    lw=0.8, ls=(0, (1.5, 1.5)))
+        ae.set_ylim(3e-4, 1)
+        margen = 0.12 * (y.max() - y.min())
+        af.set_xlim(x0, x1)
+        af.set_ylim(y.min() - margen, y.max() + margen)  # las redes que se salen, se salen
+        af.tick_params(labelbottom=False)
+        ae.set_xlabel("$x$", labelpad=1)
+        af.set_title(rf"$x\in[{x0:g},\,{x1:g}]$" + ("" if k == 0 else rf"  ($\times{1 / (x1 - x0):.0f}$)"))
+    for k in range(2):  # rectángulo y conectores hacia el siguiente acercamiento
+        ind = ejes_f[k].indicate_inset_zoom(ejes_f[k + 1], edgecolor="0.3", lw=0.6, alpha=1)
+        for artista in [ind, *getattr(ind, "connectors", ())]:
+            artista.set_in_layout(False)  # que los conectores no encojan los paneles
+    ejes_f[0].set_ylabel("$W$ y $G_N$")
+    ejes_e[0].set_ylabel(r"$|W-G_N|$ local")
+    h, l = ejes_f[0].get_legend_handles_labels()
+    orden = [0, 2, 3, 4, 1]  # W, redes de mínimos cuadrados por N, escalera al final
+    ejes_f[2].legend([h[i] for i in orden], [l[i] for i in orden], loc="upper left",
+                     bbox_to_anchor=(1.04, 1), frameon=False, handlelength=1.6)
+
+    a2 = fig.add_subplot(rejilla[2, :])
+    Ns = np.array(NEURONAS)
+    for a in VALORES_A:
+        e_esc, e_ale, alfa = errores[a]
+        c = COLORES[a]
+        a2.loglog(Ns, e_ale, "o-", color=c, ms=3, lw=1, label=fr"$a={a}$, $\alpha={alfa:.2f}$")
+        a2.loglog(Ns, e_esc, "s:", color=c, ms=2.5, lw=1, mfc="none")
+        a2.loglog(Ns, e_ale[2] * (Ns / Ns[2]) ** (-alfa), "-", color=c, lw=3, alpha=0.18)
+    # una sola leyenda: colores (valor de a) y luego estilos (método)
+    h_a, l_a = a2.get_legend_handles_labels()
+    h_m = [
+        Line2D([], [], color="k", marker="o", ms=3, lw=1, label="mín. cuadrados"),
+        Line2D([], [], color="k", ls=":", marker="s", ms=2.5, lw=1, mfc="none", label="escalera"),
+        Line2D([], [], color="k", lw=3, alpha=0.18, label=r"pendiente $-\alpha$"),
+    ]
+    a2.legend(h_a + h_m, l_a + [h.get_label() for h in h_m], loc="center left",
+              bbox_to_anchor=(1.01, 0.5), frameon=False, labelspacing=0.35, handlelength=1.8)
+    a2.set_xlabel("número de neuronas $N$", labelpad=1); a2.set_ylabel("error sup. relativo")
+    a2.set_xticks(Ns, [str(n) for n in Ns]); a2.minorticks_off()
+    a2.grid(True, which="major", alpha=0.3)
+    guardar_figura(fig, nombre)
+
+
+for nombre, ancho_mm in ANCHOS_MM.items():
+    dibujar_figura(ancho_mm, nombre)
