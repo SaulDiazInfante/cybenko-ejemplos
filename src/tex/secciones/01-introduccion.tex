@@ -55,16 +55,38 @@ $|\red{x}-f(x)|<\varepsilon$ para todo $x\in\In$.
 % Borrador SDI/Claude, 15-dic: revisar.
 
 Desde 1989, la comunidad acepta este teorema como el fundamento teórico de las
-redes neuronales, y la teoría de aproximación lo ha extendido a otras
-funciones de activación y otras arquitecturas; Pinkus~\cite{Pinkus1999}
-reúne esos resultados. Sin embargo, la demostración de Cybenko cabe en pocas
-páginas porque descansa en herramientas de análisis funcional (el teorema de
-Hahn--Banach, el teorema de representación de Riesz y la transformada de
-Fourier de una medida) que un estudiante de licenciatura rara vez conoce
-después de uno o dos cursos de análisis real. Además, el teorema garantiza
-que la red existe, pero no dice cuántas neuronas necesita ni cómo encontrar
-sus parámetros; Barron~\cite{Barron1993} acotó el número de neuronas, pero
-solo para funciones cuyo espectro de Fourier decae lo suficientemente rápido.
+redes neuronales. Ese mismo año, Hornik, Stinchcombe y White~\cite{Hornik1989}
+probaron un resultado más amplio: una red de una capa oculta con cualquier
+función sigmoidal aproxima cualquier función Borel-medible, no en la norma
+uniforme sino en medida, es decir, salvo en un conjunto de probabilidad tan
+pequeña como queramos. No podemos esperar una familia más amplia: toda red es
+continua y el límite uniforme de funciones continuas es continuo, así que solo
+las funciones continuas admiten aproximación uniforme, y para las demás la red
+se acerca en medida o en $L^p(\mu)$~\cite{Hornik1991}. Leshno, Lin, Pinkus y
+Schocken~\cite{Leshno1993} resolvieron la pregunta sobre la activación: si
+$\sigma$ es localmente acotada y continua por pedazos, una red de una capa
+oculta aproxima uniformemente en compactos toda función continua si y solo si
+$\sigma$ no es un polinomio. Pinkus~\cite{Pinkus1999} reúne esta teoría, y
+DeVore, Hanin y Petrova~\cite{DeVore2021} la actualizan para las redes
+profundas.
+
+Sin embargo, la demostración de Cybenko cabe en pocas páginas porque descansa
+en herramientas de análisis funcional (el teorema de Hahn--Banach, el teorema
+de representación de Riesz y la transformada de Fourier de una medida) que un
+estudiante de licenciatura rara vez conoce después de uno o dos cursos de
+análisis real. Además, el teorema garantiza que la red existe, pero no dice
+cuántas neuronas necesita ni cómo encontrar sus parámetros. La teoría de
+aproximación responde la primera pregunta cuando $f$ es suave.
+Barron~\cite{Barron1993} acotó el error por $C_f/\sqrt{N}$ cuando el espectro
+de Fourier de $f$ decae lo suficientemente rápido. Mhaskar~\cite{Mhaskar1996}
+mostró que, si $f$ tiene $r$ derivadas en $n$ variables, una red de una capa
+alcanza un error $\varepsilon$ con del orden de $\varepsilon^{-n/r}$ neuronas, y
+Yarotsky~\cite{Yarotsky2017} estimó también la profundidad: en el mismo caso,
+una red profunda con activación ReLU necesita del orden de $\ln(1/\varepsilon)$
+capas y $\varepsilon^{-n/r}\ln(1/\varepsilon)$ pesos. Para una función que solo
+es continua, como la de Weierstrass de la \cref{sec:ejemplo-weierstrass}, el
+número de neuronas depende de su módulo de continuidad y puede crecer muy
+rápido.
 
 \paragraph{Authors' objectives}
 % (1--2 oraciones)* Qué nos proponemos, en general. Idea: presentar el
