@@ -8,6 +8,7 @@ Uso:  python src/scripts/ejemplo_sir.py [--adam]
 import argparse
 
 import numpy as np
+from matplotlib.colors import ListedColormap
 
 from comun import guardar_csv, guardar_figura, plt
 from cybenko.funciones import R0_MAX, R0_MIN, malla, sir_en_cubo, tamano_final_sir
@@ -45,16 +46,28 @@ Z = y.reshape(nf, nf)
 # Vista girada: deja ver la meseta z = 0 (sin epidemia) y la subida a partir
 # del umbral, y pone el eje z a la izquierda para no chocar con el tercer panel.
 VISTA = dict(elev=25, azim=-130)
-fig = plt.figure(figsize=(14, 4.2))
+# Paleta plasma sin el extremo amarillo claro, para que las curvas de nivel
+# altas se distingan sobre el fondo blanco.
+PALETA = ListedColormap(plt.get_cmap("plasma")(np.linspace(0.0, 0.88, 256)))
+# Las curvas de nivel se proyectan en un piso por debajo de z = 0 para que la
+# meseta (sin epidemia) no las tape.
+PISO = -0.45
+NIVELES = np.linspace(0.1, 0.9, 9)
+r_umbral = np.linspace(1.0, R0_MAX, 200)
+fig = plt.figure(figsize=(14, 4.4))
 # Los dos paneles 3D juntos; separación aparte antes del mapa de error para que
 # su etiqueta p no se encime con los ticks del panel central.
 exterior = fig.add_gridspec(1, 2, width_ratios=[2.1, 1], wspace=0.14)
 paneles_3d = exterior[0, 0].subgridspec(1, 2, wspace=0.12)
 for k, (sup, titulo) in enumerate([(Z, "Exacta $z(R_0,p)$"), (G, f"Red $G$ con $N={N_vis}$")]):
     a = fig.add_subplot(paneles_3d[0, k], projection="3d")
-    a.plot_surface(R0, P, sup, cmap="viridis", linewidth=0, rstride=2, cstride=2)
+    a.plot_surface(R0, P, sup, cmap=PALETA, vmin=0, vmax=1, linewidth=0, rstride=2, cstride=2)
+    a.contour(R0, P, sup, levels=NIVELES, zdir="z", offset=PISO, cmap=PALETA,
+              vmin=0, vmax=1, linewidths=1.0)
+    a.plot(r_umbral, 1 - 1 / r_umbral, PISO, "k--", lw=1.0)
     a.view_init(**VISTA)
-    a.set_zlim(0, 1)
+    a.set_zlim(PISO, 1)
+    a.set_zticks([0, 0.5, 1])
     a.set_xlabel("$R_0$"); a.set_ylabel("$p$"); a.set_zlabel("$z$")
     a.set_box_aspect(None, zoom=1.08)
     a.set_title(titulo, pad=0)
