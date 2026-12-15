@@ -13,7 +13,7 @@ Uso:  python src/scripts/ejemplo_weierstrass.py
 """
 import numpy as np
 
-from comun import guardar_csv, guardar_figura, plt
+from comun import RESULTADOS, guardar_csv, guardar_figura, plt
 from cybenko.funciones import exponente_holder, weierstrass
 from cybenko.redes import RedEscalera, mejor_red
 
@@ -58,6 +58,25 @@ for a in VALORES_A:
     print(f"a={a}  alfa={alfa:.2f}  tasa escalera={-p_esc:.2f}  tasa aleatoria={-p_ale:.2f}")
 guardar_csv(filas, "weierstrass_tasas",
             ["a", "ab", "alfa", "tasa_escalera", "tasa_aleatoria", "error_N8", "error_N1024"])
+
+# Tabla para el manuscrito: \variable{output/weierstrass-tasas.tex} dentro de un
+# entorno table. Reemplaza la tabla genérica que escribe guardar_csv.
+lineas = [
+    "% Generado por src/scripts/ejemplo_weierstrass.py; no editar a mano.",
+    r"\begin{tabular}{cccccc}",
+    r"\hline",
+    r"$a$ & $3a$ & $\alpha$ & Pendiente & Pendiente & Error con \\",
+    r" & & (teórica) & escalera & mín.\ cuadrados & $N=8\to 1024$ \\",
+    r"\hline",
+]
+for a, ab, alfa, t_esc, t_ale, e8, e1024 in filas:
+    nota = r"\,$^{*}$" if ab < 1 else ""
+    lineas.append(
+        f"${a}$ & ${ab}$ & ${alfa:.2f}${nota} & ${t_esc:.2f}$ & ${t_ale:.2f}$ & "
+        f"{100 * e8:.1f}\\,\\% $\\to$ {100 * e1024:.2f}\\,\\% \\\\"
+    )
+lineas += [r"\hline", r"\end{tabular}", ""]
+(RESULTADOS / "weierstrass-tasas.tex").write_text("\n".join(lineas), encoding="utf-8")
 
 # Figura: función y redes, acercamiento, y error contra N
 fig = plt.figure(figsize=(14, 4))
