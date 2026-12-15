@@ -42,15 +42,24 @@ guardar_csv(filas, "sir_error_vs_N", ["N", "escala", "error_sup", "rmse"])
 N_vis = 512
 G = redes[N_vis](X).reshape(nf, nf)
 Z = y.reshape(nf, nf)
-fig = plt.figure(figsize=(14, 4))
-a = fig.add_subplot(1, 3, 1, projection="3d")
-a.plot_surface(R0, P, Z, cmap="viridis", linewidth=0, rstride=2, cstride=2)
-a.set_xlabel("$R_0$"); a.set_ylabel("$p$"); a.set_title("Exacta $z(R_0,p)$")
-a = fig.add_subplot(1, 3, 2, projection="3d")
-a.plot_surface(R0, P, G, cmap="viridis", linewidth=0, rstride=2, cstride=2)
-a.set_xlabel("$R_0$"); a.set_ylabel("$p$"); a.set_title(f"Red $G$ con $N={N_vis}$")
-a = fig.add_subplot(1, 3, 3)
-im = a.pcolormesh(R0, P, np.abs(G - Z), shading="auto", cmap="magma")
+# Vista girada: deja ver la meseta z = 0 (sin epidemia) y la subida a partir
+# del umbral, y pone el eje z a la izquierda para no chocar con el tercer panel.
+VISTA = dict(elev=25, azim=-130)
+fig = plt.figure(figsize=(14, 4.2))
+# Los dos paneles 3D juntos; separación aparte antes del mapa de error para que
+# su etiqueta p no se encime con los ticks del panel central.
+exterior = fig.add_gridspec(1, 2, width_ratios=[2.1, 1], wspace=0.14)
+paneles_3d = exterior[0, 0].subgridspec(1, 2, wspace=0.12)
+for k, (sup, titulo) in enumerate([(Z, "Exacta $z(R_0,p)$"), (G, f"Red $G$ con $N={N_vis}$")]):
+    a = fig.add_subplot(paneles_3d[0, k], projection="3d")
+    a.plot_surface(R0, P, sup, cmap="viridis", linewidth=0, rstride=2, cstride=2)
+    a.view_init(**VISTA)
+    a.set_zlim(0, 1)
+    a.set_xlabel("$R_0$"); a.set_ylabel("$p$"); a.set_zlabel("$z$")
+    a.set_box_aspect(None, zoom=1.08)
+    a.set_title(titulo, pad=0)
+a = fig.add_subplot(exterior[0, 1])
+im = a.pcolormesh(R0, P, np.abs(G - Z), shading="auto", cmap="magma", rasterized=True)
 r = np.linspace(1.0, R0_MAX, 200)
 a.plot(r, 1 - 1 / r, "w--", lw=1.2, label="umbral $R_0(1-p)=1$")
 a.set_xlabel("$R_0$"); a.set_ylabel("$p$"); a.set_title("$|z-G|$")
