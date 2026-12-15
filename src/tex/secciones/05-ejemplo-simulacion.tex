@@ -90,12 +90,22 @@ dónde llega esa hipótesis tomamos la función de Weierstrass
 	\qquad x\in[0,1],\quad 0<a<1.
 \end{equation}
 La serie converge uniformemente, así que $W$ es continua; sin embargo, si
-$3a\ge 1$, $W$ no es diferenciable en ningún punto~\cite{Hardy1916}. Su
-rugosidad se mide con el exponente de Hölder $\alpha=\ln(1/a)/\ln 3$:
-$|W(x)-W(y)|\le C|x-y|^{\alpha}$~\cite{Hardy1916}, y su gráfica es un fractal
-de dimensión $2-\alpha$~\cite{Kaplan1984}. Usamos tres valores: $a=0.3$
-($3a<1$, $W$ es derivable con continuidad y tomamos $\alpha=1$), $a=0.5$
-($\alpha\approx 0.63$) y $a=0.7$ ($\alpha\approx 0.32$).
+$$3 a\ge 1, $$ 
+$W$ no es diferenciable en ningún punto~\cite{Hardy1916}. Su
+rugosidad se mide con el exponente de Hölder 
+\begin{equation}
+    \begin{aligned}
+        \alpha &=
+            \ln(1/a)/\ln 3
+        \\
+        |W(x)-W(y)|
+            &\le 
+            C|x-y|^{\alpha}
+    \end{aligned}
+\end{equation}
+~\cite{Hardy1916}, y su gráfica es un fractal
+de dimensión $2-\alpha$~\cite{Kaplan1984}. Usamos tres valores: 
+$a=0.3$, $a=0.5$ ($\alpha\approx 0.63$) y $a=0.7$ ($\alpha\approx 0.32$), ($3a<1$, $W$ es derivable con continuidad y tomamos $\alpha=1$).
 
 Comparamos dos redes de una capa oculta con $N$ neuronas sigmoides. La
 primera se construye a mano, sin entrenamiento: con los nodos $x_j=j/N$ y
