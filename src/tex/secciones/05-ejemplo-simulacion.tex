@@ -169,7 +169,35 @@ En la práctica, reducir el error a la mitad exige multiplicar el número de
 neuronas por $2^{1/\alpha}$: unas $\num{3}$ veces si $a=\num{0.5}$, pero casi $\num{9}$ veces si
 $a=\num{0.7}$, donde pasar de $\num{8}$ a $\num{4096}$ neuronas solo baja el error relativo de
 \qty{25}{\percent} a \qty{4}{\percent}. Esto no contradice el teorema de Cybenko, que garantiza la
-existencia de la aproximación pero no dice cuántas neuronas requiere. Barron
+existencia de la aproximación pero no dice cuántas neuronas requiere.
+
+% Macros \EpsWeierstrass, \NeuronasAjusteA..C y \NeuronasHolderA..C:
+% las calcula src/scripts/ejemplo_weierstrass.py (no editar los números a mano).
+\variable{output/weierstrass-neuronas.tex}%
+% Respaldo para el paso de preprocesamiento de showyourwork, en el que
+% \variable no carga el archivo; si las macros ya existen, no hace nada.
+\providecommand{\EpsWeierstrass}{?}\providecommand{\NeuronasAjusteA}{?}%
+\providecommand{\NeuronasAjusteB}{?}\providecommand{\NeuronasAjusteC}{?}%
+\providecommand{\NeuronasHolderA}{?}\providecommand{\NeuronasHolderB}{?}%
+\providecommand{\NeuronasHolderC}{?}%
+Las pendientes medidas nos permiten estimar cuántas neuronas necesitaría la
+red de mínimos cuadrados para alcanzar un error uniforme relativo de
+$\varepsilon=\EpsWeierstrass$. Si ajustamos $e(N)\approx C N^{-p}$ a los errores
+de la \cref{fig:weierstrass} y despejamos $N=(C/\varepsilon)^{1/p}$, obtenemos
+unas \NeuronasAjusteA{} neuronas para $a=\num{0.3}$, \NeuronasAjusteB{} para
+$a=\num{0.5}$ y \NeuronasAjusteC{} para $a=\num{0.7}$. La estimación de
+Mhaskar~\cite{Mhaskar1996} que citamos en la \cref{sec:introduccion},
+$\varepsilon^{-n/r}$, sugiere por analogía el orden $\varepsilon^{-1/\alpha}$ si
+tomamos $n=1$ y sustituimos la regularidad $r$ por el exponente de
+Hölder~$\alpha$; ese orden da \NeuronasHolderA{}, \NeuronasHolderB{} y
+\NeuronasHolderC{} neuronas, respectivamente. Las dos estimaciones coinciden en
+orden de magnitud y muestran el costo de la rugosidad: con $a=\num{0.3}$ bastan
+unos cientos de neuronas, con $a=\num{0.5}$ hacen falta decenas de miles y con
+$a=\num{0.7}$, del orden de mil millones. Para $a=\num{0.5}$ y $a=\num{0.7}$
+estas cifras extrapolan la tendencia más allá de $N=\num{4096}$, el mayor valor
+que medimos, y suponen que la tasa se mantiene.
+
+Barron
 cuantificó la aproximación para funciones $f\colon\R^d\to\R$ que se escriben
 como superposición de ondas planas,
 \begin{equation}\label{eq:barron}
