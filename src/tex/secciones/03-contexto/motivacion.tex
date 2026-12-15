@@ -9,7 +9,7 @@ de imagenes. El conjunto de datos MNIST.
 
 El conjunto de datos MNIST (Modified National Institute of Standards
 and Technology database) es un conjunto de imagenes de digitos (numéros
-entre 0 y 9) en blanco y negro escritos a mano de tamaño $28\times28$
+entre 0 y 9) en blanco y negro escritos a mano de tamaño \numproduct{28 x 28}
 pixeles. Fue construido en 1994 por la oficina del Censo de los Estados
 Unidos por el intéres de automatizar la digitalización de formatos
 censales.
@@ -18,8 +18,8 @@ El problema es sencillo, reconocer el digito escrito en la imagen.
 Sin embargo, usando métodos convencionales es problemático. Una imagen
 de MNIST puede verse como una matriz de $28$ renglones y 28 columnas
 donde cada componente es el color del pixel, 1 si es blanco, 0 si
-es negro. Entonces nuestro algoritmo debe procesar una matriz de 784
-componentes e identificar el digito escrito en 70,000 imagenes distintas,
+es negro. Entonces nuestro algoritmo debe procesar una matriz de \num{784}
+componentes e identificar el digito escrito en \num{70000} imagenes distintas,
 donde los digitos pueden deformarse ligeramente y/o haber digitos
 diferentes pero similares bajo la vista (Por ejemplo, el 8 y el 3
 escritos a mano).

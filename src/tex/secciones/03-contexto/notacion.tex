@@ -6,7 +6,7 @@ En esta sección comenzaremos a dar nombre y forma a algunos conceptos
 que usaremos más adelante. 
 
 En el problema de MNIST mencionamos que una imagen puede verse como
-una matriz de $28\times28$ pixeles. Una imagen, llamemosla $p$,
+una matriz de \numproduct{28 x 28} pixeles. Una imagen, llamemosla $p$,
 de MNIST podemos representarla como la siguiente matriz
 \[
 p=\begin{array}{c}
@@ -22,7 +22,7 @@ Notemos que $i,j$ pueden tomar valores enteros desde $1$ al 28.
 Además, vimos que $p_{i,j}=1$ si el pixel en la posición $\left(i,j\right)$
 es blanco,y $p_{i,j}=0$ si el pixel es negro. Con todo lo anterior,
 podemos ver el conjunto de datos MNIST como el conjunto de todas las
-matrices de $28\times28$ tales que $p_{i,j}=1$ o $p_{i,j}=0$. Escrito,
+matrices de \numproduct{28 x 28} tales que $p_{i,j}=1$ o $p_{i,j}=0$. Escrito,
 usando la notación del articulo sería 
 \[
 \text{MNIST}\stackrel{\text{def}}{=}\left\{ p\in\mathbb{R}^{28\times28}:p_{ij}\in\left\{ 0,1\right\} ,\forall i,j=1,\ldots,28\right\} .
@@ -34,7 +34,7 @@ un conjunto. Un conjunto es un listado de objetos que satisfacen ciertas
 condiciones. Por ejemplo, $p\in\mathbb{R}^{28\times28}$ reprsenta
 a todos los objetos $p$ que pertenecen al conjunto $\mathbb{R}^{28\times28}$,
 donde $\mathbb{R}^{28\times28}$ es el conjunto de todas las matrices
-con coeficientes reales $\left(\mathbb{R}\right)$ de tamaño $28\times28$,
+con coeficientes reales $\left(\mathbb{R}\right)$ de tamaño \numproduct{28 x 28},
 aplicando las ideas anteriores tendriamos que para $m,n$ enteros
 positivos
 \[
@@ -83,7 +83,7 @@ de clasificiación de imagenes. El conjunto de datos MNIST.
 
 El conjunto de datos MNIST (Modified National Institute of Standards
 and Technology database) es un conjunto de imagenes de digitos (numéros
-entre 0 y 9) en blanco y negro escritos a mano de tamaño $28\times28$
+entre 0 y 9) en blanco y negro escritos a mano de tamaño \numproduct{28 x 28}
 pixeles. Fue construido en 1994 por la oficina del Censo de los Estados
 Unidos por el intéres de automatizar la digitalización de formatos
 censales.
@@ -92,8 +92,8 @@ El problema es sencillo, reconocer el digito escrito en la imagen.
 Sin embargo, usando métodos convencionales es problemático. Una imagen
 de MNIST puede verse como una matriz de $28$ renglones y 28 columnas
 donde cada componente es el color del pixel, 1 si es blanco, 0 si
-es negro. Entonces nuestro algoritmo debe procesar una matriz de 784
-componentes e identificar el digito escrito en 70,000 imagenes distintas,
+es negro. Entonces nuestro algoritmo debe procesar una matriz de \num{784}
+componentes e identificar el digito escrito en \num{70000} imagenes distintas,
 donde los digitos pueden deformarse ligeramente y/o haber digitos
 diferentes pero similares bajo la vista (Por ejemplo, el 8 y el 3
 escritos a mano).
