@@ -102,15 +102,15 @@ def num_si(x):
 
 
 macros = ["% Generado por src/scripts/ejemplo_weierstrass.py; no editar a mano.",
-          rf"\newcommand{{\EpsWeierstrass}}{{\num[print-unity-mantissa=false]{{{EPS:.0e}}}}}%"]
+          rf"\providecommand{{\EpsWeierstrass}}{{\num[print-unity-mantissa=false]{{{EPS:.0e}}}}}%"]
 for letra, a in zip("ABC", VALORES_A):
     e_esc, e_ale, alfa = errores[a]
     pend, logC = np.polyfit(np.log(NEURONAS[2:]), np.log(e_ale[2:]), 1)
     N_ajuste = (np.exp(logC) / EPS) ** (1 / -pend)
     N_holder = EPS ** (-1 / alfa)
     print(f"a={a}: N(eps={EPS:g}) ajuste ~ {N_ajuste:.3g}, eps^(-1/alfa) ~ {N_holder:.3g}")
-    macros += [rf"\newcommand{{\NeuronasAjuste{letra}}}{{\num{{{num_si(N_ajuste)}}}}}%",
-               rf"\newcommand{{\NeuronasHolder{letra}}}{{\num{{{num_si(N_holder)}}}}}%"]
+    macros += [rf"\providecommand{{\NeuronasAjuste{letra}}}{{\num{{{num_si(N_ajuste)}}}}}%",
+               rf"\providecommand{{\NeuronasHolder{letra}}}{{\num{{{num_si(N_holder)}}}}}%"]
 (RESULTADOS / "weierstrass-neuronas.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")
 
 # Figura 2 (proporción áurea): fila 1, W y redes en tres acercamientos sucesivos
