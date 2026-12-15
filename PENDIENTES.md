@@ -31,7 +31,7 @@ gh run list --limit 3         # ver el último build
 - [x] Pie de la figura 1: mencionar las curvas de nivel y la línea del umbral (15-dic, vía MCP).
 - [x] `\notaautores` en `main.tex` (15-dic, vía MCP): ordenar como el nuevo orden de autores
       (Peña, Díaz Infante, González).
-- [ ] `eq:DLObjective` indefinida: `problema-aprendizaje.tex` está comentado en `main.tex`.
+- [x] `eq:DLObjective` indefinida (15-dic: ecuación movida a `ejemplo-juguete.tex`; si se vuelve a incluir `problema-aprendizaje.tex`, quitar una de las dos etiquetas): `problema-aprendizaje.tex` está comentado en `main.tex`.
 - [ ] Usar `\num{}` en las demás secciones (son de los colegas: p. ej. 28 × 28, 784).
 - [x] Leyendas pequeñas en el tercer panel de la figura 2 (15-dic: dos leyendas, la de estilo y la del acercamiento debajo del panel).
 - [ ] README de Overleaf (`src/tex/README.md`): actualizar el flujo (showyourwork,
