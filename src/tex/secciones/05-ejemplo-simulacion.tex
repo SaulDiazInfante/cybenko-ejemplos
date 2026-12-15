@@ -1,4 +1,4 @@
-\todo{[SDI/DP] Revisar el texto del ejemplo SIR (borrador).}
+no\todo{[SDI/DP] Revisar el texto del ejemplo SIR (borrador).}
 
 \subsection{Tamaño final de una epidemia SIR}\label{sec:ejemplo-sir}
 
@@ -74,8 +74,10 @@ disponible en un repositorio público\footnote{\url{https://github.com/SaulDiazI
 	\includegraphics[width=\linewidth]{sir-superficies.pdf}
 	\caption{Tamaño final $z(R_0,p)$ de una epidemia SIR con vacunación:
 		solución exacta (izquierda), red de Cybenko con $N=\num{512}$ neuronas
-		(centro) y error absoluto (derecha). La línea discontinua marca el
-		umbral de inmunidad de rebaño $R_0(1-p)=1$.}
+		(centro) y error absoluto (derecha). Debajo de cada superficie se
+		proyectan sus curvas de nivel $z=0.1,0.2,\dots,0.9$. La línea
+		discontinua marca el umbral de inmunidad de rebaño $R_0(1-p)=1$, por
+		debajo del cual no hay epidemia ($z=0$).}
 	\label{fig:sir-superficies}
 	\script{ejemplo_sir.py}
 \end{figure}
