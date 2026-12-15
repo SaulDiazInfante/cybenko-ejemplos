@@ -32,7 +32,7 @@ gh run list --limit 3         # ver el último build
 - [x] `\notaautores` en `main.tex` (15-dic, vía MCP): ordenar como el nuevo orden de autores
       (Peña, Díaz Infante, González).
 - [x] `eq:DLObjective` indefinida (15-dic: ecuación movida a `ejemplo-juguete.tex`; si se vuelve a incluir `problema-aprendizaje.tex`, quitar una de las dos etiquetas): `problema-aprendizaje.tex` está comentado en `main.tex`.
-- [ ] Usar `\num{}` en las demás secciones (son de los colegas: p. ej. 28 × 28, 784).
+- [x] Usar `\num{}` en las demás secciones (15-dic: 28 × 28 con \numproduct, 784 y 70 000 en 03-contexto; los años y los exponentes de \mathbb{R}^{28\times28} se dejan igual).
 - [x] Leyendas pequeñas en el tercer panel de la figura 2 (15-dic: dos leyendas, la de estilo y la del acercamiento debajo del panel).
 - [x] README de Overleaf (15-dic) (`src/tex/README.md`): actualizar el flujo (showyourwork,
       no subir nada a `figures/` ni `output/`).
