@@ -50,3 +50,24 @@ def sir_en_cubo(X):
     """z como función de x in [0,1]^2, con R0 = R0_MIN + (R0_MAX - R0_MIN) x1 y p = x2."""
     R0 = R0_MIN + (R0_MAX - R0_MIN) * X[:, 0]
     return tamano_final_sir(R0, X[:, 1])
+
+
+# --- Función de Weierstrass ----------------------------------------------------
+B_WEIERSTRASS = 3  # entero impar
+
+
+def weierstrass(x, a, b=B_WEIERSTRASS, terminos=40):
+    """W(x) = sum_{n>=0} a^n cos(b^n pi x), truncada a `terminos` sumandos.
+
+    Con 0 < a < 1 es continua. Si ab >= 1 no es diferenciable en ningún punto
+    (Hardy, 1916) y es Hölder con exponente alfa = ln(1/a)/ln(b). El residuo de
+    la truncación es a lo más a^terminos/(1-a) (menor que 1e-5 para a <= 0.7).
+    """
+    x = np.asarray(x, dtype=float)
+    n = np.arange(terminos).reshape((-1,) + (1,) * x.ndim)
+    return np.sum(a**n * np.cos(b**n * np.pi * x), axis=0)
+
+
+def exponente_holder(a, b=B_WEIERSTRASS):
+    """Exponente de Hölder de W: min(1, ln(1/a)/ln(b)) (1 si ab < 1: W es C^1)."""
+    return min(1.0, np.log(1.0 / a) / np.log(b))

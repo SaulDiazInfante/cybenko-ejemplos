@@ -53,6 +53,19 @@ rule ejemplo_sir_ruido:
         "python src/scripts/ejemplo_sir_ruido.py"
 
 
+rule ejemplo_weierstrass:
+    input:
+        "src/scripts/ejemplo_weierstrass.py",
+        "src/scripts/comun.py",
+        "src/scripts/cybenko/funciones.py",
+        "src/scripts/cybenko/redes.py",
+    output:
+        figuras("weierstrass"),
+        tablas("weierstrass-tasas"),
+    shell:
+        "python src/scripts/ejemplo_weierstrass.py"
+
+
 # showyourwork resuelve todas las imágenes con la primera carpeta de
 # \graphicspath (figures/). Los logos de la plantilla y las figuras hechas
 # a mano (figuras/) se copian ahí para que el flujo las encuentre.
@@ -78,4 +91,4 @@ rule figura_a_mano:
         "cp {input} {output}"
 
 
-ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > logo_plantilla > figura_a_mano
+ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > logo_plantilla > figura_a_mano

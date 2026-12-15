@@ -18,6 +18,7 @@ mide en norma del supremo sobre una malla más fina que la de ajuste.
 | `src/scripts/ejemplo_fbm.py` | Superficie browniana fraccionaria (semilla fija), $H\in\{0.8,0.5,0.3\}$ | Función continua y **rugosa** (no diferenciable); más rugosidad exige más neuronas |
 | `src/scripts/ejemplo_sir.py` | Tamaño final de una epidemia SIR con vacunación, $z(R_0,p)$ | **Modelo conocido** con solución exacta; no diferenciable sobre el umbral de inmunidad de rebaño $R_0(1-p)=1$, donde se concentra el error |
 | `src/scripts/ejemplo_sir_ruido.py` | $z(R_0,p)$ observada con **ruido** de una encuesta serológica, $\mathrm{Binomial}(M,z)/M$ | Con datos ruidosos, más neuronas no siempre es mejor: **sobreajuste** |
+| `src/scripts/ejemplo_weierstrass.py` | Función de Weierstrass $W(x)=\sum a^n\cos(3^n\pi x)$, $a\in\{0.3,0.5,0.7\}$ | Continua y **no diferenciable en ningún punto**: una red shallow la aproxima, pero el error baja como $N^{-\alpha}$ ($\alpha$ = exponente de Hölder); se compara una red construida a mano (escalera de sigmoides) con mínimos cuadrados |
 
 El tamaño final resuelve $z=(1-p)\bigl(1-e^{-R_0 z}\bigr)$, cuya solución es
 $z=(1-p)+W_0(-a e^{-a})/R_0$ con $a=R_0(1-p)$ si $a>1$, y $z=0$ si $a\le 1$

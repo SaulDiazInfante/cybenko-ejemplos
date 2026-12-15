@@ -77,3 +77,26 @@ def entrenar_adam(Xtr, ytr, N, epocas=4000, lr=1e-2, semilla=0):
             return modelo(torch.tensor(Xn, dtype=torch.float32)).squeeze(-1).numpy()
 
     return G
+
+
+class RedEscalera:
+    """Red de una capa oculta construida a mano, sin entrenamiento (idea de la prueba en 1D).
+
+    Con nodos x_0 < ... < x_N y valores f(x_j), cada neurona es un escalón suave
+    que sube f(x_j) - f(x_{j-1}) en el punto medio entre x_{j-1} y x_j:
+
+        G(x) = f(x_0) + sum_{j=1}^N [f(x_j) - f(x_{j-1})] sigma(k (x - m_j)).
+
+    Si f tiene módulo de continuidad omega, el error sup es del orden de omega(1/N).
+    """
+
+    def __init__(self, nodos, valores, pendiente):
+        self.m = 0.5 * (nodos[1:] + nodos[:-1])
+        self.saltos = np.diff(valores)
+        self.base = valores[0]
+        self.k = pendiente
+        self.N = len(self.saltos)
+
+    def __call__(self, X):
+        x = np.asarray(X).reshape(-1)
+        return self.base + sigmoide(self.k * (x[:, None] - self.m[None, :])) @ self.saltos
