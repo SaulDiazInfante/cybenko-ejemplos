@@ -1,5 +1,7 @@
 \todo{[SDI/DP] Revisar el texto del ejemplo SIR (borrador).}
 
+\subsection{Tamaño final de una epidemia SIR}\label{sec:ejemplo-sir}
+
 Como primer ejemplo elegimos una función que proviene de un modelo
 epidemiológico clásico y cuya expresión exacta conocemos: el tamaño final
 de una epidemia en el modelo SIR de Kermack y
@@ -77,3 +79,70 @@ disponible en un repositorio público\footnote{\url{https://github.com/SaulDiazI
 	\label{fig:sir-superficies}
 	\script{ejemplo_sir.py}
 \end{figure}
+
+\subsection{Función de Weierstrass}\label{sec:ejemplo-weierstrass}
+\todo{[SDI/DP] Revisar el texto del ejemplo de Weierstrass (borrador).}
+
+El teorema de Cybenko solo pide que la función sea continua. Para ver hasta
+dónde llega esa hipótesis tomamos la función de Weierstrass
+\begin{equation}\label{eq:weierstrass}
+	W(x) = \sum_{n=0}^{\infty} a^{n} \cos\left(3^{n}\pi x\right),
+	\qquad x\in[0,1],\quad 0<a<1.
+\end{equation}
+La serie converge uniformemente, así que $W$ es continua; sin embargo, si
+$3a\ge 1$, $W$ no es diferenciable en ningún punto~\cite{Hardy1916}. Su
+rugosidad se mide con el exponente de Hölder $\alpha=\ln(1/a)/\ln 3$:
+$|W(x)-W(y)|\le C|x-y|^{\alpha}$~\cite{Hardy1916}, y su gráfica es un fractal
+de dimensión $2-\alpha$~\cite{Kaplan1984}. Usamos tres valores: $a=0.3$
+($3a<1$, $W$ es derivable con continuidad y tomamos $\alpha=1$), $a=0.5$
+($\alpha\approx 0.63$) y $a=0.7$ ($\alpha\approx 0.32$).
+
+Comparamos dos redes de una capa oculta con $N$ neuronas sigmoides. La
+primera se construye a mano, sin entrenamiento: con los nodos $x_j=j/N$ y
+los puntos medios $m_j$ entre $x_{j-1}$ y $x_j$,
+\begin{equation}\label{eq:red-escalera}
+	G_N(x) = W(0) + \sum_{j=1}^{N}\bigl[W(x_j)-W(x_{j-1})\bigr]\,
+	\sigma\bigl(k(x-m_j)\bigr),
+\end{equation}
+con $k$ grande. Cada neurona es un escalón suave que agrega el salto de $W$
+entre dos nodos consecutivos; es la idea de las pruebas de universalidad en
+una dimensión~\cite{Cybenko1989,Pinkus1999}. Salvo un término pequeño debido
+a las colas de las sigmoides, el error $|W(x)-G_N(x)|$ está acotado por la
+oscilación de $W$ en un intervalo de longitud $1/N$, que es a lo más
+$C N^{-\alpha}$. La segunda red elige los pesos internos al azar y ajusta los
+coeficientes por mínimos cuadrados, como en el ejemplo anterior. En
+la~\cref{fig:weierstrass} (izquierda) la red sigue la forma global de $W$ con
+$N=16$ y buena parte del detalle con $N=128$; el acercamiento (centro)
+muestra que aun con $N=128$ la red suaviza las oscilaciones más pequeñas.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{weierstrass.pdf}
+	\caption{Función de Weierstrass $W$ con $a=0.5$ y su aproximación por una
+		red de una capa ajustada por mínimos cuadrados con $N=16$ y $N=128$
+		neuronas (izquierda); acercamiento al intervalo sombreado con la red
+		construida a mano (escalera) y la de mínimos cuadrados, ambas con
+		$N=128$ (centro); error uniforme relativo contra $N$ para $a=0.3$,
+		$0.5$ y $0.7$, con la pendiente $-\alpha$ como referencia (derecha).}
+	\label{fig:weierstrass}
+	\script{ejemplo_weierstrass.py}
+\end{figure}
+
+El panel derecho de la~\cref{fig:weierstrass} muestra el error uniforme
+contra $N$ en escala logarítmica: las dos redes siguen la recta
+$N^{-\alpha}$. Las pendientes medidas son $0.58$ y $0.57$ para $a=0.5$
+($\alpha\approx 0.63$) y $0.34$ y $0.31$ para $a=0.7$ ($\alpha\approx 0.32$).
+En la práctica, reducir el error a la mitad exige multiplicar el número de
+neuronas por $2^{1/\alpha}$: unas $3$ veces si $a=0.5$, pero casi $9$ veces si
+$a=0.7$, donde pasar de $8$ a $1024$ neuronas solo baja el error relativo de
+25\,\% a 6\,\%. Esto no contradice el teorema de Cybenko, que garantiza la
+existencia de la aproximación pero no dice cuántas neuronas requiere. Barron
+mostró que, si $\int|\omega|\,|\hat f(\omega)|\,d\omega<\infty$, el error en
+media cuadrática de una red con $N$ neuronas es $O(N^{-1/2})$ en cualquier
+dimensión~\cite{Barron1993}; para $W$ esa integral es proporcional a
+$\sum_n (3a)^n$, que diverge si $3a\ge 1$, así que esa garantía no aplica. Las
+redes profundas, en cambio, aprovechan la autosimilitud
+$W(x)=\cos(\pi x)+a\,W(3x)$ y aproximan $W$ con un error que decae
+exponencialmente en el número de parámetros~\cite{Elbrachter2021}. Las redes
+de una capa son universales, pero el número de neuronas que necesitan crece
+rápidamente con la rugosidad de la función.
