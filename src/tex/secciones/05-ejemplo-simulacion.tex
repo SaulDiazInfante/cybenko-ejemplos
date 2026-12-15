@@ -138,9 +138,21 @@ muestra que aun con $N=128$ la red suaviza las oscilaciones más pequeñas.
 	\script{ejemplo_weierstrass.py}
 \end{figure}
 
+\begin{table}[htbp]
+	\centering
+	\caption{Tasa de convergencia del error uniforme para la función de
+		Weierstrass. $\alpha=\ln(1/a)/\ln 3$ es el exponente de Hölder; las
+		pendientes se ajustan en escala log-log con $N=32,\dots,1024$ neuronas.
+		La última columna es el error uniforme relativo de la red de mínimos
+		cuadrados. $^{*}$Si $3a<1$, $W$ es de clase $C^1$ y se toma $\alpha=1$.}
+	\label{tab:weierstrass-tasas}
+	\small
+	\variable{output/weierstrass-tasas.tex}
+\end{table}
+
 El panel derecho de la~\cref{fig:weierstrass} muestra el error uniforme
 contra $N$ en escala logarítmica: las dos redes siguen la recta
-$N^{-\alpha}$. Las pendientes medidas son $0.58$ y $0.57$ para $a=0.5$
+$N^{-\alpha}$. Las pendientes medidas (\cref{tab:weierstrass-tasas}) son $0.58$ y $0.57$ para $a=0.5$
 ($\alpha\approx 0.63$) y $0.34$ y $0.31$ para $a=0.7$ ($\alpha\approx 0.32$).
 En la práctica, reducir el error a la mitad exige multiplicar el número de
 neuronas por $2^{1/\alpha}$: unas $3$ veces si $a=0.5$, pero casi $9$ veces si
