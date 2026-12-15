@@ -28,8 +28,8 @@ gh run list --limit 3         # ver el último build
 
 - [ ] Revisar la redacción de 5.1 y 5.2 (hay `\todo{[SDI/DP] ...}` en ambas).
 - [ ] Que David González revise la cota C N^-alfa de la red escalera y la dimensión fractal.
-- [ ] Pie de la figura 1: mencionar las curvas de nivel y la línea del umbral.
-- [ ] `\notaautores` en `main.tex`: ordenar como el nuevo orden de autores
+- [x] Pie de la figura 1: mencionar las curvas de nivel y la línea del umbral (15-dic, vía MCP).
+- [x] `\notaautores` en `main.tex` (15-dic, vía MCP): ordenar como el nuevo orden de autores
       (Peña, Díaz Infante, González).
 - [ ] `eq:DLObjective` indefinida: `problema-aprendizaje.tex` está comentado en `main.tex`.
 - [ ] Usar `\num{}` en las demás secciones (son de los colegas: p. ej. 28 × 28, 784).
