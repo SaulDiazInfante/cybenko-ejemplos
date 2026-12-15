@@ -62,6 +62,7 @@ rule ejemplo_weierstrass:
     output:
         figuras("weierstrass"),
         tablas("weierstrass-tasas"),
+        OUT + "weierstrass-neuronas.tex",
     shell:
         "python src/scripts/ejemplo_weierstrass.py"
 

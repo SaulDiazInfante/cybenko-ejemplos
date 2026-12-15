@@ -86,6 +86,33 @@ for a, ab, alfa, t_esc, t_ale, e8, e_ult in filas:
 lineas += [r"\hline", r"\end{tabular}", ""]
 (RESULTADOS / "weierstrass-tasas.tex").write_text("\n".join(lineas), encoding="utf-8")
 
+# Extrapolación: ¿cuántas neuronas harían falta para un error relativo EPS?
+# Se ajusta e(N) ~ C N^(-p) a la red de mínimos cuadrados con N >= 32 (como la
+# tabla) y se despeja N = (C/EPS)^(1/p). Como referencia teórica, el orden
+# EPS^(-1/alfa) (número de neuronas ~ escala 1/N en la que W oscila menos que EPS).
+EPS = 1e-3
+
+
+def num_si(x):
+    """Texto para siunitx (\\num): entero con 2 cifras significativas, o notación e si es grande."""
+    if x < 1e5:
+        return f"{float(f'{x:.2g}'):.0f}"
+    m, e = f"{x:.1e}".split("e")
+    return f"{m}e{int(e)}"
+
+
+macros = ["% Generado por src/scripts/ejemplo_weierstrass.py; no editar a mano.",
+          rf"\newcommand{{\EpsWeierstrass}}{{\num[print-unity-mantissa=false]{{{EPS:.0e}}}}}%"]
+for letra, a in zip("ABC", VALORES_A):
+    e_esc, e_ale, alfa = errores[a]
+    pend, logC = np.polyfit(np.log(NEURONAS[2:]), np.log(e_ale[2:]), 1)
+    N_ajuste = (np.exp(logC) / EPS) ** (1 / -pend)
+    N_holder = EPS ** (-1 / alfa)
+    print(f"a={a}: N(eps={EPS:g}) ajuste ~ {N_ajuste:.3g}, eps^(-1/alfa) ~ {N_holder:.3g}")
+    macros += [rf"\newcommand{{\NeuronasAjuste{letra}}}{{\num{{{num_si(N_ajuste)}}}}}%",
+               rf"\newcommand{{\NeuronasHolder{letra}}}{{\num{{{num_si(N_holder)}}}}}%"]
+(RESULTADOS / "weierstrass-neuronas.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")
+
 # Figura 2 (proporción áurea): fila 1, W y redes en tres acercamientos sucesivos
 # (cada panel marca la ventana del siguiente, como en indicate_inset_zoom); fila 2,
 # error local |W - G_N| en escala log; fila 3, error uniforme contra N.
