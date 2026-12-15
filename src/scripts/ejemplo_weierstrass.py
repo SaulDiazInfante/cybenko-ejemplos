@@ -112,7 +112,7 @@ def dibujar_figura(ancho_mm, nombre):
     ANCHO = ancho_mm * MM
     ALTO = ANCHO / PHI
     fig = plt.figure(figsize=(ANCHO, ALTO), layout="constrained")
-    rejilla = fig.add_gridspec(3, 3, height_ratios=[1, 0.8, 1.1])
+    rejilla = fig.add_gridspec(5, 3, height_ratios=[1, 0.8, 0.2, 1.1, 0.2])  # filas 2 y 4: leyendas
     ejes_f = [fig.add_subplot(rejilla[0, k]) for k in range(3)]
     ejes_e = [fig.add_subplot(rejilla[1, k], sharex=ejes_f[k]) for k in range(3)]
 
@@ -125,14 +125,16 @@ def dibujar_figura(ancho_mm, nombre):
         ventana_max = int(max(0.02 * (x1 - x0), 2 / N_FINO) / (x[1] - x[0]))
         af.plot(x, y, color="0.15", lw=0.4, label="$W$")
         G_esc = redes_vis[N_FINO][0](x)
-        af.plot(x, G_esc, color=COLOR_N[N_FINO], lw=0.8, ls=(0, (1.5, 1.5)), label=f"escalera\n$N={N_FINO}$")
+        af.plot(x, G_esc, color=COLOR_N[N_FINO], lw=0.8, ls=(0, (1.5, 1.5)), label=f"escalera, $N={N_FINO}$")
         for N in N_VIS:
             g = redes_vis[N][1](x[:, None])
-            af.plot(x, g, color=COLOR_N[N], lw=GROSOR_N[N], label=f"$G_{{{N}}}$ (mín. cuad.)")
+            af.plot(x, g, color=COLOR_N[N], lw=GROSOR_N[N], label=f"mín. cuad., $N={N}$")
             ae.semilogy(x, maximum_filter1d(np.abs(y - g), ventana_max), color=COLOR_N[N], lw=0.8)
         ae.semilogy(x, maximum_filter1d(np.abs(y - G_esc), ventana_max), color=COLOR_N[N_FINO],
                     lw=0.8, ls=(0, (1.5, 1.5)))
         ae.set_ylim(3e-4, 1)
+        ae.set_yticks([1e-3, 1e-2, 1e-1, 1])
+        ae.set_xticks(np.linspace(x0, x1, 3))  # tres marcas: extremos y centro
         margen = 0.12 * (y.max() - y.min())
         af.set_xlim(x0, x1)
         af.set_ylim(y.min() - margen, y.max() + margen)  # las redes que se salen, se salen
@@ -147,10 +149,12 @@ def dibujar_figura(ancho_mm, nombre):
     ejes_e[0].set_ylabel(r"$|W-G_N|$ local")
     h, l = ejes_f[0].get_legend_handles_labels()
     orden = [0, 2, 3, 4, 1]  # W, redes de mínimos cuadrados por N, escalera al final
-    ejes_f[2].legend([h[i] for i in orden], [l[i] for i in orden], loc="upper left",
-                     bbox_to_anchor=(1.04, 1), frameon=False, handlelength=1.6)
+    ley_f = fig.add_subplot(rejilla[2, :]); ley_f.axis("off")
+    ley_f.legend([h[i] for i in orden], [l[i] for i in orden], loc="center", ncol=3,
+                 frameon=False, handlelength=1.8, columnspacing=1.5, labelspacing=0.3,
+                 borderaxespad=0)
 
-    a2 = fig.add_subplot(rejilla[2, :])
+    a2 = fig.add_subplot(rejilla[3, :])
     Ns = np.array(NEURONAS)
     for a in VALORES_A:
         e_esc, e_ale, alfa = errores[a]
@@ -165,8 +169,10 @@ def dibujar_figura(ancho_mm, nombre):
         Line2D([], [], color="k", ls=":", marker="s", ms=2.5, lw=1, mfc="none", label="escalera"),
         Line2D([], [], color="k", lw=3, alpha=0.18, label=r"pendiente $-\alpha$"),
     ]
-    a2.legend(h_a + h_m, l_a + [h.get_label() for h in h_m], loc="center left",
-              bbox_to_anchor=(1.01, 0.5), frameon=False, labelspacing=0.35, handlelength=1.8)
+    ley_e = fig.add_subplot(rejilla[4, :]); ley_e.axis("off")
+    ley_e.legend(h_a + h_m, l_a + [h.get_label() for h in h_m], loc="center", ncol=3,
+                 frameon=False, handlelength=1.8, columnspacing=1.5, labelspacing=0.3,
+                 borderaxespad=0)
     a2.set_xlabel("número de neuronas $N$", labelpad=1); a2.set_ylabel("error sup. relativo")
     a2.set_xticks(Ns, [str(n) for n in Ns]); a2.minorticks_off()
     a2.grid(True, which="major", alpha=0.3)
