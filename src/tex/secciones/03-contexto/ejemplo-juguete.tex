@@ -26,6 +26,13 @@ es la siguiente
     \label{eq:loss_function-regression}
     \Lambda(\theta) = \dfrac{1}{M}\sum_{i=1}^M (y_m - \mathfrak{m}(x_m;\theta))^2.
 \end{equation}
+En general, buscamos los parámetros $\theta^*\in\Theta$ que minimizan la
+función de pérdida,
+% Ecuación traída de 03-contexto/problema-aprendizaje.tex (comentado en main.tex)
+\begin{equation}
+    \label{eq:DLObjective}
+    \theta^* = \arg \min_{\theta'\in\Theta}\Lambda(\theta').
+\end{equation}
 Viendo el problema de regresión como un caso especial de \eqref{eq:DLObjective}. 
 
     En general, un problema de optimización puede cambiar según la forma en 
