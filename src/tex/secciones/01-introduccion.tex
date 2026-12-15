@@ -9,24 +9,7 @@
 
 \todo{[SDI] Redactar introducción.}
 
-% ---------------------------------------------------------------------
-% Estructura según Wallwork, English for Writing Research Papers, 3.ª ed.
-% (Springer, 2023), cap. 14, secciones 14.4 y 14.5: diez partes; las marcadas
-% con (*) aparecen en casi toda introducción. Entre paréntesis, el número
-% de oraciones sugerido. Extensión total: no más del 20 % del artículo.
-% Tiempos: presente para el contexto conocido; pretérito perfecto
-% ("se ha estudiado", "hasta ahora no se ha...") para cómo se ha abordado
-% el problema hasta hoy. Comparar siempre lo que hicieron OTROS con lo que
-% hacemos NOSOTROS, y dejar claro de quién es cada trabajo.
-% Los encabezados \paragraph son andamiaje: quitarlos al terminar.
-% ---------------------------------------------------------------------
-
 \paragraph{Definition of the topic plus background}
-% (1--3 oraciones) Definir el tema y su contexto; aquí van notación y
-% términos clave. Idea: el aprendizaje automático aproxima funciones
-% desconocidas a partir de datos; una red neuronal de una capa oculta es
-% una suma de N funciones sigmoides; por qué el tema importa hoy.
-% Borrador SDI/Claude, 15-dic: revisar.
 
 Un algoritmo de aprendizaje automático (\emph{machine learning}) reconstruye
 una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$: la imagen de
@@ -50,16 +33,18 @@ produce un escalón suave que sube en la dirección $y_j$, y la red suma esos
 escalones con pesos $\alpha_j$.
 
 Las redes de este tipo, y sus versiones con muchas capas, han resuelto
-problemas que parecían fuera de alcance, desde clasificar imágenes~\cite{Krizhevsky2012}
-hasta traducir textos~\cite{Vaswani2017}. Un resultado de análisis real
-explica buena parte de ese éxito: las funciones~\eqref{eq:red-cybenko}
-aproximan tanto como queramos a cualquier función continua en $\In$. Este
-resultado, el teorema de aproximación universal de
-Cybenko~\cite{Cybenko1989}, desempeña para las redes neuronales el papel que el teorema de aproximación de Weierstrass
-desempeña para los polinomios: para toda $f\in\Cn$ y todo $\varepsilon>0$
-existe una red $G$ de la forma~\eqref{eq:red-cybenko} con
-$\normsup{G-f}<\varepsilon$, es decir, con $|\red{x}-f(x)|<\varepsilon$ para
-todo $x\in\In$.
+problemas que parecían fuera de alcance, desde clasificar 
+imágenes~\cite{Krizhevsky2012} hasta traducir textos~\cite{Vaswani2017}. Un 
+resultado de análisis real explica buena parte de ese éxito. 
+%
+    Las funciones como en ~\eqref{eq:red-cybenko} aproximan tanto como 
+queramos a cualquier función continua en $\In$. Este resultado, el teorema de 
+aproximación universal de Cybenko~\cite{Cybenko1989}, desempeña para las 
+redes neuronales un rol analogo al teorema de aproximación de Weierstrass
+para los polinomios. Es decir, para toda 
+$f\in\Cn$ y todo $\varepsilon>0$ existe una red $G$ de la forma
+~\eqref{eq:red-cybenko} con $\normsup{G-f}<\varepsilon$, es decir, 
+$|\red{x}-f(x)|<\varepsilon$ para todo $x\in\In$.
 
 \paragraph{Accepted state of the art plus problem to be resolved}
 % (2--4 oraciones)* Lo que ya se acepta y el problema pendiente. Idea: el
@@ -67,6 +52,19 @@ todo $x\in\In$.
 % cualquier función continua; sin embargo, su prueba usa análisis funcional
 % (Hahn--Banach, Riesz) poco accesible para estudiantes, y el teorema no dice
 % cuántas neuronas hacen falta.
+% Borrador SDI/Claude, 15-dic: revisar.
+
+Desde 1989, la comunidad acepta este teorema como el fundamento teórico de las
+redes neuronales, y la teoría de aproximación lo ha extendido a otras
+funciones de activación y otras arquitecturas; Pinkus~\cite{Pinkus1999}
+reúne esos resultados. Sin embargo, la demostración de Cybenko cabe en pocas
+páginas porque descansa en herramientas de análisis funcional (el teorema de
+Hahn--Banach, el teorema de representación de Riesz y la transformada de
+Fourier de una medida) que un estudiante de licenciatura rara vez conoce
+después de uno o dos cursos de análisis real. Además, el teorema garantiza
+que la red existe, pero no dice cuántas neuronas necesita ni cómo encontrar
+sus parámetros; Barron~\cite{Barron1993} acotó el número de neuronas, pero
+solo para funciones cuyo espectro de Fourier decae lo suficientemente rápido.
 
 \paragraph{Authors' objectives}
 % (1--2 oraciones)* Qué nos proponemos, en general. Idea: presentar el
