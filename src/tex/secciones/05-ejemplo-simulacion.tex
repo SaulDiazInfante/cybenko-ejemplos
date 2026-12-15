@@ -31,7 +31,7 @@ de la población está vacunada, solo quedan $s(0)=1-p$ susceptibles y el
 número reproductivo efectivo es $R_0(1-p)$. Un brote crece únicamente si
 $R_0(1-p)>1$; esto da el umbral de inmunidad de rebaño
 $p_c = 1 - 1/R_0$, la cobertura mínima que impide la
-epidemia~\cite{Fine2011}. Por ejemplo, con $R_0=3$ basta vacunar a dos
+epidemia~\cite{Fine2011}. Por ejemplo, con $R_0=\num{3}$ basta vacunar a dos
 tercios de la población.
 
 La fracción $z$ de la población que se infecta durante toda la epidemia
@@ -55,12 +55,12 @@ epidemia. Si $a>1$, la fórmula da la única raíz positiva
 de~\eqref{eq:tamano-final}.
 
 Para el teorema de Cybenko nos interesa la función
-$(R_0,p)\mapsto z(R_0,p)$ en el rectángulo $[0.5,\,5]\times[0,1]$, que
+$(R_0,p)\mapsto z(R_0,p)$ en el rectángulo $[\num{0.5},\,\num{5}]\times[0,1]$, que
 reescalamos al cuadrado $I_2=[0,1]^2$. Es continua, así que cumple la
 hipótesis del teorema, pero no es diferenciable sobre la curva
 $R_0(1-p)=1$: ahí la superficie pasa de ser idénticamente cero a crecer
 con pendiente positiva, como se ve en el panel izquierdo de
-la~\cref{fig:sir-superficies}. La red $G$ con $N=512$ neuronas
+la~\cref{fig:sir-superficies}. La red $G$ con $N=\num{512}$ neuronas
 reproduce bien la superficie, y su error se concentra justamente a lo largo
 de ese umbral (panel derecho). El código que genera la figura está
 disponible en un repositorio público\footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
@@ -73,7 +73,7 @@ disponible en un repositorio público\footnote{\url{https://github.com/SaulDiazI
 	\centering
 	\includegraphics[width=\linewidth]{sir-superficies.pdf}
 	\caption{Tamaño final $z(R_0,p)$ de una epidemia SIR con vacunación:
-		solución exacta (izquierda), red de Cybenko con $N=512$ neuronas
+		solución exacta (izquierda), red de Cybenko con $N=\num{512}$ neuronas
 		(centro) y error absoluto (derecha). La línea discontinua marca el
 		umbral de inmunidad de rebaño $R_0(1-p)=1$.}
 	\label{fig:sir-superficies}
@@ -105,7 +105,7 @@ rugosidad se mide con el exponente de Hölder
 \end{equation}
 ~\cite{Hardy1916}, y su gráfica es un fractal
 de dimensión $2-\alpha$~\cite{Kaplan1984}. Usamos tres valores: 
-$a=0.3$, $a=0.5$ ($\alpha\approx 0.63$) y $a=0.7$ ($\alpha\approx 0.32$), ($3a<1$, $W$ es derivable con continuidad y tomamos $\alpha=1$).
+$a=\num{0.3}$, $a=\num{0.5}$ ($\alpha\approx\num{0.63}$) y $a=\num{0.7}$ ($\alpha\approx\num{0.32}$), ($3a<1$, $W$ es derivable con continuidad y tomamos $\alpha=1$).
 
 Comparamos dos redes de una capa oculta con $N$ neuronas sigmoides. La
 primera se construye a mano, sin entrenamiento: con los nodos $x_j=j/N$ y
@@ -122,18 +122,18 @@ oscilación de $W$ en un intervalo de longitud $1/N$, que es a lo más
 $C N^{-\alpha}$. La segunda red elige los pesos internos al azar y ajusta los
 coeficientes por mínimos cuadrados, como en el ejemplo anterior. En
 la~\cref{fig:weierstrass} (izquierda) la red sigue la forma global de $W$ con
-$N=16$ y buena parte del detalle con $N=128$; el acercamiento (centro)
-muestra que aun con $N=128$ la red suaviza las oscilaciones más pequeñas.
+$N=\num{16}$ y buena parte del detalle con $N=\num{128}$; el acercamiento (centro)
+muestra que aun con $N=\num{128}$ la red suaviza las oscilaciones más pequeñas.
 
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=\linewidth]{weierstrass.pdf}
-	\caption{Función de Weierstrass $W$ con $a=0.5$ y su aproximación por una
-		red de una capa ajustada por mínimos cuadrados con $N=16$ y $N=128$
+	\caption{Función de Weierstrass $W$ con $a=\num{0.5}$ y su aproximación por una
+		red de una capa ajustada por mínimos cuadrados con $N=\num{16}$ y $N=\num{128}$
 		neuronas (izquierda); acercamiento al intervalo sombreado con la red
 		construida a mano (escalera) y la de mínimos cuadrados, ambas con
-		$N=128$ (centro); error uniforme relativo contra $N$ para $a=0.3$,
-		$0.5$ y $0.7$, con la pendiente $-\alpha$ como referencia (derecha).}
+		$N=\num{128}$ (centro); error uniforme relativo contra $N$ para $a=\num{0.3}$,
+		$\num{0.5}$ y $\num{0.7}$, con la pendiente $-\alpha$ como referencia (derecha).}
 	\label{fig:weierstrass}
 	\script{ejemplo_weierstrass.py}
 \end{figure}
@@ -142,7 +142,7 @@ muestra que aun con $N=128$ la red suaviza las oscilaciones más pequeñas.
 	\centering
 	\caption{Tasa de convergencia del error uniforme para la función de
 		Weierstrass. $\alpha=\ln(1/a)/\ln 3$ es el exponente de Hölder; las
-		pendientes se ajustan en escala log-log con $N=32,\dots,1024$ neuronas.
+		pendientes se ajustan en escala log-log con $N=\num{32},\dots,\num{1024}$ neuronas.
 		La última columna es el error uniforme relativo de la red de mínimos
 		cuadrados. $^{*}$Si $3a<1$, $W$ es de clase $C^1$ y se toma $\alpha=1$.}
 	\label{tab:weierstrass-tasas}
@@ -152,17 +152,33 @@ muestra que aun con $N=128$ la red suaviza las oscilaciones más pequeñas.
 
 El panel derecho de la~\cref{fig:weierstrass} muestra el error uniforme
 contra $N$ en escala logarítmica: las dos redes siguen la recta
-$N^{-\alpha}$. Las pendientes medidas (\cref{tab:weierstrass-tasas}) son $0.58$ y $0.57$ para $a=0.5$
-($\alpha\approx 0.63$) y $0.34$ y $0.31$ para $a=0.7$ ($\alpha\approx 0.32$).
+$N^{-\alpha}$. Las pendientes medidas (\cref{tab:weierstrass-tasas}) son $\num{0.58}$ y $\num{0.57}$ para $a=\num{0.5}$
+($\alpha\approx\num{0.63}$) y $\num{0.34}$ y $\num{0.31}$ para $a=\num{0.7}$ ($\alpha\approx\num{0.32}$).
 En la práctica, reducir el error a la mitad exige multiplicar el número de
-neuronas por $2^{1/\alpha}$: unas $3$ veces si $a=0.5$, pero casi $9$ veces si
-$a=0.7$, donde pasar de $8$ a $1024$ neuronas solo baja el error relativo de
-25\,\% a 6\,\%. Esto no contradice el teorema de Cybenko, que garantiza la
+neuronas por $2^{1/\alpha}$: unas $\num{3}$ veces si $a=\num{0.5}$, pero casi $\num{9}$ veces si
+$a=\num{0.7}$, donde pasar de $\num{8}$ a $\num{1024}$ neuronas solo baja el error relativo de
+\qty{25}{\percent} a \qty{6}{\percent}. Esto no contradice el teorema de Cybenko, que garantiza la
 existencia de la aproximación pero no dice cuántas neuronas requiere. Barron
-mostró que, si $\int|\omega|\,|\hat f(\omega)|\,d\omega<\infty$, el error en
-media cuadrática de una red con $N$ neuronas es $O(N^{-1/2})$ en cualquier
-dimensión~\cite{Barron1993}; para $W$ esa integral es proporcional a
-$\sum_n (3a)^n$, que diverge si $3a\ge 1$, así que esa garantía no aplica. Las
+cuantificó la aproximación para funciones $f\colon\R^d\to\R$ que se escriben
+como superposición de ondas planas,
+\begin{equation}\label{eq:barron}
+	f(x)=\int_{\R^d} e^{i\,\omega\cdot x}\,\hat f(\omega)\,d\omega,
+	\qquad
+	C_f=\int_{\R^d}|\omega|\,|\hat f(\omega)|\,d\omega,
+\end{equation}
+donde $\hat f$ es la transformada de Fourier de $f$: $|\hat f(\omega)|$ mide
+cuánto pesa en $f$ la oscilación de frecuencia $\omega$, y $C_f$ suma esos
+pesos multiplicados por la frecuencia, es decir, mide cuánta oscilación rápida
+contiene $f$. Si $C_f<\infty$ y $\mu$ es una medida de probabilidad en la bola
+de radio $r$, existe una red con $N$ neuronas sigmoides $f_N$ tal que
+$\bigl(\int (f-f_N)^2\,d\mu\bigr)^{1/2}\le 2rC_f/\sqrt{N}$: la tasa
+$N^{-1/2}$ no depende de la dimensión~\cite{Barron1993}. Como
+$\cos(3^{n}\pi x)=\tfrac12\bigl(e^{i3^{n}\pi x}+e^{-i3^{n}\pi x}\bigr)$, el
+espectro de $W$ está concentrado en las frecuencias $\pm 3^{n}\pi$, con peso
+$a^{n}/2$ cada una ($\hat W$ es una suma de deltas de Dirac), así que la
+integral se vuelve una serie y $C_W=\pi\sum_{n\ge 0}(3a)^{n}$, que diverge si
+$3a\ge 1$. La garantía de Barron deja de aplicar justamente cuando $W$ no es
+diferenciable. Las
 redes profundas, en cambio, aprovechan la autosimilitud
 $W(x)=\cos(\pi x)+a\,W(3x)$ y aproximan $W$ con un error que decae
 exponencialmente en el número de parámetros~\cite{Elbrachter2021}. Las redes

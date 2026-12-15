@@ -40,3 +40,13 @@
 % Para la versión final cambiar a: \usepackage[disable]{todonotes}
 \usepackage[spanish,textsize=scriptsize]{todonotes}
 \setlength{\marginparwidth}{2cm}
+
+% --- Cantidades numéricas (siunitx) ---------------------------------
+% Escribir toda cantidad con \num{...} (p. ej. \num{10000} -> 10 000) y
+% porcentajes con \qty{25}{\percent}. Separador de miles: espacio fino.
+\usepackage{siunitx}
+\sisetup{
+	group-separator = {\,},
+	group-minimum-digits = 4,
+	output-decimal-marker = {.},
+}
