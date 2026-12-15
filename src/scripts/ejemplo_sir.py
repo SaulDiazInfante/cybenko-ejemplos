@@ -8,7 +8,7 @@ Uso:  python src/scripts/ejemplo_sir.py [--adam]
 import argparse
 
 import numpy as np
-from matplotlib.colors import ListedColormap
+from matplotlib.colors import LightSource, ListedColormap, Normalize
 
 from comun import guardar_csv, guardar_figura, plt
 from cybenko.funciones import R0_MAX, R0_MIN, malla, sir_en_cubo, tamano_final_sir
@@ -43,9 +43,12 @@ guardar_csv(filas, "sir_error_vs_N", ["N", "escala", "error_sup", "rmse"])
 N_vis = 512
 G = redes[N_vis](X).reshape(nf, nf)
 Z = y.reshape(nf, nf)
-# Vista girada: deja ver la meseta z = 0 (sin epidemia) y la subida a partir
-# del umbral, y pone el eje z a la izquierda para no chocar con el tercer panel.
-VISTA = dict(elev=25, azim=-130)
+# Vista desde R0 bajo y p bajo: muestra la cúpula de z(R0, p), su caída hacia
+# el umbral y la meseta z = 0 al fondo. El eje z se mueve a la arista izquierda
+# para no chocar con el tercer panel.
+VISTA = dict(elev=20, azim=-60)
+# Sombreado por iluminación: el relieve se lee por la luz, no solo por el color.
+LUZ = LightSource(azdeg=315, altdeg=35)
 # Paleta plasma sin el extremo amarillo claro, para que las curvas de nivel
 # altas se distingan sobre el fondo blanco.
 PALETA = ListedColormap(plt.get_cmap("plasma")(np.linspace(0.0, 0.88, 256)))
@@ -61,14 +64,17 @@ exterior = fig.add_gridspec(1, 2, width_ratios=[2.1, 1], wspace=0.14)
 paneles_3d = exterior[0, 0].subgridspec(1, 2, wspace=0.12)
 for k, (sup, titulo) in enumerate([(Z, "Exacta $z(R_0,p)$"), (G, f"Red $G$ con $N={N_vis}$")]):
     a = fig.add_subplot(paneles_3d[0, k], projection="3d")
-    a.plot_surface(R0, P, sup, cmap=PALETA, vmin=0, vmax=1, linewidth=0, rstride=2, cstride=2)
+    colores = LUZ.shade(sup, cmap=PALETA, norm=Normalize(0, 1), vert_exag=4, blend_mode="soft")
+    a.plot_surface(R0, P, sup, facecolors=colores, rstride=2, cstride=2, shade=False,
+                   linewidth=0.15, edgecolor=(0, 0, 0, 0.25))
     a.contour(R0, P, sup, levels=NIVELES, zdir="z", offset=PISO, cmap=PALETA,
               vmin=0, vmax=1, linewidths=1.0)
     a.plot(r_umbral, 1 - 1 / r_umbral, PISO, "k--", lw=1.0)
     a.view_init(**VISTA)
     a.set_zlim(PISO, 1)
     a.set_zticks([0, 0.5, 1])
-    a.set_xlabel("$R_0$"); a.set_ylabel("$p$"); a.set_zlabel("$z$")
+    a.zaxis.set_ticks_position("lower")
+    a.set_xlabel("$R_0$"); a.set_ylabel("$p$")
     a.set_box_aspect(None, zoom=1.08)
     a.set_title(titulo, pad=0)
 a = fig.add_subplot(exterior[0, 1])
