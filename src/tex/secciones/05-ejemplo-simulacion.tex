@@ -120,20 +120,29 @@ una dimensión~\cite{Cybenko1989,Pinkus1999}. Salvo un término pequeño debido
 a las colas de las sigmoides, el error $|W(x)-G_N(x)|$ está acotado por la
 oscilación de $W$ en un intervalo de longitud $1/N$, que es a lo más
 $C N^{-\alpha}$. La segunda red elige los pesos internos al azar y ajusta los
-coeficientes por mínimos cuadrados, como en el ejemplo anterior. En
-la~\cref{fig:weierstrass} (izquierda) la red sigue la forma global de $W$ con
-$N=\num{16}$ y buena parte del detalle con $N=\num{128}$; el acercamiento (centro)
-muestra que aun con $N=\num{128}$ la red suaviza las oscilaciones más pequeñas.
+coeficientes por mínimos cuadrados, como en el ejemplo anterior. En la fila
+superior de la~\cref{fig:weierstrass}, la red de mínimos cuadrados sigue la
+forma global de $W$ con $N=\num{16}$ y buena parte del detalle con
+$N=\num{128}$; el primer acercamiento ($\times 10$) muestra que con
+$N=\num{128}$ la red ya suaviza las oscilaciones pequeñas, y el segundo
+($\times 100$), que a esa escala solo las redes con $N=\num{4096}$, de
+mínimos cuadrados o escalera, siguen las oscilaciones de $W$. La fila
+central lo cuantifica: el error local de cada red es casi el mismo en las
+tres escalas, porque cada red reproduce los detalles de $W$ hasta longitudes
+del orden de $1/N$, pero no los más finos.
 
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=\linewidth]{weierstrass.pdf}
-	\caption{Función de Weierstrass $W$ con $a=\num{0.5}$ y su aproximación por una
-		red de una capa ajustada por mínimos cuadrados con $N=\num{16}$ y $N=\num{128}$
-		neuronas (izquierda); acercamiento al intervalo sombreado con la red
-		construida a mano (escalera) y la de mínimos cuadrados, ambas con
-		$N=\num{128}$ (centro); error uniforme relativo contra $N$ para $a=\num{0.3}$,
-		$\num{0.5}$ y $\num{0.7}$, con la pendiente $-\alpha$ como referencia (derecha).}
+	\caption{Función de Weierstrass $W$ con $a=\num{0.5}$, redes de una capa
+		ajustadas por mínimos cuadrados con $N=\num{16}$, $\num{128}$ y
+		$\num{4096}$ neuronas y red escalera con $N=\num{4096}$. Fila superior: $W$
+		y las redes en $[0,1]$ y en dos acercamientos sucesivos ($\times 10$ y
+		$\times 100$); el rectángulo marca la ventana del panel siguiente. Fila
+		central: error local, el máximo de $|W-G_N|$ en ventanas móviles del
+		\qty{2}{\percent} del ancho de cada panel (de al menos $2/\num{4096}$), en
+		escala logarítmica. Fila inferior: error uniforme relativo contra $N$ para
+		$a=\num{0.3}$, $\num{0.5}$ y $\num{0.7}$; las bandas tienen pendiente $-\alpha$.}
 	\label{fig:weierstrass}
 	\script{ejemplo_weierstrass.py}
 \end{figure}
@@ -142,7 +151,7 @@ muestra que aun con $N=\num{128}$ la red suaviza las oscilaciones más pequeñas
 	\centering
 	\caption{Tasa de convergencia del error uniforme para la función de
 		Weierstrass. $\alpha=\ln(1/a)/\ln 3$ es el exponente de Hölder; las
-		pendientes se ajustan en escala log-log con $N=\num{32},\dots,\num{1024}$ neuronas.
+		pendientes se ajustan en escala log-log con $N=\num{32},\dots,\num{4096}$ neuronas.
 		La última columna es el error uniforme relativo de la red de mínimos
 		cuadrados. $^{*}$Si $3a<1$, $W$ es de clase $C^1$ y se toma $\alpha=1$.}
 	\label{tab:weierstrass-tasas}
@@ -150,14 +159,14 @@ muestra que aun con $N=\num{128}$ la red suaviza las oscilaciones más pequeñas
 	\variable{output/weierstrass-tasas.tex}
 \end{table}
 
-El panel derecho de la~\cref{fig:weierstrass} muestra el error uniforme
+La fila inferior de la~\cref{fig:weierstrass} muestra el error uniforme
 contra $N$ en escala logarítmica: las dos redes siguen la recta
-$N^{-\alpha}$. Las pendientes medidas (\cref{tab:weierstrass-tasas}) son $\num{0.58}$ y $\num{0.57}$ para $a=\num{0.5}$
-($\alpha\approx\num{0.63}$) y $\num{0.34}$ y $\num{0.31}$ para $a=\num{0.7}$ ($\alpha\approx\num{0.32}$).
+$N^{-\alpha}$. Las pendientes medidas (\cref{tab:weierstrass-tasas}) son $\num{0.61}$ y $\num{0.58}$ para $a=\num{0.5}$
+($\alpha\approx\num{0.63}$) y $\num{0.35}$ y $\num{0.30}$ para $a=\num{0.7}$ ($\alpha\approx\num{0.32}$).
 En la práctica, reducir el error a la mitad exige multiplicar el número de
 neuronas por $2^{1/\alpha}$: unas $\num{3}$ veces si $a=\num{0.5}$, pero casi $\num{9}$ veces si
-$a=\num{0.7}$, donde pasar de $\num{8}$ a $\num{1024}$ neuronas solo baja el error relativo de
-\qty{25}{\percent} a \qty{6}{\percent}. Esto no contradice el teorema de Cybenko, que garantiza la
+$a=\num{0.7}$, donde pasar de $\num{8}$ a $\num{4096}$ neuronas solo baja el error relativo de
+\qty{25}{\percent} a \qty{4}{\percent}. Esto no contradice el teorema de Cybenko, que garantiza la
 existencia de la aproximación pero no dice cuántas neuronas requiere. Barron
 cuantificó la aproximación para funciones $f\colon\R^d\to\R$ que se escriben
 como superposición de ondas planas,
