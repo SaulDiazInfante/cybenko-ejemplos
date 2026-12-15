@@ -1,17 +1,67 @@
-% =====================================================================
-%  secciones/05-ejemplo-simulacion.tex — Ejemplo ilustrativo
-%  Responsables: Saúl Díaz Infante y David Peña
-%  Acuerdo (reunión 10-dic):
-%   - Función de R^2 a R, rugosa / no diferenciable (p. ej. trayectoria de
-%     un proceso estocástico 2D) o datos reales de un problema relevante
-%     para México. Pendiente elegir.
-%   - Sin código en el artículo: describir la función, la topología de la
-%     red y cómo se construye la arquitectura; visualizaciones.
-%   - El código vive en un repositorio aparte, citado en nota al pie.
-%  Figuras: guardar en figuras/ como PDF, p. ej. figuras/ejemplo-superficie.pdf
-% =====================================================================
+\todo{[SDI/DP] Revisar el texto del ejemplo SIR (borrador).}
 
-\todo{[SDI/DP] Elegir ejemplo y redactar.}
+Como primer ejemplo elegimos una función que proviene de un modelo
+epidemiológico clásico y cuya expresión exacta conocemos: el tamaño final
+de una epidemia en el modelo SIR de Kermack y
+McKendrick~\cite{Kermack1927,Hethcote2000}. La población se divide en las
+fracciones de susceptibles $s$, infectados $i$ y recuperados $r$, que
+evolucionan según
+\begin{equation}
+    \label{eq:sir}
+    \begin{aligned}  
+    	\dot s =
+            &-\beta s i, \qquad
+    	\\
+        \dot i =
+            &\beta s i - \gamma i, \qquad
+    	\\
+        \dot r = 
+            & \gamma i,
+    \end{aligned}
+\end{equation}
+donde $\beta$ es la tasa de contagio y $1/\gamma$ la duración media del
+periodo infeccioso. El \emph{número reproductivo básico}
+$R_0 = \beta/\gamma$ es el número promedio de contagios que produce un
+individuo infectado típico durante todo su periodo infeccioso, cuando entra
+en una población completamente
+susceptible~\cite{Diekmann1990,Hethcote2000}. Si al inicio una fracción $p$
+de la población está vacunada, solo quedan $s(0)=1-p$ susceptibles y el
+número reproductivo efectivo es $R_0(1-p)$. Un brote crece únicamente si
+$R_0(1-p)>1$; esto da el umbral de inmunidad de rebaño
+$p_c = 1 - 1/R_0$, la cobertura mínima que impide la
+epidemia~\cite{Fine2011}. Por ejemplo, con $R_0=3$ basta vacunar a dos
+tercios de la población.
+
+La fracción $z$ de la población que se infecta durante toda la epidemia
+no requiere resolver~\eqref{eq:sir} en el tiempo. Al dividir la primera y
+la última ecuación se obtiene $ds/dr = -R_0 s$, de modo que
+$s = (1-p)\,e^{-R_0 r}$. Cuando la epidemia termina, $i=0$ y
+$s(\infty) = 1-p-z$, lo que lleva a la relación del tamaño
+final~\cite{Kermack1927,Ma2006,Brauer2012}
+\begin{equation}\label{eq:tamano-final}
+	z = (1-p)\left(1 - e^{-R_0 z}\right).
+\end{equation}
+Esta ecuación trascendente tiene solución explícita en términos de la
+función $W$ de Lambert, la inversa de $w\mapsto w e^{w}$~\cite{Corless1996}.
+Con $a = R_0(1-p)$,
+\begin{equation}\label{eq:tamano-final-W}
+	z(R_0,p) = (1-p) + \frac{W_0\!\left(-a e^{-a}\right)}{R_0},
+\end{equation}
+donde $W_0$ es la rama principal. Si $a\le 1$, entonces
+$W_0(-ae^{-a}) = -a$ y~\eqref{eq:tamano-final-W} da $z=0$: no hay
+epidemia. Si $a>1$, la fórmula da la única raíz positiva
+de~\eqref{eq:tamano-final}.
+
+Para el teorema de Cybenko nos interesa la función
+$(R_0,p)\mapsto z(R_0,p)$ en el rectángulo $[0.5,\,5]\times[0,1]$, que
+reescalamos al cuadrado $I_2=[0,1]^2$. Es continua, así que cumple la
+hipótesis del teorema, pero no es diferenciable sobre la curva
+$R_0(1-p)=1$: ahí la superficie pasa de ser idénticamente cero a crecer
+con pendiente positiva, como se ve en el panel izquierdo de
+la~\cref{fig:sir-superficies}. La red $G$ con $N=512$ neuronas
+reproduce bien la superficie, y su error se concentra justamente a lo largo
+de ese umbral (panel derecho). El código que genera la figura está
+disponible en un repositorio público\footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
 
 % --- Figura generada por código (showyourwork) -----------------------
 % Provisional: ejemplo del tamaño final SIR para probar el flujo.
