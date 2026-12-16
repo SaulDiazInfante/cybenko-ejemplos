@@ -101,19 +101,32 @@ impar y que $ab>1+3\pi/2$. Con $b=3$ ninguna $a<1$ las cumple, pues haría falta
 $a>\num{1.9}$; el menor caso admisible es $b=7$ con $a>\num{0.82}$.
 Hardy~\cite{Hardy1916} relajó ambas condiciones: 
 basta que $b>1$ sea real, no necesariamente entero, y que
-$ab\ge 1$. De echo esta condicion es óptima y por ello, que usamos aquí. Mas aún, 
+$ab\ge 1$. De hecho, esta condición es óptima y por ello la usamos aquí. Más aún, 
 notemos que si $ab<1$ la serie de las derivadas converge uniformemente 
-y $W$ es derivable. En efecto, al derivar término a término se obtiene
+y $W$ es derivable. Para darnos una idea de por qué, notemos que al derivar término 
+a término obtenemos
 \[
-    \sum_{n=0}^{\infty} -\pi\,(ab)^{n}\sin\left(b^{n}\pi x\right),
-    \qquad
-    \bigl|\pi\,(ab)^{n}\sin\left(b^{n}\pi x\right)\bigr| \le \pi\,(ab)^{n},
+    \dfrac{d W_{a,b}(x)}{dx}
+        =\sum_{n=0}^{\infty} 
+            -\pi\,(a b)^{n} 
+            \sin \left(
+                b^{n}\pi x
+            \right),
+    \ 
+    \text{ como } 
+    \bigl|
+        \pi\,(ab)^{n} \sin
+            \left(
+                b^{n} \pi x
+            \right)
+    \bigr| \le \pi\,(ab)^{n},
 \]
-y la serie geométrica $\sum_{n}\pi\,(ab)^{n}=\pi/(1-ab)$ converge porque
-$ab<1$. Por el criterio $M$ de Weierstrass, la serie de las derivadas
-converge uniformemente en~$\R$; como la serie de $W$ también converge, el
-teorema de derivación término a término garantiza que $W$ es de clase $C^{1}$,
-con $|W'(x)|\le \pi/(1-ab)$.
+la serie geométrica $\sum_{n}\pi\,(ab)^{n}=\pi/(1-ab)$ converge porque
+$ab<1$. Luego, el criterio $M$ de Weierstrass implica que
+la serie de las derivadas converge uniformemente en~$\R$. 
+Como la serie de $W$ también converge, el teorema de derivación 
+término a término garantiza que $W$ es de clase $C^{1}$ y
+$|W_{a,b}'(x)|\le \pi/(1-ab)$.
 
 Para medir la rugosidad usamos el exponente de Hölder. Una función $f$ es
 Hölder continua con exponente $\alpha\in(0,1]$ si existe $C>0$ tal que
@@ -145,7 +158,7 @@ El mayor $\alpha$ con el que $f$ cumple la condición mide su regularidad.
 	cuando $h\to 0$.
 \end{teorema}
 
-En nuestro caso $b=3$. Por el~\cref{thm:hardy}, si $3a>1$ la rugosidad de
+En nuestro caso $b=3$. Por el~\Cref{thm:hardy}, si $3a>1$ la rugosidad de
 $W$ se mide con el exponente de Hölder
 \begin{equation}\label{eq:holder-weierstrass}
 	\begin{aligned}
@@ -160,10 +173,10 @@ $W$ se mide con el exponente de Hölder
 y su gráfica es un fractal de dimensión
 $2-\alpha$~\cite{Kaplan1984}. Por otro lado, si $3a<1$, entonces la serie 
 de las derivadas converge uniformemente, $W$ es de clase $C^1$ y, por el
-teorema del valor medio, cumple la condición de Hölder con $\alpha=1$; la
-fórmula de~\eqref{eq:holder-weierstrass} daría $\alpha>1$, exponente que solo
-admiten las funciones constantes. La
-\cref{tab:weierstrass-parametros} resume los tres valores de $a$ que usamos.
+teorema del valor medio, cumple la condición de Hölder con $\alpha=1$. Notemos que si
+la expresion~\eqref{eq:holder-weierstrass} da $\alpha>1$, este caso solo
+admiten las funciones constantes. 
+La \Cref{tab:weierstrass-parametros} resume los tres valores de $a$ que usaremos.
 
 \begin{table}[htbp]
 	\centering
@@ -197,10 +210,11 @@ una dimensión~\cite{Cybenko1989,Pinkus1999}. Salvo un término pequeño debido
 a las colas de las sigmoides, el error $|W(x)-G_N(x)|$ está acotado por la
 oscilación de $W$ en un intervalo de longitud $1/N$, que es a lo más
 $C N^{-\alpha}$. La segunda red elige los pesos internos al azar y ajusta los
-coeficientes por mínimos cuadrados, como en el ejemplo anterior. En la fila
-superior de la~\cref{fig:weierstrass}, la red de mínimos cuadrados sigue la
-forma global de $W$ con $N=\num{16}$ y buena parte del detalle con
-$N=\num{128}$; el primer acercamiento ($\times 10$) muestra que con
+coeficientes por mínimos cuadrados, como en el ejemplo anterior. 
+
+    En la fila superior de la~\Cref{fig:weierstrass}, la red de mínimos 
+cuadrados sigue la forma global de $W$ con $N=\num{16}$ y buena parte del 
+detalle con $N=\num{128}$; el primer acercamiento ($\times 10$) muestra que con
 $N=\num{128}$ la red ya suaviza las oscilaciones pequeñas, y el segundo
 ($\times 100$), que a esa escala solo las redes con $N=\num{4096}$, de
 mínimos cuadrados o escalera, siguen las oscilaciones de $W$. La fila
