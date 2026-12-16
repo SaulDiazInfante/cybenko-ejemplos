@@ -1,4 +1,4 @@
-"""Ejemplo 4: función de Weierstrass W(x) = sum a^n cos(3^n pi x) en [0, 1].
+"""Ejemplo 4: función de Weierstrass W_{a,3}(x) = sum a^n cos(3^n pi x) en [0, 1].
 
 Continua en todas partes y, si 3a >= 1, no diferenciable en ningún punto. Ilustra
 dos propiedades de las redes de una capa oculta (shallow):
@@ -150,7 +150,7 @@ def dibujar_figura(ancho_mm, nombre):
         # error local: máximo de |W - G| en ventanas móviles del 2 % del ancho del
         # panel, pero nunca más angostas que 2/N_FINO (la escala de la red más fina)
         ventana_max = int(max(0.02 * (x1 - x0), 2 / N_FINO) / (x[1] - x[0]))
-        af.plot(x, y, color="0.15", lw=0.4, label="$W$")
+        af.plot(x, y, color="0.15", lw=0.4, label=r"$W_{a,3}$")
         G_esc = redes_vis[N_FINO][0](x)
         af.plot(x, G_esc, color=COLOR_N[N_FINO], lw=0.8, ls=(0, (1.5, 1.5)), label=f"escalera, $N={N_FINO}$")
         for N in N_VIS:
@@ -172,8 +172,8 @@ def dibujar_figura(ancho_mm, nombre):
         ind = ejes_f[k].indicate_inset_zoom(ejes_f[k + 1], edgecolor="0.3", lw=0.6, alpha=1)
         for artista in [ind, *getattr(ind, "connectors", ())]:
             artista.set_in_layout(False)  # que los conectores no encojan los paneles
-    ejes_f[0].set_ylabel("$W$ y $G_N$")
-    ejes_e[0].set_ylabel(r"$|W-G_N|$ local")
+    ejes_f[0].set_ylabel(r"$W_{a,3}$ y $G_N$")
+    ejes_e[0].set_ylabel(r"$|W_{a,3}-G_N|$ local")
     h, l = ejes_f[0].get_legend_handles_labels()
     orden = [0, 2, 3, 4, 1]  # W, redes de mínimos cuadrados por N, escalera al final
     ley_f = fig.add_subplot(rejilla[2, :]); ley_f.axis("off")
