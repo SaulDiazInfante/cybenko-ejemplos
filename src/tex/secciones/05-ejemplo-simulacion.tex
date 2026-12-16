@@ -95,26 +95,36 @@ dónde llega esa hipótesis tomamos la función de Weierstrass
     
     La serie converge uniformemente, por lo tanto, $W$ es continua. Weierstrass la
 presentó en 1872 como ejemplo de una función continua que no es derivable en
-ningún punto. Con hipótesis más restrictivas sobre $a$ y la frecuencia, Hardy
-obtuvo la condición que usamos aquí.
+ningún punto. Weierstrass lo probó con hipótesis más restrictivas sobre $a$ y
+la frecuencia; Hardy obtuvo la condición que usamos aquí.
+
+Para medir la rugosidad usamos el exponente de Hölder. Una función $f$ es
+Hölder continua con exponente $\alpha\in(0,1]$ si existe $C>0$ tal que
+$|f(x)-f(y)|\le C\,|x-y|^{\alpha}$ para todos $x,y$. El exponente indica
+cuánto puede variar $f$ en un intervalo de longitud $h$: a lo más del orden
+de $h^{\alpha}$. Con $\alpha=1$ se obtiene la condición de Lipschitz, que
+cumplen, por ejemplo, las funciones con derivada acotada; cuanto menor es
+$\alpha$, más bruscas pueden ser las oscilaciones de $f$ a escalas pequeñas.
+El mayor $\alpha$ con el que $f$ cumple la condición mide su regularidad.
 
 \begin{teorema}[Hardy~\cite{Hardy1916}]\label{thm:hardy}
 	Sean $0<a<1$, $b>1$ y
-	$$
+	\[
         W_{a,b}(x) =
             \sum_{n=0}^{\infty} 
                 a^{n}\cos\left(b^{n}\pi x\right).
-    $$
+    \]
 	Si $ab\ge 1$, entonces $W_{a,b}$ es continua y no es diferenciable en ningún punto
 	de~$\R$. Si además $ab>1$ y $\alpha=\ln(1/a)/\ln b$, entonces 
     existe $C>0$ tal que
-	$$
+	\[
         |W_{a,b}(x)-W_{a,b}(y)|\le C\,|x-y|^{\alpha}
-    $$ para todos $x,y\in\R$, y en
+    \]
+    para todos $x,y\in\R$, y en
 	ningún punto $x$ se cumple 
-    $$
+    \[
         W_{a,b}(x+h)-W_{a,b}(x)=o\bigl(|h|^{\alpha}\bigr)
-    $$
+    \]
 	cuando $h\to 0$.
 \end{teorema}
 
