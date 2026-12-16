@@ -67,9 +67,9 @@ disponible en un repositorio público
 \footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
 
 % --- Figura generada por código (showyourwork) -----------------------
-% Provisional: ejemplo del tamaño final SIR para probar el flujo.
+% Provisional: ejemplo del tamaño final de SIR para probar el flujo.
 % El archivo figures/sir-superficies.pdf lo genera src/scripts/ejemplo_sir.py
-% en el repositorio cybenko-ejemplos; no subirlo a mano a Overleaf.
+% en el repositorio cybenko-ejemplos; no subirlo manualmente a Overleaf.
 \begin{figure}[ht]
 	\centering
 	\includegraphics[width=\linewidth]{sir-superficies.pdf}
@@ -83,7 +83,7 @@ disponible en un repositorio público
 	\script{ejemplo_sir.py}
 \end{figure}
 
-\subsection{Función de Weierstrass}\label{sec:ejemplo-weierstrass}
+\subsection{Una función continua que no es diferenciable: la función de Weierstrass}\label{sec:ejemplo-weierstrass}
 \todo{[SDI/DP] Revisar el texto del ejemplo de Weierstrass (borrador).}
 
 El teorema de Cybenko solo pide que la función sea continua. Para ver hasta
@@ -96,13 +96,24 @@ dónde llega esa hipótesis tomamos la función de Weierstrass
     La serie converge uniformemente, por lo tanto, $W$ es continua. Weierstrass la
 presentó en 1872 como ejemplo de una función continua que no es derivable en
 ningún punto~\cite{Weierstrass1872}. 
-Su prueba usa frecuencias $b^{n}$, es decir, $\cos(b^{n}\pi x)$ en
-lugar de $\cos(3^{n}\pi x)$, y pide dos condiciones: que $b$ sea un entero
+Su prueba usa frecuencias $b^{n}$ y pide dos condiciones: que $b$ sea un entero
 impar y que $ab>1+3\pi/2$. Con $b=3$ ninguna $a<1$ las cumple, pues haría falta
-$a>\num{1.9}$; el menor caso admisible es $b=7$ con $a>\num{0.82}$. Hardy~\cite{Hardy1916} relajó
-ambas condiciones: basta que $b>1$ sea real, no necesariamente entero, y que
-$ab\ge 1$. Es la condición que usamos aquí y es óptima, porque si $ab<1$ la
-serie de las derivadas converge uniformemente y $W$ es derivable.
+$a>\num{1.9}$; el menor caso admisible es $b=7$ con $a>\num{0.82}$.
+Hardy~\cite{Hardy1916} relajó ambas condiciones: 
+basta que $b>1$ sea real, no necesariamente entero, y que
+$ab\ge 1$. De echo esta condicion es óptima y por ello, que usamos aquí. Mas aún, 
+notemos que si $ab<1$ la serie de las derivadas converge uniformemente 
+y $W$ es derivable. En efecto, al derivar término a término se obtiene
+\[
+    \sum_{n=0}^{\infty} -\pi\,(ab)^{n}\sin\left(b^{n}\pi x\right),
+    \qquad
+    \bigl|\pi\,(ab)^{n}\sin\left(b^{n}\pi x\right)\bigr| \le \pi\,(ab)^{n},
+\]
+y la serie geométrica $\sum_{n}\pi\,(ab)^{n}=\pi/(1-ab)$ converge porque
+$ab<1$. Por el criterio $M$ de Weierstrass, la serie de las derivadas
+converge uniformemente en~$\R$; como la serie de $W$ también converge, el
+teorema de derivación término a término garantiza que $W$ es de clase $C^{1}$,
+con $|W'(x)|\le \pi/(1-ab)$.
 
 Para medir la rugosidad usamos el exponente de Hölder. Una función $f$ es
 Hölder continua con exponente $\alpha\in(0,1]$ si existe $C>0$ tal que
