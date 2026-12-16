@@ -92,18 +92,29 @@ dónde llega esa hipótesis tomamos la función de Weierstrass
 	W(x) = \sum_{n=0}^{\infty} a^{n} \cos\left(3^{n}\pi x\right),
 	\qquad x\in[0,1],\quad 0<a<1.
 \end{equation}
-La serie converge uniformemente, así que $W$ es continua. Weierstrass la
+    
+    La serie converge uniformemente, por lo tanto, $W$ es continua. Weierstrass la
 presentó en 1872 como ejemplo de una función continua que no es derivable en
 ningún punto. Con hipótesis más restrictivas sobre $a$ y la frecuencia, Hardy
-obtuvo la condición que usamos aquí y midió la regularidad de la función.
+obtuvo la condición que usamos aquí.
 
 \begin{teorema}[Hardy~\cite{Hardy1916}]\label{thm:hardy}
 	Sean $0<a<1$, $b>1$ y
-	$W_{a,b}(x)=\sum_{n=0}^{\infty} a^{n}\cos\left(b^{n}\pi x\right)$.
-	Si $ab\ge 1$, $W_{a,b}$ es continua y no es diferenciable en ningún punto
-	de~$\R$. Si además $ab>1$ y $\alpha=\ln(1/a)/\ln b$, existe $C>0$ tal que
-	$|W_{a,b}(x)-W_{a,b}(y)|\le C\,|x-y|^{\alpha}$ para todos $x,y\in\R$, y en
-	ningún punto $x$ se cumple $W_{a,b}(x+h)-W_{a,b}(x)=o\bigl(|h|^{\alpha}\bigr)$
+	$$
+        W_{a,b}(x) =
+            \sum_{n=0}^{\infty} 
+                a^{n}\cos\left(b^{n}\pi x\right).
+    $$
+	Si $ab\ge 1$, entonces $W_{a,b}$ es continua y no es diferenciable en ningún punto
+	de~$\R$. Si además $ab>1$ y $\alpha=\ln(1/a)/\ln b$, entonces 
+    existe $C>0$ tal que
+	$$
+        |W_{a,b}(x)-W_{a,b}(y)|\le C\,|x-y|^{\alpha}
+    $$ para todos $x,y\in\R$, y en
+	ningún punto $x$ se cumple 
+    $$
+        W_{a,b}(x+h)-W_{a,b}(x)=o\bigl(|h|^{\alpha}\bigr)
+    $$
 	cuando $h\to 0$.
 \end{teorema}
 
@@ -119,9 +130,12 @@ $W$ se mide con el exponente de Hölder
             \quad x, y \in[0,1],
 	\end{aligned}
 \end{equation}
-que no se puede mejorar, y su gráfica es un fractal de dimensión
-$2-\alpha$~\cite{Kaplan1984}. Si $3a<1$, en cambio, la serie de las derivadas
-converge uniformemente, $W$ es de clase $C^1$ y tomamos $\alpha=1$. La
+y su gráfica es un fractal de dimensión
+$2-\alpha$~\cite{Kaplan1984}. Por otro lado, si $3a<1$, entonces la serie 
+de las derivadas converge uniformemente, $W$ es de clase $C^1$ y, por el
+teorema del valor medio, cumple la condición de Hölder con $\alpha=1$; la
+fórmula de~\eqref{eq:holder-weierstrass} daría $\alpha>1$, exponente que solo
+admiten las funciones constantes. La
 \cref{tab:weierstrass-parametros} resume los tres valores de $a$ que usamos.
 
 \begin{table}[htbp]
@@ -129,7 +143,7 @@ converge uniformemente, $W$ es de clase $C^1$ y tomamos $\alpha=1$. La
 	\caption{Valores de $a$ usados en la función de
 		Weierstrass $W$, con su exponente de Hölder
 		$\alpha=\ln(1/a)/\ln 3$ y la dimensión $2-\alpha$ de su gráfica.
-		$^{*}$Si $3a<1$, $W$ es de clase $C^1$ y se toma $\alpha=1$.}
+		$^{*}$Si $3a<1$, $W$ es de clase $C^1$ y $\alpha=1$.}
 	\label{tab:weierstrass-parametros}
 	\small
 	\begin{tabular}{ccccc}
@@ -189,7 +203,7 @@ del orden de $1/N$, pero no los más finos.
 		Weierstrass. $\alpha=\ln(1/a)/\ln 3$ es el exponente de Hölder; las
 		pendientes se ajustan en escala log-log con $N=\num{32},\dots,\num{4096}$ neuronas.
 		La última columna es el error uniforme relativo de la red de mínimos
-		cuadrados. $^{*}$Si $3a<1$, $W$ es de clase $C^1$ y se toma $\alpha=1$.}
+		cuadrados. $^{*}$Si $3a<1$, $W$ es de clase $C^1$ y $\alpha=1$.}
 	\label{tab:weierstrass-tasas}
 	\small
 	\variable{output/weierstrass-tasas.tex}
