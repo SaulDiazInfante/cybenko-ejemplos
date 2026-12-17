@@ -1,6 +1,6 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 14-dic-2026 (cierre de la revista: 15-ene-2027).
+Estado al 16-dic-2026 (cierre de la revista: 15-ene-2027).
 
 ## Cómo retomar
 
@@ -24,6 +24,18 @@ gh run list --limit 3         # ver el último build
   Barron (con descripción de f gorro) y redes profundas; figura 2 y tabla 1 generadas por código.
 - siunitx en `estilo/paquetes.tex` (agrupa desde 4 dígitos: 1 024) y en la sección 5.
 
+## Hecho el 16-dic
+
+- Sección 5.2: teorema de Hardy, definición del exponente de Hölder, condiciones de
+  Weierstrass (1872) frente a Hardy, justificación de la convergencia uniforme de W' si ab<1,
+  tabla de los valores de a (Tabla 1); notación unificada W_{a,b} / W_{a,3} (texto y figura).
+- Introducción: párrafos "Authors' objectives", "Introduction to the literature" y
+  "Review of the literature" (libros recientes y artículos más citados, búsqueda con
+  Consensus, Undermind y web). La antigua sección 2 quedó condensada ahí y comentada en main.tex.
+- Citas a Folland1999 para Hahn--Banach y Riesz; 18 referencias nuevas en referencias.bib.
+- Figura 1 (línea de tiempo): `src/scripts/linea_tiempo.py`; los marcadores [n] son una capa
+  LaTeX (`output/linea-tiempo-citas.tex`) para que sigan a la numeración de la bibliografía.
+
 ## Pendiente
 
 - [ ] Revisar la redacción de 5.1 y 5.2 (hay `\todo{[SDI/DP] ...}` en ambas).
@@ -39,3 +51,11 @@ gh run list --limit 3         # ver el último build
 - [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
       tag `v1.0` + DOI de Zenodo y `CITATION.cff`.
 - [ ] Ejemplos fBm y SIR con ruido: aún no están en el manuscrito.
+- [ ] Verificar contra las fuentes: enunciado del teorema de Hardy, entrada Weierstrass1872,
+      capítulos de Folland (5 y 7), y lo que se afirma de Lu et al. (ancho n+4, L^1) y
+      Shen, Yang y Zhang (módulo de continuidad). Fecha del libro de la AMS (2025 o 2026).
+- [ ] Que David Peña revise la condensación de su sección 2 en la introducción.
+- [ ] Párrafo "Review of the literature": decidir si se fusiona con "Accepted state of the art"
+      (hay solapamiento) y redactar "Authors' contribution", "Aim", "Main results" y "Outline".
+- [ ] Antes de enviar: si la revista pide figuras sueltas, generar una versión PNG de la
+      figura 1 con los números [n] ya fijos (hoy solo aparecen en el PDF compilado).
