@@ -196,25 +196,67 @@ Bishop~\cite{Bishop2024}.
 % 4 y 5). Idea: una exposición en español, con demostración completa y
 % ejemplos reproducibles con código público. Verificar antes de afirmar
 % "hasta donde sabemos...".
+% Borrador SDI/Claude, 16-dic: revisar.
+
+    Este trabajo complementa esas obras en tres aspectos. Primero, reúne en
+un solo texto, y en español, el enunciado del teorema de Cybenko, los
+resultados de análisis funcional que necesita su prueba, en la forma
+restringida en que se usan, y la demostración completa. Segundo,
+acompaña la teoría con ejemplos numéricos que muestran tanto lo que el
+teorema garantiza como lo que deja abierto. Tercero, todos los ejemplos son
+reproducibles: el código que genera cada figura y cada tabla es público y
+se ejecuta de nuevo cada vez que se compila el manuscrito.
 
 \paragraph{Aim of the present work}
 % (1--2 oraciones)* En párrafo propio: objetivo concreto y método, para
 % que el árbitro no tenga dudas. Idea: demostrar el teorema de Cybenko
 % (\cref{sec:cybenko}) e ilustrarlo con dos ejemplos numéricos
 % (\cref{sec:ejemplo}).
+% Borrador SDI/Claude, 16-dic: revisar.
+
+    El objetivo de este artículo es demostrar el teorema de Cybenko con todos
+sus detalles e ilustrarlo con dos ejemplos numéricos. En el primero, una red
+de una capa oculta aproxima el tamaño final de una epidemia SIR con
+vacunación, una función continua de dos variables; en el segundo, aproxima la
+función de Weierstrass, continua pero no diferenciable en ningún punto. En
+ambos comparamos el error de la red con el número de neuronas.
 
 \paragraph{Main results of the present work}
 % (1--4 oraciones) Opcional. Idea: una red con N=512 neuronas reproduce el
 % tamaño final de una epidemia SIR (\cref{sec:ejemplo-sir}); para la función
 % de Weierstrass el error baja como N^{-\alpha}, de modo que funciones más
 % rugosas exigen muchas más neuronas (\cref{sec:ejemplo-weierstrass}).
+% Borrador SDI/Claude, 16-dic: revisar.
+
+    Los ejemplos confirman la garantía del teorema y muestran su costo. Una
+red con $N=\num{512}$ neuronas reproduce el tamaño final de la epidemia, y
+su error se concentra a lo largo del umbral de inmunidad de rebaño, donde la
+función deja de ser diferenciable (\cref{sec:ejemplo-sir}). Para la función
+de Weierstrass, el error uniforme decae como $N^{-\alpha}$, donde $\alpha$ es
+su exponente de Hölder: reducir el error a la mitad exige multiplicar el
+número de neuronas por $2^{1/\alpha}$, de modo que las funciones más rugosas
+requieren muchas más neuronas (\cref{sec:ejemplo-weierstrass}).
 
 \paragraph{Future implications of the work}
 % (1--2 oraciones) Opcional; puede quedarse para las conclusiones. Idea: la
 % existencia no basta; el número de neuronas y el entrenamiento son las
 % preguntas prácticas.
+% Borrador SDI/Claude, 16-dic: revisar.
+
+    Estos resultados indican que la existencia de la red no basta en la
+práctica: cuántas neuronas hacen falta y cómo encontrar sus parámetros son
+las preguntas que deciden si una red sirve para un problema dado, y a ellas
+responden las teorías de tasas de aproximación y de entrenamiento revisadas
+arriba.
 
 \paragraph{Outline of structure}
 % (3--4 oraciones muy cortas) La \cref{sec:contexto} presenta las redes neuronales y su notación; la
 % \cref{sec:cybenko} demuestra el teorema; la \cref{sec:ejemplo} lo ilustra
 % con ejemplos numéricos, y la \cref{sec:conclusiones} concluye.
+% Borrador SDI/Claude, 16-dic: revisar.
+
+    El artículo se organiza como sigue. La \cref{sec:contexto} presenta las
+redes neuronales, su notación y un ejemplo sencillo. La \cref{sec:cybenko}
+reúne los resultados preliminares y demuestra el teorema de Cybenko. La
+\cref{sec:ejemplo} lo ilustra con los dos ejemplos numéricos. La
+\cref{sec:conclusiones} resume los resultados y discute sus alcances.
