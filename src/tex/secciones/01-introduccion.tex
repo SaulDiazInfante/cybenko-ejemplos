@@ -97,24 +97,76 @@ el resultado central del artículo: lo enunciamos y demostramos en la
 la \cref{sec:ejemplo}.
 
 \paragraph{Introduction to the literature}
-% (1--3 oraciones)* Puente hacia la literatura. Como la revisión va aparte
-% (acuerdo del 10-dic), basta con remitir a la \cref{sec:literatura}.
+% Puente hacia la literatura. 16-dic (SDI): la antigua sección 2
+% (Revisión de literatura, secciones/02-revision-literatura.tex) se
+% condensa aquí; la sección queda comentada en main.tex.
 % Borrador SDI/Claude, 16-dic: revisar.
 
     La literatura sobre redes neuronales sigue dos líneas que se alimentan
 entre sí: la práctica, que diseña y entrena redes para resolver problemas
-concretos, y la teórica, que estudia qué funciones pueden representar. En la
-\cref{sec:literatura} resumimos la primera, desde los modelos de neurona de los
-años cuarenta hasta los \emph{transformers}; la segunda, cuyos resultados
-principales ya mencionamos, es la que motiva este trabajo.
+concretos, y la teórica, que estudia qué funciones pueden representar. La
+primera comenzó con el modelo lógico de la neurona de McCulloch y
+Pitts~\cite{McCulloch1943} y con el perceptrón de
+Rosenblatt~\cite{Rosenblatt1958}, una red de una capa que aprende sus pesos.
+La retropropagación del error de Rumelhart, Hinton y
+Williams~\cite{Rumelhart1986} permitió entrenar redes con capas ocultas, y el
+cómputo en unidades de procesamiento gráfico (GPU) hizo posibles redes
+profundas como la red convolucional con la que Krizhevsky, Sutskever y
+Hinton~\cite{Krizhevsky2012} ganaron en 2012 el concurso de clasificación de
+imágenes ImageNet. Más recientemente, el \emph{transformer} de Vaswani et
+al.~\cite{Vaswani2017}, que sustituye la recurrencia y las convoluciones por
+mecanismos de atención, se convirtió en la base de los modelos de lenguaje
+actuales. Esta historia es sobre todo empírica: muestra que las redes
+funcionan, pero no explica por qué pueden representar la función que se busca.
+Esa pregunta corresponde a la segunda línea, la teoría de aproximación, que
+revisamos a continuación.
 
 \paragraph{Review of the literature}
-% (de unas oraciones a páginas)* Aquí, solo lo indispensable para la
-% dirección del artículo; el resto va en la \cref{sec:literatura}.
-% Candidatos: Cybenko \cite{Cybenko1989}, Pinkus \cite{Pinkus1999} (visión
-% general), Barron \cite{Barron1993} (tasa N^{-1/2}), Elbrächter et al.
-% \cite{Elbrachter2021} (redes profundas). Señalar qué dejan sin resolver.
-% \todo{[SDI] ¿Agregar Hornik et al. (1989) a referencias.bib?}
+% (de unas oraciones a páginas)* Teoremas del tipo de Cybenko: artículos
+% más citados y libros recientes. No repetir lo que ya está en "Accepted
+% state of the art" (Hornik 1989/1991, Leshno, Pinkus, DeVore, Barron,
+% Mhaskar, Yarotsky). Búsqueda 16-dic: Consensus, Undermind (espacio
+% "Cybenko — teoremas de aproximación universal") y web.
+% Borrador SDI/Claude, 16-dic: revisar.
+
+    El teorema de Cybenko no apareció solo: en 1989, Funahashi~\cite{Funahashi1989}
+y Hornik, Stinchcombe y White~\cite{Hornik1989} probaron de manera
+independiente resultados equivalentes, con técnicas distintas. Desde
+entonces la teoría se ha desarrollado en cuatro direcciones. La primera
+intercambia el papel del ancho y la profundidad: en lugar de una capa con
+muchas neuronas, fija un ancho pequeño y deja crecer el número de capas. Lu
+et al.~\cite{Lu2017} mostraron que redes ReLU de ancho $n+4$ son universales
+en $L^1$, y Hanin y Sellke~\cite{Hanin2017}, Kidger y Lyons~\cite{Kidger2020}
+y Park et al.~\cite{Park2021} acotaron el ancho mínimo necesario para varias
+activaciones y normas. La segunda explica por qué conviene la profundidad:
+Eldan y Shamir~\cite{Eldan2016} y Telgarsky~\cite{Telgarsky2016} construyeron
+funciones que una red profunda representa con pocas neuronas y que una red
+menos profunda solo aproxima con un número exponencial de ellas. La tercera
+cuantifica el error de las redes ReLU profundas: Petersen y
+Voigtlaender~\cite{Petersen2018} obtuvieron tasas óptimas para funciones suaves
+por pedazos, y Shen, Yang y Zhang~\cite{Shen2022} expresaron la tasa óptima en
+términos del ancho, la profundidad y el módulo de continuidad de $f$, lo que
+incluye funciones que solo son continuas, como la de Weierstrass. La cuarta
+extiende el teorema de funciones a operadores: Chen y Chen~\cite{Chen1995}
+probaron que una red aproxima operadores continuos no lineales, resultado en
+el que se basa la arquitectura DeepONet~\cite{Lu2021}, hoy muy usada para
+resolver ecuaciones diferenciales.
+
+    Varias obras recientes reúnen estos resultados. Además de las revisiones
+de Pinkus~\cite{Pinkus1999} y de DeVore, Hanin y Petrova~\cite{DeVore2021},
+Augustine~\cite{Augustine2024} recorre los teoremas de aproximación
+universal desde Weierstrass y Kolmogorov--Arnold hasta las redes de ancho
+acotado, y Elbrächter et al.~\cite{Elbrachter2021} desarrollan la teoría
+para redes profundas. Entre los libros destacan el volumen editado por Grohs
+y Kutyniok~\cite{Grohs2022}, cuyo primer capítulo~\cite{Berner2022} es una
+introducción a la matemática del aprendizaje profundo; el texto de
+Spiliopoulos, Sowers y Sirignano~\cite{Spiliopoulos2025}, que demuestra los
+teoremas de aproximación universal junto con los de optimización y
+entrenamiento, y los libros de acceso libre de Jentzen, Kuckuck y von
+Wurstemberger~\cite{Jentzen2023} y de Petersen y Zech~\cite{Petersen2024},
+que dedican varios capítulos a la aproximación. Estas obras se dirigen sobre
+todo a estudiantes de posgrado e investigadores y suponen conocidos los
+resultados de análisis funcional que usa la prueba de Cybenko.
 
 \paragraph{Authors' contribution}
 % (1--2 oraciones)* Cómo este trabajo avanza sobre lo anterior (partes 2,
@@ -140,7 +192,6 @@ principales ya mencionamos, es la que motiva este trabajo.
 % preguntas prácticas.
 
 \paragraph{Outline of structure}
-% (3--4 oraciones muy cortas) La \cref{sec:literatura} revisa la literatura;
-% la \cref{sec:contexto} presenta las redes neuronales y su notación; la
+% (3--4 oraciones muy cortas) La \cref{sec:contexto} presenta las redes neuronales y su notación; la
 % \cref{sec:cybenko} demuestra el teorema; la \cref{sec:ejemplo} lo ilustra
 % con ejemplos numéricos, y la \cref{sec:conclusiones} concluye.
