@@ -132,7 +132,9 @@ revisamos a continuación.
     El teorema de Cybenko no apareció solo: en 1989, Funahashi~\cite{Funahashi1989}
 y Hornik, Stinchcombe y White~\cite{Hornik1989} probaron de manera
 independiente resultados equivalentes, con técnicas distintas. Desde
-entonces la teoría se ha desarrollado en cuatro direcciones. La primera
+entonces la teoría se ha desarrollado en cuatro direcciones, que la
+\cref{fig:linea-tiempo} sitúa en el tiempo junto con los hitos de la práctica.
+La primera
 intercambia el papel del ancho y la profundidad: en lugar de una capa con
 muchas neuronas, fija un ancho pequeño y deja crecer el número de capas. Lu
 et al.~\cite{Lu2017} mostraron que redes ReLU de ancho $n+4$ son universales
@@ -151,6 +153,21 @@ extiende el teorema de funciones a operadores: Chen y Chen~\cite{Chen1995}
 probaron que una red aproxima operadores continuos no lineales, resultado en
 el que se basa la arquitectura DeepONet~\cite{Lu2021}, hoy muy usada para
 resolver ecuaciones diferenciales.
+
+% --- Figura generada por código (showyourwork): src/scripts/linea_tiempo.py
+\begin{figure}[tbp]
+	\centering
+	\includegraphics[width=\linewidth]{linea-tiempo.pdf}
+	\caption{Línea de tiempo de las obras citadas en la introducción, una fila
+		por obra en orden cronológico; el eje vertical no es proporcional al
+		tiempo. A la izquierda, en gris, los hitos de la práctica del aprendizaje
+		automático. A la derecha, la teoría de aproximación: teoremas de
+		aproximación universal (azul; Cybenko, en negritas), tasas de
+		aproximación y ventaja de la profundidad (naranja), y libros y
+		revisiones (verde).}
+	\label{fig:linea-tiempo}
+	\script{linea_tiempo.py}
+\end{figure}
 
     Varias obras recientes reúnen estos resultados. Además de las revisiones
 de Pinkus~\cite{Pinkus1999} y de DeVore, Hanin y Petrova~\cite{DeVore2021},
