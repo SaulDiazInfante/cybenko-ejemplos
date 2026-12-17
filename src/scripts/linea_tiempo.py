@@ -165,7 +165,7 @@ def citas_tex(fig, nombres, alto):
             x, lado = caja.x1 * ancho_mm + 1.0, "l"
         lineas.append(
             rf"\put({x - ancho_mm:.2f},{y:.2f}){{\makebox(0,0)[{lado}]"
-            rf"{{\fontsize{{6.5}}{{7}}\selectfont\cite{{{claves}}}}}}}%"
+            rf"{{\fontsize{{7}}{{8}}\selectfont\cite{{{claves}}}}}}}%"
         )
     lineas += [r"\end{picture}%", r"\endgroup", ""]
     RESULTADOS.mkdir(parents=True, exist_ok=True)
