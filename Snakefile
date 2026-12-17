@@ -67,6 +67,16 @@ rule ejemplo_weierstrass:
         "python src/scripts/ejemplo_weierstrass.py"
 
 
+rule linea_tiempo:
+    input:
+        "src/scripts/linea_tiempo.py",
+        "src/scripts/comun.py",
+    output:
+        figuras("linea-tiempo"),
+    shell:
+        "python src/scripts/linea_tiempo.py"
+
+
 # showyourwork resuelve todas las imágenes con la primera carpeta de
 # \graphicspath (figures/). Los logos de la plantilla y las figuras hechas
 # a mano (figuras/) se copian ahí para que el flujo las encuentre.
@@ -92,4 +102,4 @@ rule figura_a_mano:
         "cp {input} {output}"
 
 
-ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > logo_plantilla > figura_a_mano
+ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > linea_tiempo > logo_plantilla > figura_a_mano
