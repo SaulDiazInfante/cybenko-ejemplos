@@ -73,6 +73,7 @@ rule linea_tiempo:
         "src/scripts/comun.py",
     output:
         figuras("linea-tiempo"),
+        OUT + "linea-tiempo-citas.tex",
     shell:
         "python src/scripts/linea_tiempo.py"
 
