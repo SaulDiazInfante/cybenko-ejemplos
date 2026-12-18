@@ -78,6 +78,16 @@ rule linea_tiempo:
         "python src/scripts/linea_tiempo.py"
 
 
+rule optimizacion_sombrero:
+    input:
+        "src/scripts/visualizar_optimizacion_sombrero.py",
+    output:
+        figuras("optimizacion-sombrero"),
+        OUT + "sombrero-valores.tex",
+    shell:
+        "python src/scripts/visualizar_optimizacion_sombrero.py"
+
+
 # showyourwork resuelve todas las imágenes con la primera carpeta de
 # \graphicspath (figures/). Los logos de la plantilla y las figuras hechas
 # a mano (figuras/) se copian ahí para que el flujo las encuentre.
@@ -103,4 +113,5 @@ rule figura_a_mano:
         "cp {input} {output}"
 
 
-ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > linea_tiempo > logo_plantilla > figura_a_mano
+ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > linea_tiempo > optimizacion_sombrero > logo_plantilla > figura_a_mano
+
