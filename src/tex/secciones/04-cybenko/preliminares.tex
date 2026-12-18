@@ -1,14 +1,44 @@
-% =====================================================================
-%  secciones/04-cybenko/preliminares.tex — Resultados preliminares
-%  Responsable: David González
-%  Acuerdo (reunión 10-dic): primero los enunciados restringidos a lo que
-%  usa la prueba; al final de la sección (o en el apéndice) los enunciados
-%  originales de los libros y cómo se especializan a nuestro caso.
-%  Candidatos: Hahn--Banach (separación), representación de Riesz para
-%  C(I_n)^*, medidas de Borel con signo, transformada de Fourier de una
-%  medida.
-%  Referencia (SDI, 16-dic): al enunciar Hahn--Banach o Riesz, citar
-%  \cite{Folland1999} (Hahn--Banach en el cap. 5, Riesz en el cap. 7).
-% =====================================================================
 
 \todo{[DG] Resultados preliminares.}
+
+A continuaci\'on reunimos los resultados necesarios para las demostraciones de los Lemas \ref{lem:densidad} y \ref{lem:sigmoides}. Todas las medidas se definen sobre la $\sigma$-\'algebra de Borel $\mathcal B$.  Denotamos por $\mathcal M(\In)$ al espacio de las medidas signadas finitas sobre $\In$. La descomposici\'on de Jordan de cualquier medida con signo est\'a dada por $\mu=\mu^+-\mu^-$, donde $\mu^+$ y $\mu^-$ son medidas positivas finitas \'unicas \cite[Teo.~3.4]{Folland1999}.
+ %La \emph{variaci\'on total} de $\mu$ es $|\mu|=\mu^++\mu^-$ y la norma de $\mu$ es $\|\mu\|=|\mu|(\In)$.
+
+
+\begin{enumerate}
+\item[A1]\label{aux:jordan} \textbf{Integral para medidas signadas \cite[p. 88]{Folland1999}.} Si  $\mu=\mu^+-\mu^-$, se define la integral 
+\[
+\int f\,d\mu=\int f\,d\mu^+-\int f\,d\mu^-,\qquad f\in L^1(\mu):=L^1(\mu^+)\cap L^1(\mu^-)=L^1(|\mu|).
+\]
+La integral satisface $\bigl|\int f\,d\mu\bigr|\le\int|f|\,d|\mu|$.  
+
+\item[A2]\label{aux:dominada} \textbf{Convergencia dominada para medidas signadas.} Si $f_k\to f$ $|\mu|$-c.t.p., $|f_k|\le g$ y $g\in L^1(|\mu|)$, entonces $\int f_k\,d\mu\to\int f\,d\mu$.
+
+Este resultado se sigue de [A1] y el Teorema de convergencia dominada para medidas positivas \cite[Teo. 2.24]{Folland1999}.  
+
+\item[A3]\label{aux:hahnbanach} \textbf{Teorema de Hahn--Banach \cite[Teo.~5.8(a)]{Folland1999}.} Si $X$ es un espacio normado y $R\subsetneq X$ es un subespacio cerrado, existe $L\in X^*$, $L\ne0$, tal que $L(r)=0$ para todo $r\in R$.
+
+\item[A4]\label{aux:riesz} \textbf{Teorema de representaci\'on de Riesz \cite[Teo.~7.17]{Folland1999}.} Para $\mu\in\mathcal M(\In)$ y $f\in C(\In)$, sea $I_\mu(f)=\int f\,d\mu$. Entonces el mapeo  $\mu\mapsto I_\mu$ es un isomorfismo isom\'etrico de $\mathcal M(\In)$ sobre $C(\In)^*$. 
+
+ En el Lema~\ref{lem:densidad} s\'olo usaremos que $\mu\mapsto I_\mu$ es suprayectiva, es decir, que todo $L\in C(\In)^*$ es de la forma $I_\mu$ para alguna $\mu\in\mathcal M(\In)$. Adem\'as, si $I_\mu\ne0$ entonces $\mu\ne0$, pues $I_0=0$.
+
+ 
+\item[A6]\label{aux:semirrectas} \textbf{Unicidad a partir de semirrectas.} Sea $\nu$ una medida signada finita sobre $\R$ tal que $\nu((a,\infty))=0$ para todo $a\in\R$. Entonces $\nu=0$.
+
+\emph{Demostraci\'on.} Como $\nu$ es finita, para $a<b$ se tiene
+\begin{align*}
+\nu((a,b])&=\nu((a,\infty))-\nu((b,\infty))\\
+&=0.
+\end{align*}
+Entonces $\nu^+((a,b])-\nu^-((a,b])=0$ para cada $a<b$, es decir, $\nu^+$ y $\nu^-$ coinciden en todos los intervalos $(a,b]$. Luego  $\nu^+=\nu^-$  \cite[Teo.~1.16]{Folland1999} y $\nu=\nu^+-\nu^-=0$.\hfill$\square$
+
+\item[A7]\label{aux:fourier} \textbf{Inyectividad de la transformada de Fourier \cite[Teo.~5.30]{vanNeerven2022}.} Sea $\mu$ una medida signada finita sobre $\mathbb R^n$ y
+\[
+\widehat\mu(\xi)=\frac{1}{(2\pi)^{n/2}}\int_{\mathbb R^n}e^{-ix\cdot\xi}\,d\mu(x),\qquad \xi\in\mathbb R^n.
+\]
+Si $\widehat\mu(\xi)=0$ para todo $\xi\in\mathbb R^n$, entonces $\mu=0$.
+
+Una medida $\mu\in\mathcal M(\In)$ se ve como medida sobre $\mathbb R^n$ poniendo $\mu(E)=\mu(E\cap\In)$; as\'{\i} se aplica \ref{aux:fourier} en el Lema~\ref{lem:sigmoides}.
+
+\end{enumerate}
+
