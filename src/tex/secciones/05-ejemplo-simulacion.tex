@@ -1,73 +1,47 @@
-no\todo{[SDI/DP] Revisar el texto del ejemplo SIR (borrador).}
+\todo{[SDI/DP] Revisar la versión corta de los ejemplos (18-dic).}
+% 18-dic (SDI/Claude): versión corta, no más de 4 páginas con figuras.
+% Se quitó la tabla de valores de a (su contenido está en el texto), el
+% teorema de Hardy pasó al texto y se resumieron la deducción de la derivada
+% de W, la definición de Hölder, la discusión de Barron y los detalles de
+% entrenamiento (están en el código). La versión larga está en el historial
+% de Overleaf.
 
 \subsection{Tamaño final de una epidemia SIR}\label{sec:ejemplo-sir}
 
-Como primer ejemplo elegimos una función que proviene de un modelo
-epidemiológico clásico y cuya expresión exacta conocemos: el tamaño final
-de una epidemia en el modelo SIR de Kermack y
-McKendrick~\cite{Kermack1927,Hethcote2000}. La población se divide en las
-fracciones de susceptibles $s$, infectados $i$ y recuperados $r$, que
-evolucionan según
-\begin{equation}
-    \label{eq:sir}
-    \begin{aligned}  
-    	\dot s =
-            &-\beta s i, \qquad
-    	\\
-        \dot i =
-            &\beta s i - \gamma i, \qquad
-    	\\
-        \dot r = 
-            & \gamma i,
-    \end{aligned}
+El código de cada figura y tabla de esta sección es
+público\footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
+En el modelo SIR de Kermack y McKendrick~\cite{Kermack1927,Hethcote2000}, las
+fracciones de susceptibles $s$, infectados $i$ y recuperados $r$ evolucionan
+según
+\begin{equation}\label{eq:sir}
+	\dot s = -\beta s i, \qquad
+	\dot i = \beta s i - \gamma i, \qquad
+	\dot r = \gamma i,
 \end{equation}
 donde $\beta$ es la tasa de contagio y $1/\gamma$ la duración media del
-periodo infeccioso. El \emph{número reproductivo básico}
-$R_0 = \beta/\gamma$ es el número promedio de contagios que produce un
-individuo infectado típico durante todo su periodo infeccioso, cuando entra
-en una población completamente
-susceptible~\cite{Diekmann1990,Hethcote2000}. Si al inicio una fracción $p$
-de la población está vacunada, solo quedan $s(0)=1-p$ susceptibles y el
-número reproductivo efectivo es $R_0(1-p)$. Un brote crece únicamente si
-$R_0(1-p)>1$; esto da el umbral de inmunidad de rebaño
-$p_c = 1 - 1/R_0$, la cobertura mínima que impide la
-epidemia~\cite{Fine2011}. Por ejemplo, con $R_0=\num{3}$ basta vacunar a dos
-tercios de la población.
-
-La fracción $z$ de la población que se infecta durante toda la epidemia
-no requiere resolver~\eqref{eq:sir} en el tiempo. Al dividir la primera y
-la última ecuación se obtiene $ds/dr = -R_0 s$, de modo que
-$s = (1-p)\,e^{-R_0 r}$. Cuando la epidemia termina, $i=0$ y
-$s(\infty) = 1-p-z$, lo que lleva a la relación del tamaño
-final~\cite{Kermack1927,Ma2006,Brauer2012}
+periodo infeccioso. El número reproductivo básico $R_0=\beta/\gamma$ es el
+número promedio de contagios que produce un infectado en una población
+susceptible~\cite{Diekmann1990,Hethcote2000}. Si una fracción $p$ está
+vacunada, $s(0)=1-p$ y un brote crece solo si $R_0(1-p)>1$, lo que da el
+umbral de inmunidad de rebaño $p_c=1-1/R_0$~\cite{Fine2011}. De
+$ds/dr=-R_0 s$ y $s(\infty)=1-p-z$ se obtiene la fracción $z$ que se infecta
+durante toda la epidemia~\cite{Kermack1927,Ma2006,Brauer2012}:
 \begin{equation}\label{eq:tamano-final}
-	z = (1-p)\left(1 - e^{-R_0 z}\right).
+	z = (1-p)\bigl(1 - e^{-R_0 z}\bigr),
+	\qquad\text{es decir}\qquad
+	z(R_0,p) = (1-p) + \frac{W_0\bigl(-a e^{-a}\bigr)}{R_0},
 \end{equation}
-Esta ecuación trascendente tiene solución explícita en términos de la
-función $W$ de Lambert, la inversa de $w\mapsto w e^{w}$~\cite{Corless1996}.
-Con $a = R_0(1-p)$,
-\begin{equation}\label{eq:tamano-final-W}
-	z(R_0,p) = (1-p) + \frac{W_0\!\left(-a e^{-a}\right)}{R_0},
-\end{equation}
-donde $W_0$ es la rama principal. Si $a\le 1$, entonces
-$W_0(-ae^{-a}) = -a$ y~\eqref{eq:tamano-final-W} da $z=0$: no hay
-epidemia. Si $a>1$, la fórmula da la única raíz positiva
-de~\eqref{eq:tamano-final}.
+donde $a=R_0(1-p)$ y $W_0$ es la rama principal de la función $W$ de
+Lambert~\cite{Corless1996}; si $a\le 1$, $z=0$ y no hay epidemia.
 
-Para el teorema de Cybenko nos interesa la función
-$(R_0,p)\mapsto z(R_0,p)$ en el rectángulo $[\num{0.5},\,\num{5}]\times[0,1]$, que
-reescalamos al cuadrado $I_2=[0,1]^2$. Es continua, así que cumple la
-hipótesis del teorema, pero no es diferenciable sobre la curva
-$R_0(1-p)=1$: ahí la superficie pasa de ser idénticamente cero a crecer
-con pendiente positiva, como se ve en el panel izquierdo de
-la~\cref{fig:sir-superficies}. La red $G$ con $N=\num{512}$ neuronas
-reproduce bien la superficie, y su error se concentra justamente a lo largo
-de ese umbral (panel derecho). El código que genera la figura está
-disponible en un repositorio público
-\footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
+Tomamos $z$ en $[\num{0.5},\num{5}]\times[0,1]$, reescalado a $I_2=[0,1]^2$.
+Es continua, pero no es diferenciable sobre la curva $R_0(1-p)=1$, donde deja
+de ser idénticamente cero. Una red con $N=\num{512}$ neuronas, con pesos
+internos al azar y coeficientes $\alpha_j$ ajustados por mínimos cuadrados,
+reproduce la superficie, y su error se concentra a lo largo de ese umbral
+(\cref{fig:sir-superficies}).
 
 % --- Figura generada por código (showyourwork) -----------------------
-% Provisional: ejemplo del tamaño final de SIR para probar el flujo.
 % El archivo figures/sir-superficies.pdf lo genera src/scripts/ejemplo_sir.py
 % en el repositorio cybenko-ejemplos; no subirlo manualmente a Overleaf.
 \begin{figure}[ht]
@@ -84,141 +58,49 @@ disponible en un repositorio público
 \end{figure}
 
 \subsection{Una función continua que no es diferenciable: la función de Weierstrass}\label{sec:ejemplo-weierstrass}
-\todo{[SDI/DP] Revisar el texto del ejemplo de Weierstrass (borrador).}
 
-El teorema de Cybenko solo pide que la función sea continua. Para ver hasta
-dónde llega esa hipótesis tomamos la función de Weierstrass
+El teorema de Cybenko solo pide continuidad. Para ver hasta dónde llega esa
+hipótesis tomamos la función de Weierstrass
 \begin{equation}\label{eq:weierstrass}
 	W_{a,b}(x) = \sum_{n=0}^{\infty} a^{n} \cos\left(b^{n}\pi x\right),
-	\qquad x\in\R,\quad 0<a<1,\quad b>1.
+	\qquad 0<a<1,\quad b>1,
 \end{equation}
-    
-    La serie converge uniformemente, por lo tanto, $W_{a,b}$ es continua. Weierstrass la
-presentó en 1872 como ejemplo de una función continua que no es derivable en
-ningún punto~\cite{Weierstrass1872}. 
-Su prueba pide dos condiciones: que $b$ sea un entero
-impar y que $ab>1+3\pi/2$. Con $b=3$ ninguna $a<1$ las cumple, pues haría falta
-$a>\num{1.9}$; el menor caso admisible es $b=7$ con $a>\num{0.82}$.
-Hardy~\cite{Hardy1916} relajó ambas condiciones: 
-basta que $b>1$ sea real, no necesariamente entero, y que
-$ab\ge 1$. De hecho, esta condición es óptima y por ello la usamos aquí. Más aún, 
-notemos que si $ab<1$ la serie de las derivadas converge uniformemente 
-y $W_{a,b}$ es derivable. Para darnos una idea de por qué, notemos que al derivar término 
-a término obtenemos
-\[
-    \dfrac{d W_{a,b}(x)}{dx}
-        =\sum_{n=0}^{\infty} 
-            -\pi\,(a b)^{n} 
-            \sin \left(
-                b^{n}\pi x
-            \right),
-    \ 
-    \text{ como } 
-    \bigl|
-        \pi\,(ab)^{n} \sin
-            \left(
-                b^{n} \pi x
-            \right)
-    \bigr| \le \pi\,(ab)^{n},
-\]
-la serie geométrica $\sum_{n}\pi\,(ab)^{n}=\pi/(1-ab)$ converge porque
-$ab<1$. Luego, el criterio $M$ de Weierstrass implica que
-la serie de las derivadas converge uniformemente en~$\R$. 
-Como la serie de $W_{a,b}$ también converge, el teorema de derivación 
-término a término garantiza que $W_{a,b}$ es de clase $C^{1}$ y
-$|W_{a,b}'(x)|\le \pi/(1-ab)$.
+que es continua porque la serie converge uniformemente.
+Hardy~\cite{Hardy1916}, mejorando a Weierstrass~\cite{Weierstrass1872}, probó
+que si $ab>1$ no es diferenciable en ningún punto y es Hölder continua con
+exponente $\alpha=\ln(1/a)/\ln b$: $|W_{a,b}(x)-W_{a,b}(y)|\le C|x-y|^{\alpha}$,
+y ningún exponente mayor sirve. Si $ab<1$, la serie de las
+derivadas converge uniformemente y $W_{a,b}$ es de clase $C^1$. Usamos $b=3$,
+$x\in[0,1]$ y $a=\num{0.3}$ ($C^1$, $\alpha=1$), $a=\num{0.5}$
+($\alpha\approx\num{0.63}$) y $a=\num{0.7}$ ($\alpha\approx\num{0.32}$); en los
+dos últimos casos la gráfica es un fractal de dimensión
+$2-\alpha$~\cite{Kaplan1984}.
 
-Para medir la rugosidad usamos el exponente de Hölder. Una función $f$ es
-Hölder continua con exponente $\alpha\in(0,1]$ si existe $C>0$ tal que
-$|f(x)-f(y)|\le C\,|x-y|^{\alpha}$ para todos $x,y$. El exponente indica
-cuánto puede variar $f$ en un intervalo de longitud $h$: a lo más del orden
-de $h^{\alpha}$. Con $\alpha=1$ se obtiene la condición de Lipschitz, que
-cumplen, por ejemplo, las funciones con derivada acotada; cuanto menor es
-$\alpha$, más bruscas pueden ser las oscilaciones de $f$ a escalas pequeñas.
-El mayor $\alpha$ con el que $f$ cumple la condición mide su regularidad.
-
-\begin{teorema}[Hardy~\cite{Hardy1916}]\label{thm:hardy}
-	Sean $0<a<1$, $b>1$ y $W_{a,b}$ la función~\eqref{eq:weierstrass}.
-	Si $ab\ge 1$, entonces $W_{a,b}$ es continua y no es diferenciable en ningún punto
-	de~$\R$. Si además $ab>1$ y $\alpha=\ln(1/a)/\ln b$, entonces 
-    existe $C>0$ tal que
-	\[
-        |W_{a,b}(x)-W_{a,b}(y)|\le C\,|x-y|^{\alpha}
-    \]
-    para todos $x,y\in\R$, y en
-	ningún punto $x$ se cumple 
-    \[
-        W_{a,b}(x+h)-W_{a,b}(x)=o\bigl(|h|^{\alpha}\bigr)
-    \]
-	cuando $h\to 0$.
-\end{teorema}
-
-En los experimentos tomamos $b=3$ y $x\in[0,1]$, es decir, usamos $W_{a,3}$.
-Por el~\Cref{thm:hardy}, si $3a>1$ la rugosidad de
-$W_{a,3}$ se mide con el exponente de Hölder
-\begin{equation}\label{eq:holder-weierstrass}
-	\begin{aligned}
-		|W_{a,3}(x) & - W_{a,3}(y)| 
-            \le C\,|x-y|^{\alpha}
-        \\
-        \alpha &
-            = \frac{\ln(1/a)}{\ln 3},
-            \quad x, y \in[0,1],
-	\end{aligned}
-\end{equation}
-y su gráfica es un fractal de dimensión
-$2-\alpha$~\cite{Kaplan1984}. Por otro lado, si $3a<1$, entonces la serie 
-de las derivadas converge uniformemente, $W_{a,3}$ es de clase $C^1$ y, por el
-teorema del valor medio, cumple la condición de Hölder con $\alpha=1$. Notemos que si
-la expresion~\eqref{eq:holder-weierstrass} da $\alpha>1$, este caso solo
-admiten las funciones constantes. 
-La \Cref{tab:weierstrass-parametros} resume los tres valores de $a$ que usaremos.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Valores de $a$ usados en la función de
-		Weierstrass $W_{a,3}$, con su exponente de Hölder
-		$\alpha=\ln(1/a)/\ln 3$ y la dimensión $2-\alpha$ de su gráfica.
-		$^{*}$Si $3a<1$, $W_{a,3}$ es de clase $C^1$ y $\alpha=1$.}
-	\label{tab:weierstrass-parametros}
-	\small
-	\begin{tabular}{ccccc}
-		\hline
-		$a$ & $3a$ & Regularidad de $W_{a,3}$ & $\alpha$ & Dimensión de la gráfica \\
-		\hline
-		\num{0.3} & \num{0.9} & $C^1$ & $1^{*}$ & \num{1} \\
-		\num{0.5} & \num{1.5} & continua, no diferenciable & \num{0.63} & \num{1.37} \\
-		\num{0.7} & \num{2.1} & continua, no diferenciable & \num{0.32} & \num{1.68} \\
-		\hline
-	\end{tabular}
-\end{table}
-
-Comparamos dos redes de una capa oculta con $N$ neuronas sigmoides. La
-primera se construye a mano, sin entrenamiento: con los nodos $x_j=j/N$ y
-los puntos medios $m_j$ entre $x_{j-1}$ y $x_j$,
+Comparamos dos redes con $N$ sigmoides. La \emph{red escalera}, construida sin
+entrenamiento con los nodos $x_j=j/N$ y los puntos medios $m_j$ de
+$[x_{j-1},x_j]$,
 \begin{equation}\label{eq:red-escalera}
 	G_N(x) = W_{a,3}(0) + \sum_{j=1}^{N}\bigl[W_{a,3}(x_j)-W_{a,3}(x_{j-1})\bigr]\,
 	\sigma\bigl(k(x-m_j)\bigr),
 \end{equation}
-con $k$ grande. Cada neurona es un escalón suave que agrega el salto de $W_{a,3}$
-entre dos nodos consecutivos; es la idea de las pruebas de universalidad en
-una dimensión~\cite{Cybenko1989,Pinkus1999}. Salvo un término pequeño debido
-a las colas de las sigmoides, el error $|W_{a,3}(x)-G_N(x)|$ está acotado por la
-oscilación de $W_{a,3}$ en un intervalo de longitud $1/N$, que es a lo más
-$C N^{-\alpha}$. La segunda red elige los pesos internos al azar y ajusta los
-coeficientes por mínimos cuadrados, como en el ejemplo anterior. 
+con $k$ grande, suma escalones suaves, como en las pruebas de universalidad en
+una dimensión~\cite{Cybenko1989,Pinkus1999}; su error está acotado, salvo las
+colas de las sigmoides, por la oscilación de $W_{a,3}$ en un intervalo de
+longitud $1/N$, a lo más $CN^{-\alpha}$. La segunda red elige los pesos
+internos al azar y ajusta los coeficientes por mínimos cuadrados.
 
-    En la fila superior de la~\Cref{fig:weierstrass}, la red de mínimos 
-cuadrados sigue la forma global de $W_{a,3}$ con $N=\num{16}$ y buena parte del 
-detalle con $N=\num{128}$; el primer acercamiento ($\times 10$) muestra que con
-$N=\num{128}$ la red ya suaviza las oscilaciones pequeñas, y el segundo
-($\times 100$), que a esa escala solo las redes con $N=\num{4096}$, de
-mínimos cuadrados o escalera, siguen las oscilaciones de $W_{a,3}$. La fila
-central lo cuantifica: el error local de cada red es casi el mismo en las
-tres escalas, porque cada red reproduce los detalles de $W_{a,3}$ hasta longitudes
-del orden de $1/N$, pero no los más finos.
+En la~\cref{fig:weierstrass}, la red de mínimos cuadrados sigue la forma global
+de $W_{a,3}$ con $N=\num{16}$, pero al ampliar cien veces solo las redes con
+$N=\num{4096}$ siguen sus oscilaciones: una red con $N$ neuronas reproduce los
+detalles hasta longitudes del orden de $1/N$, y por eso su error local es casi
+el mismo en las tres escalas. El error uniforme de ambas redes decae como
+$N^{-\alpha}$, con pendientes medidas de $\num{0.61}$ y $\num{0.58}$ para
+$a=\num{0.5}$ y de $\num{0.35}$ y $\num{0.30}$ para $a=\num{0.7}$
+(\cref{tab:weierstrass-tasas}). Reducir el error a la mitad exige, entonces,
+multiplicar el número de neuronas por $2^{1/\alpha}$: unas $\num{3}$ veces si
+$a=\num{0.5}$, pero casi $\num{9}$ si $a=\num{0.7}$.
 
-\begin{figure}[htbp]
+\begin{figure}[!tbp]
 	\centering
 	\includegraphics[width=\linewidth]{weierstrass.pdf}
 	\caption{Función de Weierstrass $W_{a,3}$ con $a=\num{0.5}$, redes de una capa
@@ -236,29 +118,35 @@ del orden de $1/N$, pero no los más finos.
 
 \begin{table}[htbp]
 	\centering
-	\caption{
-        Tasa de convergencia del error uniforme para la función de
-		Weierstrass 
-        $   {W_{a,3}}$.
-        ${\alpha=\ln(1/a)/\ln 3}$ es el exponente de Hölder; 
-        las pendientes se ajustan en escala log-log con 
-        ${N=\num{32},\dots,\num{4096}}$ neuronas.
-		La última columna es el error uniforme relativo de la red de mínimos
-		cuadrados. $^{*}$Si $3a<1$, $W_{a,3}$ es de clase $C^1$ y $\alpha=1$.}
+	\caption{Tasa de convergencia del error uniforme para la función de
+		Weierstrass $W_{a,3}$. $\alpha=\ln(1/a)/\ln 3$ es el exponente de Hölder;
+		las pendientes se ajustan en escala log-log con
+		$N=\num{32},\dots,\num{4096}$ neuronas. La última columna es el error
+		uniforme relativo de la red de mínimos cuadrados. $^{*}$Si $3a<1$,
+		$W_{a,3}$ es de clase $C^1$ y $\alpha=1$.}
 	\label{tab:weierstrass-tasas}
 	\small
 	\variable{output/weierstrass-tasas.tex}
 \end{table}
 
-La fila inferior de la~\cref{fig:weierstrass} muestra el error uniforme
-contra $N$ en escala logarítmica: las dos redes siguen la recta
-$N^{-\alpha}$. Las pendientes medidas (\cref{tab:weierstrass-tasas}) son $\num{0.61}$ y $\num{0.58}$ para $a=\num{0.5}$
-($\alpha\approx\num{0.63}$) y $\num{0.35}$ y $\num{0.30}$ para $a=\num{0.7}$ ($\alpha\approx\num{0.32}$).
-En la práctica, reducir el error a la mitad exige multiplicar el número de
-neuronas por $2^{1/\alpha}$: unas $\num{3}$ veces si $a=\num{0.5}$, pero casi $\num{9}$ veces si
-$a=\num{0.7}$, donde pasar de $\num{8}$ a $\num{4096}$ neuronas solo baja el error relativo de
-\qty{25}{\percent} a \qty{4}{\percent}. Esto no contradice el teorema de Cybenko, que garantiza la
-existencia de la aproximación pero no dice cuántas neuronas requiere.
+% Figura del sombrero (\cref{sec:ejemplo-sombrero}): va aquí en el fuente para
+% que flote a la misma página que el texto de la subsección 4.3.
+\begin{figure}[tbp]
+	\centering
+	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
+	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
+		para aproximar el sombrero mexicano. Fila superior: la función
+		objetivo $f$ y la red en las épocas $0$, $80$ y $800$, con el error
+		cuadrático medio $\Lambda$. Abajo a la izquierda: paisaje de pérdida
+		$\log_{10}\Lambda$ en el plano de las dos primeras componentes
+		principales de la trayectoria de los parámetros; las flechas indican
+		el sentido del entrenamiento, desde $\boldsymbol\theta_0$ (círculo)
+		hasta $\boldsymbol\theta^*$ (estrella), y la línea discontinua es su
+		proyección en el plano inferior. Abajo a la derecha: pérdida (escala
+		logarítmica) y norma del gradiente por época.}
+	\label{fig:optimizacion-sombrero}
+	\script{visualizar_optimizacion_sombrero.py}
+\end{figure}
 
 % Macros \EpsWeierstrass, \NeuronasAjusteA..C y \NeuronasHolderA..C:
 % las calcula src/scripts/ejemplo_weierstrass.py (no editar los números a mano).
@@ -269,69 +157,19 @@ existencia de la aproximación pero no dice cuántas neuronas requiere.
 \providecommand{\NeuronasAjusteB}{?}\providecommand{\NeuronasAjusteC}{?}%
 \providecommand{\NeuronasHolderA}{?}\providecommand{\NeuronasHolderB}{?}%
 \providecommand{\NeuronasHolderC}{?}%
-Las pendientes medidas nos permiten estimar cuántas neuronas necesitaría la
-red de mínimos cuadrados para alcanzar un error uniforme relativo de
-$\varepsilon=\EpsWeierstrass$. Si ajustamos $e(N)\approx C N^{-p}$ a los errores
-de la \cref{fig:weierstrass} y despejamos $N=(C/\varepsilon)^{1/p}$, obtenemos
-unas \NeuronasAjusteA{} neuronas para $a=\num{0.3}$, \NeuronasAjusteB{} para
-$a=\num{0.5}$ y \NeuronasAjusteC{} para $a=\num{0.7}$. La estimación de
-Mhaskar~\cite{Mhaskar1996} que citamos en la \cref{sec:introduccion},
-$\varepsilon^{-n/r}$, sugiere por analogía el orden $\varepsilon^{-1/\alpha}$ si
-tomamos $n=1$ y sustituimos la regularidad $r$ por el exponente de
-Hölder~$\alpha$; ese orden da \NeuronasHolderA{}, \NeuronasHolderB{} y
-\NeuronasHolderC{} neuronas, respectivamente. Las dos estimaciones coinciden en
-orden de magnitud y muestran el costo de la rugosidad: con $a=\num{0.3}$ bastan
-unos cientos de neuronas, con $a=\num{0.5}$ hacen falta decenas de miles y con
-$a=\num{0.7}$, del orden de mil millones. Para $a=\num{0.5}$ y $a=\num{0.7}$
-estas cifras extrapolan la tendencia más allá de $N=\num{4096}$, el mayor valor
-que medimos, y suponen que la tasa se mantiene.
+Extrapoladas hasta un error relativo $\varepsilon=\EpsWeierstrass$, estas tasas
+piden unas \NeuronasAjusteA{}, \NeuronasAjusteB{} y \NeuronasAjusteC{} neuronas
+para $a=\num{0.3}$, $\num{0.5}$ y $\num{0.7}$, del orden de
+$\varepsilon^{-1/\alpha}$, como sugiere la estimación de
+Mhaskar~\cite{Mhaskar1996}.
 
-Barron
-cuantificó la aproximación para funciones $f\colon\R^d\to\R$ que se escriben
-como superposición de ondas planas,
-\begin{equation}\label{eq:barron}
-	f(x)=\int_{\R^d} e^{i\,\omega\cdot x}\,\hat f(\omega)\,d\omega,
-	\qquad
-	C_f=\int_{\R^d}|\omega|\,|\hat f(\omega)|\,d\omega,
-\end{equation}
-donde $\hat f$ es la transformada de Fourier de $f$: $|\hat f(\omega)|$ mide
-cuánto pesa en $f$ la oscilación de frecuencia $\omega$, y $C_f$ suma esos
-pesos multiplicados por la frecuencia, es decir, mide cuánta oscilación rápida
-contiene $f$. Si $C_f<\infty$ y $\mu$ es una medida de probabilidad en la bola
-de radio $r$, existe una red con $N$ neuronas sigmoides $f_N$ tal que
-$$
-    \left(
-        \int (f-f_N)^2\,d\mu
-    \right)^{1/2}\le 
-    \frac{2rC_f}{\sqrt{N}}.
-$$ 
-Aquí la tasa $N^{-1/2}$ no depende de la dimensión~\cite{Barron1993}. 
-Usando la identidad de Euler podemos inferir que
-$$
-    \cos(3^{n}
-        \pi x)=
-        \frac{1}{2}
-        \left(
-            e^{i3^{n} \pi x}
-            +
-            e^{ -i3^{n} \pi x}
-        \right),
-$$ 
-luego, el espectro de $W_{a,3}$ está concentrado en las frecuencias 
-$\pm 3^{n}\pi$, con peso $a^{n}/2$ cada una 
-($\widehat{W}_{a,3}$ es una suma de deltas de Dirac), 
-así que la integral se vuelve una serie y 
-$$
-    C_{W_{a,3}}=\pi\sum_{n\ge 0}(3a)^{n},
-$$ 
-diverge si $3a\ge 1$. 
-La garantía de Barron deja de aplicar justamente cuando $W_{a,3}$ no es
-diferenciable. Las redes profundas, en cambio, aprovechan 
-la autosimilitud $W_{a,3}(x)=\cos(\pi x)+a\,W_{a,3}(3x)$ y aproximan $W_{a,3}$ 
-con un error que decae exponencialmente en el número de 
-parámetros~\cite{Elbrachter2021}. Las redes de una capa son universales, pero 
-el número de neuronas que necesitan crece rápidamente con la rugosidad de la 
-función.
+La cota de Barron~\cite{Barron1993}, de orden $C_f/\sqrt{N}$ con
+$C_f=\int|\omega|\,|\hat f(\omega)|\,d\omega$, tampoco ayuda aquí: el espectro
+de $W_{a,3}$ son deltas en $\pm 3^n\pi$ con peso $a^n/2$, así que
+$C_{W_{a,3}}=\pi\sum_{n\ge 0}(3a)^n$ diverge justamente cuando $W_{a,3}$ no es
+diferenciable. Las redes profundas, en cambio, aprovechan la autosimilitud $W_{a,3}(x)=\cos(\pi x)+a\,W_{a,3}(3x)$ y
+alcanzan un error que decae exponencialmente en el número de
+parámetros~\cite{Elbrachter2021}.
 
 \subsection{Cómo se encuentran los parámetros: el sombrero mexicano}\label{sec:ejemplo-sombrero}
 \todo{[SDI] Revisar el texto del ejemplo del sombrero mexicano (borrador).}
@@ -344,99 +182,34 @@ función.
 \providecommand{\SombreroParametros}{?}\providecommand{\SombreroPerdidaInicial}{?}%
 \providecommand{\SombreroPerdidaOchenta}{?}\providecommand{\SombreroPerdidaFinal}{?}%
 \providecommand{\SombreroVarianzaPCA}{?}%
-El teorema de Cybenko asegura que existen parámetros con los que la red $G$
-aproxima a $f$, pero no dice cómo encontrarlos. En los ejemplos anteriores
-fijamos los pesos internos y solo ajustamos los coeficientes $\alpha_j$. En
-este ejemplo ajustamos todos los parámetros por descenso de gradiente, como se
-hace en la práctica, y seguimos el camino que recorren mientras la red aprende.
-
-Como función objetivo usamos el \emph{sombrero mexicano}. Sea
-$\psi(t)=(1-t^2)\,e^{-t^2/2}$ el perfil de la ondícula de Ricker, que es,
-salvo el signo y una constante, la segunda derivada de la gaussiana. Con
-centro $c=(\tfrac12,\tfrac12)$ y escala $s=\num{0.18}$ definimos
+En los ejemplos anteriores solo ajustamos los coeficientes $\alpha_j$. Aquí
+entrenamos todos los parámetros por descenso de gradiente, como se hace en la
+práctica, para aproximar el \emph{sombrero mexicano}
 \begin{equation}\label{eq:sombrero}
-	f(x)=\psi\!\left(\frac{\norm{x-c}}{s}\right)
-	=\left(1-\frac{\norm{x-c}^2}{s^2}\right)
-	\exp\!\left(-\frac{\norm{x-c}^2}{2s^2}\right),
-	\qquad x\in I_2=[0,1]^2 .
+	f(x)=\psi\!\left(\frac{\norm{x-c}}{s}\right),
+	\qquad \psi(t)=(1-t^2)\,e^{-t^2/2},
+	\qquad x\in I_2,
 \end{equation}
-Sus propiedades se leen directamente de $\psi$:
-\begin{enumerate}
-	\item $f$ es de clase $C^\infty$; en particular es continua y cumple la
-	hipótesis del teorema de Cybenko.
-	\item $f$ es radial: su valor solo depende de la distancia $r=\norm{x-c}$
-	al centro.
-	\item Como $\psi'(t)=-t\,(3-t^2)\,e^{-t^2/2}$, el máximo es $f(c)=1$, $f$ se
-	anula en la circunferencia $r=s$ y alcanza su mínimo,
-	$-2e^{-3/2}\approx\num{-0.446}$, en el anillo $r=\sqrt3\,s\approx\num{0.31}$,
-	que está dentro de $I_2$. Así, $f(I_2)=[-2e^{-3/2},\,1]$: un pico central
-	rodeado de un valle circular.
-	\item $f$ es Lipschitz con constante $\max_t|\psi'(t)|/s\approx\num{7.7}$:
-	baja de $1$ a $\num{-0.45}$ en una distancia de $\num{0.31}$. Para
-	reproducir esa pendiente la red necesita sigmoides empinadas, es decir,
-	pesos internos $y_j$ de norma grande.
-	\item Extendida a todo $\R^2$, $f$ es una gaussiana multiplicada por un
-	polinomio, y su transformada de Fourier también lo es. Por lo tanto, la
-	constante de Barron~\eqref{eq:barron} es finita, $C_f<\infty$, y $f$ está
-	en la clase en la que el error de la mejor red decae como $N^{-1/2}$, al
-	contrario de $W_{a,3}$ con $3a\ge1$.
-\end{enumerate}
+con $c=(\tfrac12,\tfrac12)$ y $s=\num{0.18}$ (ondícula de Ricker). La función
+es de clase $C^\infty$ y radial, con un pico $f(c)=1$ rodeado de un valle
+circular de profundidad $-2e^{-3/2}\approx\num{-0.45}$; su constante de
+Lipschitz, $\approx\num{7.7}$, exige sigmoides empinadas, y como $\hat f$ es
+una gaussiana por un polinomio, $C_f<\infty$: al contrario de $W_{a,3}$, $f$
+cumple la hipótesis de Barron. Entrenamos la red~\eqref{eq:red-cybenko} con
+$N=\num{64}$ sigmoides (\SombreroParametros{} parámetros $\boldsymbol\theta$)
+en una malla de $60\times 60$ puntos, minimizando el error cuadrático
+medio~\eqref{eq:loss_function-regression}, $\Lambda(\boldsymbol\theta)$, con
+Adam~\cite{Kingma2015} durante $K=\num{800}$ épocas y una tasa de aprendizaje
+que decrece de $\num{0.015}$ a cero como $\tfrac12\bigl(1+\cos(\pi k/K)\bigr)$.
 
-Muestreamos $f$ en una malla de $60\times 60$ puntos de $I_2$ y tomamos la red
-$G$ de~\eqref{eq:red-cybenko} con $N=\num{64}$ sigmoides. Sus
-\SombreroParametros{} parámetros forman el vector
-$\boldsymbol\theta=(\alpha_j,y_j,\theta_j)_{j=1}^{N}$, y la pérdida
-$\Lambda(\boldsymbol\theta)$ es el error cuadrático
-medio~\eqref{eq:loss_function-regression} sobre la malla. Al inicio cada
-$y_j$ tiene norma $14$ y dirección uniforme en la circunferencia, $\theta_j$
-se elige para que la recta $y_j^\top x+\theta_j=0$ pase por un punto
-uniforme de $I_2$, y $\alpha_j\sim\mathcal N(0,\num{0.01}^2)$. Minimizamos
-$\Lambda$ con el método Adam~\cite{Kingma2015} durante $K=\num{800}$ épocas,
-con todos los puntos en cada paso y tasa de aprendizaje
-$\eta_k=\tfrac12\eta_0\bigl(1+\cos(\pi k/K)\bigr)$, $\eta_0=\num{0.015}$,
-que decrece hasta cero. Con una tasa fija, Adam produce saltos aislados de la
-pérdida al final del entrenamiento, y la época en que ocurren cambia con el
-redondeo de la computadora; la tasa decreciente los evita y hace que el
-resultado sea reproducible.
-
-La fila superior de la~\cref{fig:optimizacion-sombrero} muestra la red en
-tres momentos. Al inicio $G$ es casi plana y
-$\Lambda=\SombreroPerdidaInicial$. En la época $80$ ya tiene el pico y el
-valle, aunque el pico es más bajo y más ancho que el de $f$
-($\Lambda=\SombreroPerdidaOchenta$). En la época $800$ la red y $f$ son
-indistinguibles a simple vista ($\Lambda=\SombreroPerdidaFinal$).
-
-Para ver el camino de $\boldsymbol\theta$ en
-$\R^{\SombreroParametros}$ lo proyectamos en un plano. Sean
-$\boldsymbol\theta_k$ los parámetros en la época $k$ y
-$\boldsymbol\theta^*$ los finales. Las dos primeras componentes principales
-$v_1,v_2$ de los vectores $\boldsymbol\theta_k-\boldsymbol\theta^*$ explican
-el \SombreroVarianzaPCA{} de su variación, así que el camino es casi plano.
-El panel grande muestra la superficie
-$(u,v)\mapsto\log_{10}\Lambda(\boldsymbol\theta^*+u\,v_1+v\,v_2)$ y, sobre
-ella, la proyección de la trayectoria; la altura de cada punto es la pérdida
-en el punto proyectado, por eso la curva queda sobre la superficie. El
-entrenamiento empieza en una ladera de pendiente suave, desciende y entra en
-un valle estrecho y alargado, en rojo, donde está $\boldsymbol\theta^*$. En
-ese valle la pérdida cambia muy rápido en una dirección y muy lento en la
-otra: el problema está mal condicionado. El panel derecho lo confirma: la
-norma del gradiente cae en las primeras $50$ épocas, mientras que la pérdida
-sigue bajando, despacio, durante cientos de épocas.
-
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
-	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
-		para aproximar el sombrero mexicano. Fila superior: la función
-		objetivo $f$ y la red en las épocas $0$, $80$ y $800$, con el error
-		cuadrático medio $\Lambda$. Abajo a la izquierda: paisaje de pérdida
-		$\log_{10}\Lambda$ en el plano de las dos primeras componentes
-		principales de la trayectoria de los parámetros; las flechas indican
-		el sentido del entrenamiento, desde $\boldsymbol\theta_0$ (círculo)
-		hasta $\boldsymbol\theta^*$ (estrella), y la línea discontinua es la
-		proyección de la trayectoria en el plano inferior. Abajo a la
-		derecha: pérdida (escala logarítmica) y norma del gradiente por
-		época.}
-	\label{fig:optimizacion-sombrero}
-	\script{visualizar_optimizacion_sombrero.py}
-\end{figure}
+La red pasa de ser casi plana ($\Lambda=\SombreroPerdidaInicial$) a tener el
+pico y el valle en la época $80$ ($\Lambda=\SombreroPerdidaOchenta$), y en la
+época $800$ es indistinguible de $f$ a simple vista
+($\Lambda=\SombreroPerdidaFinal$; \cref{fig:optimizacion-sombrero}). El
+paisaje de pérdida $\log_{10}\Lambda(\boldsymbol\theta^*+u\,v_1+v\,v_2)$ usa
+las dos primeras componentes principales $v_1,v_2$ de los desplazamientos
+$\boldsymbol\theta_k-\boldsymbol\theta^*$ respecto a los parámetros finales,
+que explican el \SombreroVarianzaPCA{} de su variación. El entrenamiento baja
+por una ladera suave y entra en un valle estrecho y alargado: el problema está
+mal condicionado, y por eso la norma del gradiente cae en las primeras $50$
+épocas mientras la pérdida sigue bajando despacio durante cientos de épocas.
