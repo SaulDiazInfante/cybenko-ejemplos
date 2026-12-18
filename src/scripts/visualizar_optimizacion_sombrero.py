@@ -70,8 +70,11 @@ def asignar_parametros(vec):
         idx += numel
 
 # 3. Entrenamiento por Descenso de Gradiente (Adam) y captura de trayectoria
+# Tasa con decaimiento coseno: con tasa fija Adam da picos de pérdida cuya época
+# depende del redondeo (número de hilos, BLAS) y la figura no se reproduce.
 opt = torch.optim.Adam(modelo.parameters(), lr=0.015)
 epocas = 800
+sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epocas)
 
 snapshots = {}
 traj_params = []
@@ -105,6 +108,7 @@ for ep in range(epocas):
         traj_losses.append(loss.item())
 
     opt.step()
+    sched.step()
     historial_loss.append(loss.item())
 
 print(f"Pérdida inicial: {historial_loss[0]:.5f} -> Pérdida final: {historial_loss[-1]:.6f}")
@@ -302,7 +306,7 @@ def panel_paisaje(ax, zoom):
     P = (P - [l[0] for l in lims_c]) / [l[1] - l[0] for l in lims_c] * asp_c
     arco = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     vis_traj = visibles(ax, coords_traj[:, 0], coords_traj[:, 1], z_manifold)
-    for frac in (0.12, 0.30, 0.48, 0.66, 0.84):
+    for frac in (0.12, 0.30, 0.48, 0.66):
         i = int(np.searchsorted(arco, frac * arco[-1]))
         j = min(int(np.searchsorted(arco, arco[i] + 0.012 * arco[-1])), len(arco) - 1)
         if j > i and vis_traj[i] and vis_traj[j]:
