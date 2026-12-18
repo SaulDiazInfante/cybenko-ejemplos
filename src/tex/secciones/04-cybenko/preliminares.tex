@@ -22,8 +22,16 @@ Este resultado se sigue de [A1] y el Teorema de convergencia dominada para medid
 
  En el Lema~\ref{lem:densidad} s\'olo usaremos que $\mu\mapsto I_\mu$ es suprayectiva, es decir, que todo $L\in C(\In)^*$ es de la forma $I_\mu$ para alguna $\mu\in\mathcal M(\In)$. Adem\'as, si $I_\mu\ne0$ entonces $\mu\ne0$, pues $I_0=0$.
 
+\item[A5]\label{aux:imagen} \textbf{Cambio de variable \cite[Prop. 10.1]{Folland1999}.} Sean $\mu$ una medida signada finita sobre $\In$, $T:\In\to\R$ medible y $\nu(E)=\mu(T^{-1}(E))$ para $E\subset\R$ boreliano. Entonces $\nu$ es una medida signada finita sobre $\R$ y, para toda $g:\R\to\R$ medible y acotada,
+\[
+\int_\R g\,d\nu=\int_{\In}(g\circ T)\,d\mu.
+\]
+
+
+Folland \cite{Folland1999} enuncia este resultado para medidas positivas. Si $\mu$ es signada finita, basta usar la descomposici\'on de Hahn.
+
  
-\item[A6]\label{aux:semirrectas} \textbf{Unicidad a partir de semirrectas.} Sea $\nu$ una medida signada finita sobre $\R$ tal que $\nu((a,\infty))=0$ para todo $a\in\R$. Entonces $\nu=0$.
+\item[A6]\label{aux:semirrectas}  Sea $\nu$ una medida signada finita sobre $\R$ tal que $\nu((a,\infty))=0$ para todo $a\in\R$. Entonces $\nu=0$.
 
 \emph{Demostraci\'on.} Como $\nu$ es finita, para $a<b$ se tiene
 \begin{align*}
@@ -38,7 +46,7 @@ Entonces $\nu^+((a,b])-\nu^-((a,b])=0$ para cada $a<b$, es decir, $\nu^+$ y $\nu
 \]
 Si $\widehat\mu(\xi)=0$ para todo $\xi\in\mathbb R^n$, entonces $\mu=0$.
 
-Una medida $\mu\in\mathcal M(\In)$ se ve como medida sobre $\mathbb R^n$ poniendo $\mu(E)=\mu(E\cap\In)$; as\'{\i} se aplica \ref{aux:fourier} en el Lema~\ref{lem:sigmoides}.
+Una medida $\mu\in\mathcal M(\In)$ se ve como medida sobre $\mathbb R^n$ poniendo $\mu(E)=\mu(E\cap\In)$. As\'{\i} usaremos [A7] en el Lema~\ref{lem:sigmoides}.
 
 \end{enumerate}
 
