@@ -3,10 +3,36 @@
 %  Responsable: Saúl Díaz Infante (se escribe al final)
 % =====================================================================
 \section*{\large{Resumen}}
-\textit{%
-\todo{[SDI] Redactar al final: 150--250 palabras.}
+% Resumen estructurado según Wallwork (sec. 12.5): contexto, objetivo,
+% método, resultados y conclusiones. SahuarUS: máximo 250 palabras, sin
+% abreviaturas ni referencias (sahuarus.md). Versión del 18-dic: 245 palabras.
+\todo{[SDI] Revisar la propuesta de resumen estructurado.}
+{\itshape\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}%
+\textbf{Contexto.} Las redes neuronales de una capa oculta con activación
+sigmoidal aproximan uniformemente cualquier función continua en el cubo
+unitario: es el teorema de aproximación universal de Cybenko. Su demostración
+usa análisis funcional poco común en la licenciatura, y el teorema no dice
+cuántas neuronas hacen falta ni cómo encontrar sus parámetros.\par
+\textbf{Objetivo.} Presentar el teorema y su demostración de forma
+autocontenida para estudiantes con uno o dos cursos de análisis real, e
+ilustrar con ejemplos numéricos qué garantiza y qué deja sin responder.\par
+\textbf{Método.} Reunimos los resultados que usa la prueba (los teoremas de
+Hahn--Banach y de Riesz y la transformada de Fourier de una medida) y
+demostramos el teorema paso a paso. Aproximamos tres funciones continuas de
+regularidad distinta, con código público: el tamaño final de una epidemia con
+vacunación, la función de Weierstrass y el sombrero mexicano.\par
+\textbf{Resultados.} Una red de \num{512} neuronas reproduce el tamaño final de
+la epidemia, y su error se concentra donde la función deja de ser
+diferenciable. Para la función de Weierstrass, el error uniforme decae como
+una potencia del número de neuronas con exponente igual al de Hölder, así que
+las funciones más rugosas requieren muchas más neuronas. En el sombrero
+mexicano, el descenso de gradiente encuentra una red precisa, pero avanza
+despacio por un valle mal condicionado de la función de pérdida.\par
+\textbf{Conclusiones.} El teorema de Cybenko garantiza que la red existe; en la
+práctica también importan cuántas neuronas hacen falta y cómo encontrar sus
+parámetros.\par
 }
 
 \begin{flushleft}
-	\textbf{Palabras clave:} aproximación universal; redes neuronales; teorema de Cybenko.
+	\textbf{Palabras clave:} Aproximación Universal; Redes Neuronales; Teorema de Cybenko; Función de Weierstrass; Descenso de Gradiente.
 \end{flushleft}

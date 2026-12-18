@@ -1,145 +1,86 @@
 \todo{[SDI] Revisar el borrador de la introducción.}
 % Estructura de la introducción según Wallwork (cap. 14): un \paragraph por
 % parte. Revisión de redacción completa: SDI/Claude, 16-dic.
+% 18-dic (SDI/Claude): versión corta, 3--4 páginas con la figura. Se unieron
+% "Objetivos" y "Propósito" con "Contribución", y "Panorama general" con
+% "Revisión de la literatura"; "Implicaciones" pasó a "Resultados principales".
+% Se conservan todas las citas porque la línea de tiempo las muestra.
 
 \paragraph{Tema y antecedentes}
 
     Un algoritmo de aprendizaje automático (\emph{machine learning}) reconstruye
-una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$: la imagen de
-un dígito escrito a mano y el dígito que representa, o los parámetros de una
-epidemia y su tamaño final. Las redes neuronales resuelven esta tarea con una
-familia de funciones muy sencilla. Una red de una capa oculta con $N$ neuronas
-tiene la forma
+una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$. Las redes
+neuronales lo hacen con una familia de funciones muy sencilla: una red de una
+capa oculta con $N$ neuronas tiene la forma
 \begin{equation}\label{eq:red-cybenko}
 	\red{x} = \sum_{j=1}^{N} \alpha_j\, \sigma\bigl(y_j^{\top} x + \theta_j\bigr),
 	\qquad x\in\In=[0,1]^n,
 \end{equation}
-donde los vectores $y_j\in\R^n$ y los números $\alpha_j,\theta_j\in\R$ son
-los parámetros de la red y $\sigma$ es una función sigmoidal, es decir, una
-función continua que tiende a $1$ cuando $t\to\infty$ y a $0$ cuando
-$t\to-\infty$. El ejemplo más común es la función logística
-\begin{equation}\label{eq:logistica}
-	\sigma(t) = \frac{1}{1+e^{-t}},
-\end{equation}
-que crece de $0$ a $1$ con forma de S y vale $1/2$ en $t=0$. Cada neurona
-produce un escalón suave que sube en la dirección $y_j$, y la red suma esos
-escalones con pesos $\alpha_j$.
+donde $y_j\in\R^n$ y $\alpha_j,\theta_j\in\R$ son los parámetros de la red y
+$\sigma$ es una función sigmoidal: continua, con $\sigma(t)\to 1$ cuando
+$t\to\infty$ y $\sigma(t)\to 0$ cuando $t\to-\infty$. El ejemplo más común es
+la función logística $\sigma(t)=1/(1+e^{-t})$. Cada neurona produce un
+escalón suave que sube en la dirección $y_j$, y la red suma esos escalones con
+pesos $\alpha_j$.
 
-    Las redes de este tipo, y sus versiones con muchas capas, han resuelto
-problemas que parecían fuera de alcance, desde clasificar
-imágenes~\cite{Krizhevsky2012} hasta traducir textos~\cite{Vaswani2017}. Un
-resultado de análisis justifica, al menos en principio, que puedan hacerlo: el
-teorema de aproximación universal de Cybenko~\cite{Cybenko1989}. Este teorema
-afirma que para toda $f\in\Cn$ y todo $\varepsilon>0$ existe una red $G$ de la
-forma~\eqref{eq:red-cybenko} con $\normsup{G-f}<\varepsilon$, es decir, con
-$|\red{x}-f(x)|<\varepsilon$ para todo $x\in\In$. Para las redes neuronales,
-este resultado desempeña el papel que el teorema de aproximación de Weierstrass
-desempeña para los polinomios.
+    Estas redes, y sus versiones con muchas capas, han resuelto problemas que
+parecían fuera de alcance, desde clasificar imágenes~\cite{Krizhevsky2012}
+hasta traducir textos~\cite{Vaswani2017}. El teorema de aproximación
+universal de Cybenko~\cite{Cybenko1989} justifica, al menos en principio, que
+puedan hacerlo: para toda $f\in\Cn$ y todo $\varepsilon>0$ existe una red $G$
+de la forma~\eqref{eq:red-cybenko} con $\normsup{G-f}<\varepsilon$. Para las
+redes neuronales, este resultado desempeña el papel que el teorema de
+Weierstrass desempeña para los polinomios.
 
 \paragraph{Estado del arte}
-% (2--4 oraciones)* Lo que ya se acepta y el problema pendiente: la prueba
-% usa análisis funcional poco accesible para estudiantes, y el teorema no
-% dice cuántas neuronas hacen falta.
 
-    Desde 1989, el teorema de Cybenko se acepta como el fundamento teórico de
-las redes neuronales, y otros resultados del mismo año y posteriores lo
-extendieron. Hornik, Stinchcombe y White~\cite{Hornik1989} probaron que una
-red de una capa oculta con cualquier función sigmoidal aproxima, en medida,
-cualquier función Borel-medible: la red difiere de $f$ en más de
-$\varepsilon$ solo en un conjunto de probabilidad menor que $\varepsilon$. No
-se puede pedir más, porque toda red es continua y el límite uniforme de
-funciones continuas es continuo; así, solo las funciones continuas admiten
-aproximación uniforme, y las demás se aproximan en medida o en
+    El mismo año, Hornik, Stinchcombe y White~\cite{Hornik1989} probaron que
+estas redes aproximan en medida cualquier función Borel-medible. No se puede
+pedir más: el límite uniforme de funciones continuas es continuo, así que las
+funciones discontinuas solo admiten aproximación en medida o en
 $L^p(\mu)$~\cite{Hornik1991}. Leshno, Lin, Pinkus y
-Schocken~\cite{Leshno1993} caracterizaron después las activaciones
-admisibles: si $\sigma$ es localmente acotada y continua por pedazos, las
-redes de una capa oculta aproximan uniformemente en compactos toda función
-continua si y solo si $\sigma$ no es un polinomio. Pinkus~\cite{Pinkus1999}
-reúne esta teoría, y DeVore, Hanin y Petrova~\cite{DeVore2021} la
-actualizan para las redes profundas.
+Schocken~\cite{Leshno1993} mostraron después que, si $\sigma$ es localmente
+acotada y continua por pedazos, las redes de una capa oculta son universales
+si y solo si $\sigma$ no es un polinomio. Pinkus~\cite{Pinkus1999} y DeVore,
+Hanin y Petrova~\cite{DeVore2021} reúnen esta teoría.
 
-    El teorema deja, sin embargo, dos problemas para quien quiere entenderlo y
-usarlo. El primero es su demostración. La prueba de Cybenko cabe en pocas
-páginas porque descansa en tres resultados de análisis funcional: el
-teorema de Hahn--Banach~\cite[cap.~5]{Folland1999}, el teorema de
-representación de Riesz~\cite[cap.~7]{Folland1999} y la transformada de
-Fourier de una medida. Un estudiante de licenciatura rara vez conoce estos
-resultados después de uno o dos cursos de análisis real, así que la prueba
-le resulta difícil de seguir.
-
-    El segundo problema es cuantitativo: el teorema garantiza que la red
-existe, pero no dice cuántas neuronas necesita ni cómo encontrar sus
-parámetros. La teoría de aproximación responde la primera pregunta cuando
-$f$ es suave. Barron~\cite{Barron1993} acotó el error en media cuadrática
-por $C_f/\sqrt{N}$ cuando el espectro de Fourier de $f$ decae lo
-suficientemente rápido. Mhaskar~\cite{Mhaskar1996} mostró que, si $f$ tiene
-$r$ derivadas en $n$ variables, una red de una capa alcanza un error
-$\varepsilon$ con del orden de $\varepsilon^{-n/r}$ neuronas.
-Yarotsky~\cite{Yarotsky2017} estimó además la profundidad: en el mismo caso,
-una red profunda con activación ReLU alcanza el error $\varepsilon$ con del
-orden de $\ln(1/\varepsilon)$ capas y $\varepsilon^{-n/r}\ln(1/\varepsilon)$
-pesos. Para una función que solo es continua, como la de Weierstrass de la
-\cref{sec:ejemplo-weierstrass}, el número de neuronas depende de su módulo
-de continuidad y puede crecer muy rápido.
-
-\paragraph{Objetivos}
-
-    En este trabajo nos planteamos dos objetivos, uno por cada problema. El
-primero es presentar el teorema de Cybenko y su demostración de manera
-autocontenida, de modo que un estudiante con uno o dos cursos de análisis
-real pueda seguirla completa. El segundo es ilustrar con ejemplos numéricos
-qué garantiza el teorema y qué deja sin responder, en particular cuántas
-neuronas hacen falta.
-
-\paragraph{Panorama general de la literatura }
-    La literatura sobre redes neuronales sigue dos líneas que se alimentan
-entre sí: la práctica, que diseña y entrena redes para resolver problemas
-concretos, y la teórica, que estudia qué funciones pueden representar. La
-primera comenzó con el modelo lógico de la neurona de McCulloch y
-Pitts~\cite{McCulloch1943} y con el perceptrón de
-Rosenblatt~\cite{Rosenblatt1958}, una red de una capa que aprende sus pesos.
-La retropropagación del error de Rumelhart, Hinton y
-Williams~\cite{Rumelhart1986} permitió entrenar redes con capas ocultas.
-Más tarde, el cómputo en unidades de procesamiento gráfico (GPU) hizo
-posibles las redes profundas, como la red convolucional con la que
-Krizhevsky, Sutskever y Hinton~\cite{Krizhevsky2012} ganaron en 2012 el
-concurso de clasificación de imágenes ImageNet. Más recientemente, el
-\emph{transformer} de Vaswani et al.~\cite{Vaswani2017}, que sustituye la
-recurrencia y las convoluciones por mecanismos de atención, se convirtió en la
-base de los modelos de lenguaje actuales. Esta historia es sobre todo
-empírica: muestra que las redes funcionan, pero no explica por qué pueden
-representar la función que se busca. Esa pregunta pertenece a la segunda
-línea, la teoría de aproximación, que revisamos a continuación.
+    El teorema deja dos problemas a quien quiere entenderlo y usarlo. El
+primero es su demostración, que descansa en el teorema de
+Hahn--Banach~\cite[cap.~5]{Folland1999}, el teorema de representación de
+Riesz~\cite[cap.~7]{Folland1999} y la transformada de Fourier de una medida;
+un estudiante con uno o dos cursos de análisis real rara vez conoce estos
+resultados. El segundo es cuantitativo: el teorema no dice cuántas neuronas
+hacen falta ni cómo encontrar los parámetros. Para funciones suaves hay
+respuestas. Barron~\cite{Barron1993} acotó el error cuadrático medio por
+$C_f/\sqrt{N}$ cuando el espectro de Fourier de $f$ decae lo suficiente;
+Mhaskar~\cite{Mhaskar1996} mostró que, si $f$ tiene $r$ derivadas en $n$
+variables, basta del orden de $\varepsilon^{-n/r}$ neuronas para alcanzar un
+error $\varepsilon$, y Yarotsky~\cite{Yarotsky2017} obtuvo cotas análogas
+para redes profundas con activación ReLU. Si $f$ solo es continua, el número
+de neuronas depende de su módulo de continuidad y puede crecer muy rápido.
 
 \paragraph{Revisión de la literatura}
 
-    El teorema de Cybenko no fue un resultado aislado. En 1989, además de
-Hornik, Stinchcombe y White, Funahashi~\cite{Funahashi1989} probó de manera
-independiente, y con otra técnica, que las redes de una capa oculta
-aproximan uniformemente cualquier función continua en un compacto. Desde
-entonces, la teoría se ha desarrollado en cuatro direcciones, que la
-\cref{fig:linea-tiempo} sitúa en el tiempo junto con los hitos de la
-práctica.
-
-    La primera dirección intercambia el papel del ancho y de la profundidad:
-en lugar de una capa con muchas neuronas, fija un ancho pequeño y deja crecer
-el número de capas. Lu et al.~\cite{Lu2017} mostraron que las redes ReLU de
-ancho $n+4$ son universales en $L^1$, y Hanin y Sellke~\cite{Hanin2017},
-Kidger y Lyons~\cite{Kidger2020} y Park et al.~\cite{Park2021} acotaron el
-ancho mínimo necesario para distintas activaciones y normas. La segunda
-explica por qué conviene la profundidad: Eldan y Shamir~\cite{Eldan2016} y
-Telgarsky~\cite{Telgarsky2016} construyeron funciones que una red profunda
-representa con pocas neuronas y que una red menos profunda solo aproxima con
-un número exponencial de ellas. La tercera cuantifica el error de las redes
-ReLU profundas. Petersen y Voigtlaender~\cite{Petersen2018} obtuvieron tasas
-óptimas para funciones suaves por pedazos, y Shen, Yang y
-Zhang~\cite{Shen2022} expresaron la tasa óptima en términos del ancho, la
-profundidad y el módulo de continuidad de $f$, lo que incluye funciones que
-solo son continuas, como la de Weierstrass. La cuarta extiende el teorema de
-funciones a operadores: Chen y Chen~\cite{Chen1995} probaron que una red
-aproxima operadores continuos no lineales, resultado en el que se basa la
-arquitectura DeepONet~\cite{Lu2021}, hoy muy usada para resolver ecuaciones
-diferenciales.
+    La literatura sobre redes neuronales sigue dos líneas. La práctica va del
+modelo lógico de la neurona de McCulloch y Pitts~\cite{McCulloch1943} y el
+perceptrón de Rosenblatt~\cite{Rosenblatt1958} a la retropropagación del
+error~\cite{Rumelhart1986}, las redes convolucionales entrenadas en unidades
+de procesamiento gráfico~\cite{Krizhevsky2012} y el
+\emph{transformer}~\cite{Vaswani2017}, base de los modelos de lenguaje
+actuales. Esta línea muestra que las redes funcionan, pero no explica por qué
+pueden representar la función buscada; esa pregunta es de la teoría de
+aproximación. En 1989, además de Cybenko y de Hornik et al.,
+Funahashi~\cite{Funahashi1989} probó la universalidad con otra técnica.
+Desde entonces la teoría avanzó en cuatro direcciones, que la
+\cref{fig:linea-tiempo} sitúa en el tiempo: el ancho mínimo que necesitan las
+redes profundas~\cite{Lu2017,Hanin2017,Kidger2020,Park2021}; la ventaja de la
+profundidad, con funciones que una red profunda representa con pocas
+neuronas y una menos profunda solo con un número exponencial de
+ellas~\cite{Eldan2016,Telgarsky2016}; las tasas de error de las redes ReLU
+profundas, incluso para funciones que solo son
+continuas~\cite{Petersen2018,Shen2022}; y la aproximación de operadores no
+lineales~\cite{Chen1995}, en la que se basa la arquitectura
+DeepONet~\cite{Lu2021}.
 
 % --- Figura generada por código (showyourwork): src/scripts/linea_tiempo.py
 \begin{figure}[tbp]
@@ -159,75 +100,46 @@ diferenciales.
 	\script{linea_tiempo.py}
 \end{figure}
 
-    Varias obras recientes reúnen estos resultados. Además de las revisiones
-de Pinkus~\cite{Pinkus1999} y de DeVore, Hanin y Petrova~\cite{DeVore2021},
-Augustine~\cite{Augustine2024} recorre los teoremas de aproximación
-universal desde Weierstrass y Kolmogorov--Arnold hasta las redes de ancho
-acotado, y Elbrächter et al.~\cite{Elbrachter2021} desarrollan la teoría
-para redes profundas. Entre los libros, el volumen editado por Grohs y
-Kutyniok~\cite{Grohs2022} abre con una introducción a la matemática del
-aprendizaje profundo~\cite{Berner2022}, y el de Spiliopoulos, Sowers y
-Sirignano~\cite{Spiliopoulos2025} demuestra los teoremas de aproximación
-universal junto con los de optimización y entrenamiento. Los libros de
-acceso libre de Jentzen, Kuckuck y von Wurstemberger~\cite{Jentzen2023} y de
-Petersen y Zech~\cite{Petersen2024} dedican varios capítulos a la
-aproximación. Estas obras se dirigen sobre todo a estudiantes de posgrado e
-investigadores, y suponen conocidos los resultados de análisis funcional que
-usa la prueba de Cybenko. Para un panorama general de los fundamentos del
-aprendizaje profundo, desde las redes de una capa hasta los
-\emph{transformers}, puede consultarse el libro de Bishop y
-Bishop~\cite{Bishop2024}.
+    Varias obras recientes reúnen estos resultados: las revisiones de
+Augustine~\cite{Augustine2024} y Elbrächter et al.~\cite{Elbrachter2021} y
+los libros de Grohs y Kutyniok~\cite{Grohs2022,Berner2022}, Spiliopoulos,
+Sowers y Sirignano~\cite{Spiliopoulos2025}, Jentzen, Kuckuck y von
+Wurstemberger~\cite{Jentzen2023}, Petersen y Zech~\cite{Petersen2024} y
+Bishop y Bishop~\cite{Bishop2024}. Se dirigen sobre todo a estudiantes de
+posgrado e investigadores, y suponen conocidos los resultados de análisis
+funcional que usa la prueba de Cybenko.
 
-\paragraph{Contribución}
-% (1--2 oraciones)* Cómo este trabajo avanza sobre lo anterior. Verificar
-% antes de afirmar "hasta donde sabemos...".
+\paragraph{Contribución y propósito}
 
-    Este trabajo complementa esas obras en tres aspectos. Primero, reúne en
-un solo texto, y en español, el enunciado del teorema de Cybenko, los
-resultados de análisis funcional adaptados para su prueba y la demostración
-completa. Segundo, acompaña la teoría con ejemplos numéricos que
-ilustran este resultado de aproximación. Tercero, los ejemplos son
-reproducibles: el código que genera cada figura y cada tabla es
-público.
-
-\paragraph{Propósito de este trabajo}
-% (1--2 oraciones)* En párrafo propio: objetivo concreto y método, para
-% que el árbitro no tenga dudas.
-
-    Concretamente, demostramos el teorema de Cybenko para redes de la
-forma~\eqref{eq:red-cybenko} y lo ilustramos con dos funciones continuas de
-regularidad distinta. La primera es el tamaño final de una epidemia SIR con
-vacunación, una función de dos variables que no es diferenciable sobre una
-curva; la segunda es la función de Weierstrass, que no es diferenciable en
-ningún punto. Para ambas aproximamos la función con redes de una capa oculta. 
-Para el segundo ejemplo ilustramos como cómo disminuye el error al aumentar 
-el número de neuronas de acuerdo a los resultados de \cite{Barron1993}.
+    Este trabajo atiende los dos problemas anteriores para lectores con
+formación de licenciatura. Primero, reúne en un solo texto, y en español, el
+enunciado del teorema de Cybenko, los resultados de análisis funcional que
+usa su prueba y la demostración completa, de modo que un estudiante con uno o
+dos cursos de análisis real pueda seguirla. Segundo, ilustra con tres
+ejemplos numéricos qué garantiza el teorema y qué deja sin responder: el
+tamaño final de una epidemia SIR con vacunación, una función de dos variables
+que no es diferenciable sobre una curva; la función de Weierstrass, que no es
+diferenciable en ningún punto; y el sombrero mexicano, una función suave con
+la que seguimos el entrenamiento de la red. El código que genera cada figura
+y cada tabla es público.
 
 \paragraph{Resultados principales}
 
-    Los ejemplos confirman la garantía del teorema y muestran su costo. Una
-red con $N=\num{512}$ neuronas reproduce el tamaño final de la epidemia, y
-su error se concentra a lo largo del umbral de inmunidad de rebaño, donde la
-función deja de ser diferenciable (\cref{sec:ejemplo-sir}). Para la función
-de Weierstrass, el error uniforme decae como $N^{-\alpha}$, donde $\alpha$ es
-su exponente de Hölder. Así, reducir el error a la mitad exige multiplicar el
-número de neuronas por $2^{1/\alpha}$, y las funciones más rugosas requieren
-muchas más neuronas (\cref{sec:ejemplo-weierstrass}).
-
-\paragraph{Implicaciones}
-% (1--2 oraciones) Opcional; puede quedarse para las conclusiones.
-
-    Estos resultados indican que, en la práctica, la existencia de la red no
-basta: importan también cuántas neuronas hacen falta y cómo encontrar sus
-parámetros. La primera pregunta la aborda la teoría de tasas de aproximación
-revisada arriba; la segunda, la teoría de optimización y entrenamiento, queda
-fuera del alcance de este trabajo.
+    Una red con $N=\num{512}$ neuronas reproduce el tamaño final de la
+epidemia, y su error se concentra en el umbral de inmunidad de rebaño, donde
+la función deja de ser diferenciable (\cref{sec:ejemplo-sir}). Para la
+función de Weierstrass, el error uniforme decae como $N^{-\alpha}$, donde
+$\alpha$ es su exponente de Hölder, así que reducir el error a la mitad exige
+multiplicar el número de neuronas por $2^{1/\alpha}$
+(\cref{sec:ejemplo-weierstrass}). En el sombrero mexicano, el descenso de
+gradiente encuentra una red precisa, pero avanza despacio por un valle mal
+condicionado de la función de pérdida (\cref{sec:ejemplo-sombrero}). La
+existencia de la red no basta: importan también cuántas neuronas hacen falta
+y cómo encontrar sus parámetros.
 
 \paragraph{Organización del artículo}
-% (3--4 oraciones muy cortas)
 
-    El artículo se organiza como sigue. La \cref{sec:contexto} presenta las
-redes neuronales, su notación y un ejemplo sencillo. La \cref{sec:cybenko}
-reúne los resultados preliminares y demuestra el teorema de Cybenko. La
-\cref{sec:ejemplo} desarrolla los dos ejemplos numéricos, y la
-\cref{sec:conclusiones} resume los resultados y discute sus alcances.
+    La \cref{sec:contexto} presenta las redes neuronales, su notación y un
+ejemplo sencillo; la \cref{sec:cybenko} reúne los resultados preliminares y
+demuestra el teorema de Cybenko; la \cref{sec:ejemplo} desarrolla los
+ejemplos numéricos, y la \cref{sec:conclusiones} discute sus alcances.

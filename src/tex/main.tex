@@ -1,15 +1,4 @@
-% =====================================================================
-%  main.tex — Documento principal
-%  Artículo: El teorema de aproximación universal de Cybenko
-%  Revista: SahuarUS (Universidad de Sonora) — número especial
-%
-%  Este archivo solo arma el documento: los textos viven en secciones/.
-%  No escribir contenido aquí; editar el archivo de cada sección.
-% =====================================================================
 \documentclass[12pt,letterpaper,oneside]{book}
-
-% showyourwork: enlaza cada figura con el código que la genera.
-% No borrar ni mover: debe ir antes de estilo/paquetes.
 \usepackage{showyourwork}
 \input{estilo/paquetes}
 
@@ -65,40 +54,40 @@
 \end{flushleft}
 
 % --- Cuerpo ------------------------------------------------------------
-\section{Introducción}\label{sec:introduccion}
-\input{secciones/01-introduccion}
+\section{Introducción}
+    \label{sec:introduccion}
+    \input{secciones/01-introduccion}
 
-% 16-dic (SDI): la revisión de literatura se integró a la introducción
-% (párrafos "Introduction to the literature" y "Review of the literature").
-% \section{Revisión de literatura}\label{sec:literatura}
-% \input{secciones/02-revision-literatura}
-
-\section{Contexto: redes neuronales}\label{sec:contexto}
+\section{Contexto: redes neuronales}
+    \label{sec:contexto}
 \subsection{Motivación}\label{sec:motivacion}
-\input{secciones/03-contexto/motivacion}
-% \input{secciones/03-contexto/problema-aprendizaje}
-\subsection{Notación}\label{sec:notacion}
-\input{secciones/03-contexto/notacion}
-\subsection{Construcción}\label{sec:construccion}
-\input{secciones/03-contexto/construccion}
-\subsection{Principales retos}\label{sec:retos}
-\input{secciones/03-contexto/retos}
-\subsection{Un ejemplo de juguete}\label{sec:ejemplo-juguete}
-\input{secciones/03-contexto/ejemplo-juguete}
+    %\input{secciones/03-contexto/motivacion}
+    %\input{secciones/03-contexto/problema-aprendizaje}
+    %\subsection{Notación}\label{sec:notacion}
+        %\input{secciones/03-contexto/notacion}
+    %\subsection{Construcción}\label{sec:construccion}
+    %\input{secciones/03-contexto/construccion}
+    %\subsection{Principales retos}\label{sec:retos}
+    %\input{secciones/03-contexto/retos}
+\subsection{Un ejemplo de juguete}
+    \label{sec:ejemplo-juguete}
+    \input{secciones/03-contexto/ejemplo-juguete}
+\section{El teorema de Cybenko}
+    \label{sec:cybenko}
+    \input{secciones/04-cybenko/IntroCybenko}
+\subsection{Resultados preliminares}
+    \label{sec:preliminares}
+    \input{secciones/04-cybenko/preliminares}
+\subsection{Demostración del Teorema de Cybenko}
+    \label{sec:demostracion}
+    \input{secciones/04-cybenko/demostracion}
+\section{Ejemplos Numericos}
+    \label{sec:ejemplo}
+    \input{secciones/05-ejemplo-simulacion}
 
-\section{El teorema de Cybenko}\label{sec:cybenko}
-\input{secciones/04-cybenko/IntroCybenko}
-\subsection{Resultados preliminares}\label{sec:preliminares}
-\input{secciones/04-cybenko/preliminares}
-\subsection{Demostración del Teorema de Cybenko}\label{sec:demostracion}
-\input{secciones/04-cybenko/demostracion}
-
-\section{Ejemplo ilustrativo}\label{sec:ejemplo}
-\input{secciones/05-ejemplo-simulacion}
-
-\section{Conclusiones y discusión}\label{sec:conclusiones}
-\input{secciones/06-conclusiones}
-
+\section{Conclusiones y discusión}
+    \label{sec:conclusiones}
+    \input{secciones/06-conclusiones}
 % --- Agradecimientos -----------------------------------------------------
 \section*{Agradecimientos}
 \todo{[SDI] Agradecimientos y financiamiento.}
