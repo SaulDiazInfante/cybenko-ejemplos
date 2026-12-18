@@ -391,8 +391,13 @@ medio~\eqref{eq:loss_function-regression} sobre la malla. Al inicio cada
 $y_j$ tiene norma $14$ y dirección uniforme en la circunferencia, $\theta_j$
 se elige para que la recta $y_j^\top x+\theta_j=0$ pase por un punto
 uniforme de $I_2$, y $\alpha_j\sim\mathcal N(0,\num{0.01}^2)$. Minimizamos
-$\Lambda$ con el método Adam~\cite{Kingma2015}, con tasa de aprendizaje
-$\num{0.015}$, durante $\num{800}$ épocas y con todos los puntos en cada paso.
+$\Lambda$ con el método Adam~\cite{Kingma2015} durante $K=\num{800}$ épocas,
+con todos los puntos en cada paso y tasa de aprendizaje
+$\eta_k=\tfrac12\eta_0\bigl(1+\cos(\pi k/K)\bigr)$, $\eta_0=\num{0.015}$,
+que decrece hasta cero. Con una tasa fija, Adam produce saltos aislados de la
+pérdida al final del entrenamiento, y la época en que ocurren cambia con el
+redondeo de la computadora; la tasa decreciente los evita y hace que el
+resultado sea reproducible.
 
 La fila superior de la~\cref{fig:optimizacion-sombrero} muestra la red en
 tres momentos. Al inicio $G$ es casi plana y
@@ -416,8 +421,7 @@ un valle estrecho y alargado, en rojo, donde está $\boldsymbol\theta^*$. En
 ese valle la pérdida cambia muy rápido en una dirección y muy lento en la
 otra: el problema está mal condicionado. El panel derecho lo confirma: la
 norma del gradiente cae en las primeras $50$ épocas, mientras que la pérdida
-sigue bajando, despacio, durante cientos de épocas, y el pico cerca de la
-época $650$ es un paso de Adam que sale del valle y regresa.
+sigue bajando, despacio, durante cientos de épocas.
 
 \begin{figure}[htbp]
 	\centering
