@@ -1,18 +1,72 @@
-% =====================================================================
-%  secciones/04-cybenko/demostracion.tex — Lemas y prueba del teorema
-%  Responsable: David González
-%  Fuentes: \cite{Cybenko1989} y su corrección \cite{Cybenko1992}; libros
-%  acordados en la reunión del 10-dic. Señalar con respeto el paso que
-%  requería justificación adicional.
-% =====================================================================
-
-% Esqueleto sugerido (usar los ambientes de estilo/teoremas.tex):
-% \begin{definicion}[Función discriminatoria]\label{def:discriminatoria} ... \end{definicion}
-% \begin{lema}\label{lem:sigmoidal-discriminatoria} ... \end{lema}
-% \begin{proof} ... \end{proof}
-% \begin{teorema}[Cybenko]\label{thm:cybenko} ... \end{teorema}
-% \begin{proof} ... \end{proof}
-
 \todo{[DG] Lemas y demostración.}
 
+Recordemos (Definici\'on~\ref{def:discriminatoria}) que una funci\'on medible $\sigma$, acotada en intervalos acotados, es discriminatoria en $\In$ si la \'unica $\mu\in\mathcal M(\In)$ que cumple $\int_{\In}g\,d\mu=0$ para toda $g\in\mathcal F_\sigma^1$ es $\mu=0$.
 
+\begin{lema}\label{lem:densidad}
+Si $\sigma$ es continua y discriminatoria en $\In$, entonces $\mathcal F_\sigma$ es denso en $C(\In)$.
+\end{lema}
+
+\begin{proof} La colecci\'on
+$\mathcal F_\sigma$ forma un subespacio vectorial de $C(\In)$, as\'{\i} que su cerradura $\overline{\mathcal F_\sigma}$ es un subespacio cerrado. Supongamos que $\overline{\mathcal F_\sigma}\ne C(\In)$. Por el Teorema de Hahn--Banach existe $L\in C(\In)^*$ que se anula en $\overline{\mathcal F_\sigma}$, pero $L\ne0$ en el espacio $C(\In)$. Por el Teorema de representaci\'on de Riesz, $L=L_\mu$ para alguna $\mu\in\mathcal M(\In)$. Puesto que $L\ne0$, entonces $\mu\ne0$. Dado que $\mathcal F_\sigma^1\subset\overline{\mathcal F_\sigma}$, \[
+\int_{\In}g\,d\mu=L(g)=0\quad\forall g\in\mathcal F_\sigma^1,
+\]
+y, como $\sigma$ es discriminatoria, entonces $\mu=0$. Esta contradicci\'on implica que $\overline{\mathcal F_\sigma}=C(\In)$.
+\end{proof}
+
+
+\begin{lema}\label{lem:sigmoides}
+Si $\sigma$ es sigmoidal y medible, entonces $\sigma$ es discriminatoria en $\In$.
+\end{lema}
+\begin{proof}
+Sea $\mu\in\mathcal M(\In)$ tal que $\int_{\In}g\,d\mu=0$ para toda $g\in\mathcal F_\sigma^1$, es decir,
+\begin{equation}\label{annihilate}
+    \int_{\In}\sigma(y^\top x+\theta)\,d\mu(x)=0\qquad\forall y\in
+    \mathbb{R}^n,\ \forall\theta\in
+    \R.
+\end{equation}
+Fijemos $y,\theta$ y pongamos $s(x)=y^\top x+\theta$,
+\[
+H_{y,\theta}=\{x\in\In:s(x)>0\},\qquad P_{y,\theta}=\{x\in\In:s(x)=0\}.
+\]
+Para cada $c\in\R$ y cada entero $k\ge1$, la ecuaci\'on \eqref{annihilate} se cumple con  $ky$ y $k\theta+c$, por lo que
+\[
+\int_{\In}\sigma(k\,s(x)+c)\,d\mu(x)=0.
+\]
+Cuando $k\to\infty$, el integrando converge puntualmente
+\[
+\lim_{k\to\infty}\sigma(k\,s(x)+c)=\begin{cases}1,&s(x)>0,\\ \sigma(c),&s(x)=0,\\ 0,&s(x)<0;\end{cases}
+\]
+en el caso $s(x)=0$ la sucesi\'on es constante. El integrando est\'a acotado por la constante $\|\sigma\|_\infty$, que es integrable porque $|\mu|(\In)<\infty$, as\'{\i} que el Teorema de convergencia dominada para medidas signadas implica
+\begin{equation}\label{half-id}
+0=\mu(H_{y,\theta})+\sigma(c)\,\mu(P_{y,\theta}).
+\end{equation}
+Por los l\'{\i}mites $0$ y $1$ de $\sigma$, existen $c_1,c_2$ con $\sigma(c_1)\ne\sigma(c_2)$. Restando \eqref{half-id} para esos valores,
+\[
+(\sigma(c_1)-\sigma(c_2))\,\mu(P_{y,\theta})=0,
+\]
+de modo que $\mu(P_{y,\theta})=0$ y, por \eqref{half-id}, $\mu(H_{y,\theta})=0$, para todos $y,\theta$.
+
+
+Ahora fijemos $y$ y sea $\nu_y$ la medida imagen de $\mu$ bajo $T_y:\In\to\R$, $T_y(x)=y^\top x$; es decir,
+\[
+\nu_y(E)=\mu(T_y^{-1}(E)),\qquad E\subset\R\text{ boreliano}.
+\]
+Para cada $a\in\R$,
+\[
+T_y^{-1}((a,\infty))=\{x\in\In:y^\top x-a>0\}=H_{y,-a}.
+\]
+Luego $\nu_y((a,\infty))=\mu(H_{y,-a})=0$. Por la unicidad a partir de semirrectas (\ref{aux:semirrectas}), $\nu_y=0$.
+
+Aplicamos ahora la f\'ormula de Cambio de variable A5, con $g=\cos$ y con $g=\sin$. Como $\nu_y=0$,
+\[
+\int_{\In}\cos(y^\top x)\,d\mu(x)=\int_\R\cos u\,d\nu_y(u)=0,\qquad
+\int_{\In}\sin(y^\top x)\,d\mu(x)=\int_\R\sin u\,d\nu_y(u)=0.
+\]
+Por lo tanto,
+\[
+\widehat\mu(y)=\int_{\In}e^{iy^\top x}\,d\mu(x)=\int_{\In}\cos(y^\top x)\,d\mu(x)+i\int_{\In}\sin(y^\top x)\,d\mu(x)=0.
+\]
+Como $y$ es arbitrario, la inyectividad de la transformada de Fourier A7 implica $\mu=0$. Esto prueba que $\sigma$ es discriminatoria.
+\end{proof}
+
+Finalmente, el Teorema de Cybenko se sigue de los Lemas~\ref{lem:densidad} y~\ref{lem:sigmoides}.

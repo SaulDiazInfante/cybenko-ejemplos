@@ -332,3 +332,107 @@ con un error que decae exponencialmente en el número de
 parámetros~\cite{Elbrachter2021}. Las redes de una capa son universales, pero 
 el número de neuronas que necesitan crece rápidamente con la rugosidad de la 
 función.
+
+\subsection{Cómo se encuentran los parámetros: el sombrero mexicano}\label{sec:ejemplo-sombrero}
+\todo{[SDI] Revisar el texto del ejemplo del sombrero mexicano (borrador).}
+
+% Macros \SombreroParametros, \SombreroPerdidaInicial, \SombreroPerdidaOchenta,
+% \SombreroPerdidaFinal y \SombreroVarianzaPCA: las calcula
+% src/scripts/visualizar_optimizacion_sombrero.py (no editar los números a mano).
+\variable{output/sombrero-valores.tex}%
+% Respaldo para el paso de preprocesamiento de showyourwork.
+\providecommand{\SombreroParametros}{?}\providecommand{\SombreroPerdidaInicial}{?}%
+\providecommand{\SombreroPerdidaOchenta}{?}\providecommand{\SombreroPerdidaFinal}{?}%
+\providecommand{\SombreroVarianzaPCA}{?}%
+El teorema de Cybenko asegura que existen parámetros con los que la red $G$
+aproxima a $f$, pero no dice cómo encontrarlos. En los ejemplos anteriores
+fijamos los pesos internos y solo ajustamos los coeficientes $\alpha_j$. En
+este ejemplo ajustamos todos los parámetros por descenso de gradiente, como se
+hace en la práctica, y seguimos el camino que recorren mientras la red aprende.
+
+Como función objetivo usamos el \emph{sombrero mexicano}. Sea
+$\psi(t)=(1-t^2)\,e^{-t^2/2}$ el perfil de la ondícula de Ricker, que es,
+salvo el signo y una constante, la segunda derivada de la gaussiana. Con
+centro $c=(\tfrac12,\tfrac12)$ y escala $s=\num{0.18}$ definimos
+\begin{equation}\label{eq:sombrero}
+	f(x)=\psi\!\left(\frac{\norm{x-c}}{s}\right)
+	=\left(1-\frac{\norm{x-c}^2}{s^2}\right)
+	\exp\!\left(-\frac{\norm{x-c}^2}{2s^2}\right),
+	\qquad x\in I_2=[0,1]^2 .
+\end{equation}
+Sus propiedades se leen directamente de $\psi$:
+\begin{enumerate}
+	\item $f$ es de clase $C^\infty$; en particular es continua y cumple la
+	hipótesis del teorema de Cybenko.
+	\item $f$ es radial: su valor solo depende de la distancia $r=\norm{x-c}$
+	al centro.
+	\item Como $\psi'(t)=-t\,(3-t^2)\,e^{-t^2/2}$, el máximo es $f(c)=1$, $f$ se
+	anula en la circunferencia $r=s$ y alcanza su mínimo,
+	$-2e^{-3/2}\approx\num{-0.446}$, en el anillo $r=\sqrt3\,s\approx\num{0.31}$,
+	que está dentro de $I_2$. Así, $f(I_2)=[-2e^{-3/2},\,1]$: un pico central
+	rodeado de un valle circular.
+	\item $f$ es Lipschitz con constante $\max_t|\psi'(t)|/s\approx\num{7.7}$:
+	baja de $1$ a $\num{-0.45}$ en una distancia de $\num{0.31}$. Para
+	reproducir esa pendiente la red necesita sigmoides empinadas, es decir,
+	pesos internos $y_j$ de norma grande.
+	\item Extendida a todo $\R^2$, $f$ es una gaussiana multiplicada por un
+	polinomio, y su transformada de Fourier también lo es. Por lo tanto, la
+	constante de Barron~\eqref{eq:barron} es finita, $C_f<\infty$, y $f$ está
+	en la clase en la que el error de la mejor red decae como $N^{-1/2}$, al
+	contrario de $W_{a,3}$ con $3a\ge1$.
+\end{enumerate}
+
+Muestreamos $f$ en una malla de $60\times 60$ puntos de $I_2$ y tomamos la red
+$G$ de~\eqref{eq:red-cybenko} con $N=\num{64}$ sigmoides. Sus
+\SombreroParametros{} parámetros forman el vector
+$\boldsymbol\theta=(\alpha_j,y_j,\theta_j)_{j=1}^{N}$, y la pérdida
+$\Lambda(\boldsymbol\theta)$ es el error cuadrático
+medio~\eqref{eq:loss_function-regression} sobre la malla. Al inicio cada
+$y_j$ tiene norma $14$ y dirección uniforme en la circunferencia, $\theta_j$
+se elige para que la recta $y_j^\top x+\theta_j=0$ pase por un punto
+uniforme de $I_2$, y $\alpha_j\sim\mathcal N(0,\num{0.01}^2)$. Minimizamos
+$\Lambda$ con el método Adam~\cite{Kingma2015}, con tasa de aprendizaje
+$\num{0.015}$, durante $\num{800}$ épocas y con todos los puntos en cada paso.
+
+La fila superior de la~\cref{fig:optimizacion-sombrero} muestra la red en
+tres momentos. Al inicio $G$ es casi plana y
+$\Lambda=\SombreroPerdidaInicial$. En la época $80$ ya tiene el pico y el
+valle, aunque el pico es más bajo y más ancho que el de $f$
+($\Lambda=\SombreroPerdidaOchenta$). En la época $800$ la red y $f$ son
+indistinguibles a simple vista ($\Lambda=\SombreroPerdidaFinal$).
+
+Para ver el camino de $\boldsymbol\theta$ en
+$\R^{\SombreroParametros}$ lo proyectamos en un plano. Sean
+$\boldsymbol\theta_k$ los parámetros en la época $k$ y
+$\boldsymbol\theta^*$ los finales. Las dos primeras componentes principales
+$v_1,v_2$ de los vectores $\boldsymbol\theta_k-\boldsymbol\theta^*$ explican
+el \SombreroVarianzaPCA{} de su variación, así que el camino es casi plano.
+El panel grande muestra la superficie
+$(u,v)\mapsto\log_{10}\Lambda(\boldsymbol\theta^*+u\,v_1+v\,v_2)$ y, sobre
+ella, la proyección de la trayectoria; la altura de cada punto es la pérdida
+en el punto proyectado, por eso la curva queda sobre la superficie. El
+entrenamiento empieza en una ladera de pendiente suave, desciende y entra en
+un valle estrecho y alargado, en rojo, donde está $\boldsymbol\theta^*$. En
+ese valle la pérdida cambia muy rápido en una dirección y muy lento en la
+otra: el problema está mal condicionado. El panel derecho lo confirma: la
+norma del gradiente cae en las primeras $50$ épocas, mientras que la pérdida
+sigue bajando, despacio, durante cientos de épocas, y el pico cerca de la
+época $650$ es un paso de Adam que sale del valle y regresa.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
+	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
+		para aproximar el sombrero mexicano. Fila superior: la función
+		objetivo $f$ y la red en las épocas $0$, $80$ y $800$, con el error
+		cuadrático medio $\Lambda$. Abajo a la izquierda: paisaje de pérdida
+		$\log_{10}\Lambda$ en el plano de las dos primeras componentes
+		principales de la trayectoria de los parámetros; las flechas indican
+		el sentido del entrenamiento, desde $\boldsymbol\theta_0$ (círculo)
+		hasta $\boldsymbol\theta^*$ (estrella), y la línea discontinua es la
+		proyección de la trayectoria en el plano inferior. Abajo a la
+		derecha: pérdida (escala logarítmica) y norma del gradiente por
+		época.}
+	\label{fig:optimizacion-sombrero}
+	\script{visualizar_optimizacion_sombrero.py}
+\end{figure}
