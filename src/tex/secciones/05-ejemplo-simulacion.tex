@@ -5,11 +5,73 @@
 % de W, la definición de Hölder, la discusión de Barron y los detalles de
 % entrenamiento (están en el código). La versión larga está en el historial
 % de Overleaf.
+% 18-dic: el sombrero pasó a ser la primera subsección (4.1).
+
+\subsection{Cómo se encuentran los parámetros: el sombrero mexicano}\label{sec:ejemplo-sombrero}
+\todo{[SDI] Revisar el texto del ejemplo del sombrero mexicano (borrador).}
+
+\begin{figure}[tbp]
+	\centering
+	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
+	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
+		para aproximar el sombrero mexicano. Fila superior: la función
+		objetivo $f$ y la red en las épocas $0$, $80$ y $800$, con el error
+		cuadrático medio $\Lambda$. Abajo a la izquierda: paisaje de pérdida
+		$\log_{10}\Lambda$ en el plano de las dos primeras componentes
+		principales de la trayectoria de los parámetros; las flechas indican
+		el sentido del entrenamiento, desde $\boldsymbol\theta_0$ (círculo)
+		hasta $\boldsymbol\theta^*$ (estrella), y la línea discontinua es su
+		proyección en el plano inferior. Abajo a la derecha: pérdida (escala
+		logarítmica) y norma del gradiente por época.}
+	\label{fig:optimizacion-sombrero}
+	\script{visualizar_optimizacion_sombrero.py}
+\end{figure}
+
+% Macros \SombreroParametros, \SombreroPerdidaInicial, \SombreroPerdidaOchenta,
+% \SombreroPerdidaFinal y \SombreroVarianzaPCA: las calcula
+% src/scripts/visualizar_optimizacion_sombrero.py (no editar los números a mano).
+\variable{output/sombrero-valores.tex}%
+% Respaldo para el paso de preprocesamiento de showyourwork.
+\providecommand{\SombreroParametros}{?}\providecommand{\SombreroPerdidaInicial}{?}%
+\providecommand{\SombreroPerdidaOchenta}{?}\providecommand{\SombreroPerdidaFinal}{?}%
+\providecommand{\SombreroVarianzaPCA}{?}%
+El código de cada figura y tabla de esta sección es
+público\footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
+En los dos ejemplos siguientes solo ajustaremos los coeficientes $\alpha_j$;
+en este primero entrenamos todos los parámetros por descenso de gradiente,
+como se hace en la práctica, para aproximar el \emph{sombrero mexicano}
+\begin{equation}\label{eq:sombrero}
+	f(x)=\psi\!\left(\frac{\norm{x-c}}{s}\right),
+	\qquad \psi(t)=(1-t^2)\,e^{-t^2/2},
+	\qquad x\in I_2,
+\end{equation}
+con $c=(\tfrac12,\tfrac12)$ y $s=\num{0.18}$ (ondícula de Ricker). La función
+es de clase $C^\infty$ y radial, con un pico $f(c)=1$ rodeado de un valle
+circular de profundidad $-2e^{-3/2}\approx\num{-0.45}$; su constante de
+Lipschitz, $\approx\num{7.7}$, exige sigmoides empinadas, y como $\hat f$ es
+una gaussiana por un polinomio, $C_f<\infty$: $f$ cumple la hipótesis de
+Barron, al contrario de la función de Weierstrass de
+la~\cref{sec:ejemplo-weierstrass}. Entrenamos la red~\eqref{eq:red-cybenko} con
+$N=\num{64}$ sigmoides (\SombreroParametros{} parámetros $\boldsymbol\theta$)
+en una malla de $60\times 60$ puntos, minimizando el error cuadrático
+medio~\eqref{eq:loss_function-regression}, $\Lambda(\boldsymbol\theta)$, con
+Adam~\cite{Kingma2015} durante $K=\num{800}$ épocas y una tasa de aprendizaje
+que decrece de $\num{0.015}$ a cero como $\tfrac12\bigl(1+\cos(\pi k/K)\bigr)$.
+
+La red pasa de ser casi plana ($\Lambda=\SombreroPerdidaInicial$) a tener el
+pico y el valle en la época $80$ ($\Lambda=\SombreroPerdidaOchenta$), y en la
+época $800$ es indistinguible de $f$ a simple vista
+($\Lambda=\SombreroPerdidaFinal$; \cref{fig:optimizacion-sombrero}). El
+paisaje de pérdida $\log_{10}\Lambda(\boldsymbol\theta^*+u\,v_1+v\,v_2)$ usa
+las dos primeras componentes principales $v_1,v_2$ de los desplazamientos
+$\boldsymbol\theta_k-\boldsymbol\theta^*$ respecto a los parámetros finales,
+que explican el \SombreroVarianzaPCA{} de su variación. El entrenamiento baja
+por una ladera suave y entra en un valle estrecho y alargado: el problema está
+mal condicionado, y por eso la norma del gradiente cae en las primeras $50$
+épocas mientras la pérdida sigue bajando despacio durante cientos de épocas.
 
 \subsection{Tamaño final de una epidemia SIR}\label{sec:ejemplo-sir}
 
-El código de cada figura y tabla de esta sección es
-público\footnote{\url{https://github.com/SaulDiazInfante/cybenko-ejemplos}}.
 En el modelo SIR de Kermack y McKendrick~\cite{Kermack1927,Hethcote2000}, las
 fracciones de susceptibles $s$, infectados $i$ y recuperados $r$ evolucionan
 según
@@ -129,25 +191,6 @@ $a=\num{0.5}$, pero casi $\num{9}$ si $a=\num{0.7}$.
 	\variable{output/weierstrass-tasas.tex}
 \end{table}
 
-% Figura del sombrero (\cref{sec:ejemplo-sombrero}): va aquí en el fuente para
-% que flote a la misma página que el texto de la subsección 4.3.
-\begin{figure}[tbp]
-	\centering
-	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
-	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
-		para aproximar el sombrero mexicano. Fila superior: la función
-		objetivo $f$ y la red en las épocas $0$, $80$ y $800$, con el error
-		cuadrático medio $\Lambda$. Abajo a la izquierda: paisaje de pérdida
-		$\log_{10}\Lambda$ en el plano de las dos primeras componentes
-		principales de la trayectoria de los parámetros; las flechas indican
-		el sentido del entrenamiento, desde $\boldsymbol\theta_0$ (círculo)
-		hasta $\boldsymbol\theta^*$ (estrella), y la línea discontinua es su
-		proyección en el plano inferior. Abajo a la derecha: pérdida (escala
-		logarítmica) y norma del gradiente por época.}
-	\label{fig:optimizacion-sombrero}
-	\script{visualizar_optimizacion_sombrero.py}
-\end{figure}
-
 % Macros \EpsWeierstrass, \NeuronasAjusteA..C y \NeuronasHolderA..C:
 % las calcula src/scripts/ejemplo_weierstrass.py (no editar los números a mano).
 \variable{output/weierstrass-neuronas.tex}%
@@ -171,45 +214,3 @@ diferenciable. Las redes profundas, en cambio, aprovechan la autosimilitud $W_{a
 alcanzan un error que decae exponencialmente en el número de
 parámetros~\cite{Elbrachter2021}.
 
-\subsection{Cómo se encuentran los parámetros: el sombrero mexicano}\label{sec:ejemplo-sombrero}
-\todo{[SDI] Revisar el texto del ejemplo del sombrero mexicano (borrador).}
-
-% Macros \SombreroParametros, \SombreroPerdidaInicial, \SombreroPerdidaOchenta,
-% \SombreroPerdidaFinal y \SombreroVarianzaPCA: las calcula
-% src/scripts/visualizar_optimizacion_sombrero.py (no editar los números a mano).
-\variable{output/sombrero-valores.tex}%
-% Respaldo para el paso de preprocesamiento de showyourwork.
-\providecommand{\SombreroParametros}{?}\providecommand{\SombreroPerdidaInicial}{?}%
-\providecommand{\SombreroPerdidaOchenta}{?}\providecommand{\SombreroPerdidaFinal}{?}%
-\providecommand{\SombreroVarianzaPCA}{?}%
-En los ejemplos anteriores solo ajustamos los coeficientes $\alpha_j$. Aquí
-entrenamos todos los parámetros por descenso de gradiente, como se hace en la
-práctica, para aproximar el \emph{sombrero mexicano}
-\begin{equation}\label{eq:sombrero}
-	f(x)=\psi\!\left(\frac{\norm{x-c}}{s}\right),
-	\qquad \psi(t)=(1-t^2)\,e^{-t^2/2},
-	\qquad x\in I_2,
-\end{equation}
-con $c=(\tfrac12,\tfrac12)$ y $s=\num{0.18}$ (ondícula de Ricker). La función
-es de clase $C^\infty$ y radial, con un pico $f(c)=1$ rodeado de un valle
-circular de profundidad $-2e^{-3/2}\approx\num{-0.45}$; su constante de
-Lipschitz, $\approx\num{7.7}$, exige sigmoides empinadas, y como $\hat f$ es
-una gaussiana por un polinomio, $C_f<\infty$: al contrario de $W_{a,3}$, $f$
-cumple la hipótesis de Barron. Entrenamos la red~\eqref{eq:red-cybenko} con
-$N=\num{64}$ sigmoides (\SombreroParametros{} parámetros $\boldsymbol\theta$)
-en una malla de $60\times 60$ puntos, minimizando el error cuadrático
-medio~\eqref{eq:loss_function-regression}, $\Lambda(\boldsymbol\theta)$, con
-Adam~\cite{Kingma2015} durante $K=\num{800}$ épocas y una tasa de aprendizaje
-que decrece de $\num{0.015}$ a cero como $\tfrac12\bigl(1+\cos(\pi k/K)\bigr)$.
-
-La red pasa de ser casi plana ($\Lambda=\SombreroPerdidaInicial$) a tener el
-pico y el valle en la época $80$ ($\Lambda=\SombreroPerdidaOchenta$), y en la
-época $800$ es indistinguible de $f$ a simple vista
-($\Lambda=\SombreroPerdidaFinal$; \cref{fig:optimizacion-sombrero}). El
-paisaje de pérdida $\log_{10}\Lambda(\boldsymbol\theta^*+u\,v_1+v\,v_2)$ usa
-las dos primeras componentes principales $v_1,v_2$ de los desplazamientos
-$\boldsymbol\theta_k-\boldsymbol\theta^*$ respecto a los parámetros finales,
-que explican el \SombreroVarianzaPCA{} de su variación. El entrenamiento baja
-por una ladera suave y entra en un valle estrecho y alargado: el problema está
-mal condicionado, y por eso la norma del gradiente cae en las primeras $50$
-épocas mientras la pérdida sigue bajando despacio durante cientos de épocas.
