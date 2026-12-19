@@ -1,5 +1,5 @@
 numpy>=1.26
 scipy>=1.11
 matplotlib>=3.8
-# Opcional, solo para la comparación con Adam (--adam):
-# torch>=2.0
+# Sombrero mexicano (visualizar_optimizacion_sombrero.py) y comparación con Adam (--adam):
+torch>=2.0

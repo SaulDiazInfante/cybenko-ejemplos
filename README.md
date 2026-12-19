@@ -7,18 +7,24 @@ Todas las redes tienen la forma del teorema de Cybenko: una capa oculta con acti
 
 $$G(x)=\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^\top x+\theta_j),\qquad x\in I_2=[0,1]^2 .$$
 
-Los pesos internos $(w_j,\theta_j)$ se eligen al azar (sigmoides empinadas cuyo hiperplano
-cruza el cuadrado) y los coeficientes $\alpha_j$ se obtienen por mínimos cuadrados. El error se
-mide en norma del supremo sobre una malla más fina que la de ajuste.
+En los ejemplos de Weierstrass y SIR los pesos internos $(w_j,\theta_j)$ se eligen al azar
+(sigmoides empinadas cuyo hiperplano cruza el cuadrado) y los coeficientes $\alpha_j$ se
+obtienen por mínimos cuadrados; en el del sombrero mexicano se entrenan todos los parámetros
+con Adam. El error se mide en norma del supremo sobre una malla más fina que la de ajuste.
 
 ## Ejemplos
 
+Los tres primeros forman la sección 4 del artículo, en este orden:
+
 | Script | Función objetivo | Qué ilustra |
 |---|---|---|
-| `src/scripts/ejemplo_fbm.py` | Superficie browniana fraccionaria (semilla fija), $H\in\{0.8,0.5,0.3\}$ | Función continua y **rugosa** (no diferenciable); más rugosidad exige más neuronas |
-| `src/scripts/ejemplo_sir.py` | Tamaño final de una epidemia SIR con vacunación, $z(R_0,p)$ | **Modelo conocido** con solución exacta; no diferenciable sobre el umbral de inmunidad de rebaño $R_0(1-p)=1$, donde se concentra el error |
-| `src/scripts/ejemplo_sir_ruido.py` | $z(R_0,p)$ observada con **ruido** de una encuesta serológica, $\mathrm{Binomial}(M,z)/M$ | Con datos ruidosos, más neuronas no siempre es mejor: **sobreajuste** |
-| `src/scripts/ejemplo_weierstrass.py` | Función de Weierstrass $W(x)=\sum a^n\cos(3^n\pi x)$, $a\in\{0.3,0.5,0.7\}$ | Continua y **no diferenciable en ningún punto**: una red shallow la aproxima, pero el error baja como $N^{-\alpha}$ ($\alpha$ = exponente de Hölder); se compara una red construida a mano (escalera de sigmoides) con mínimos cuadrados |
+| `src/scripts/visualizar_optimizacion_sombrero.py` (4.1) | Sombrero mexicano $f(x)=\psi(\lVert x-c\rVert/s)$, $\psi(t)=(1-t^2)e^{-t^2/2}$ | Función **suave**; se entrenan todos los parámetros por **descenso de gradiente** (Adam, tasa coseno) y se dibuja el paisaje de pérdida en el plano PCA de la trayectoria. Requiere PyTorch |
+| `src/scripts/ejemplo_weierstrass.py` (4.2) | Función de Weierstrass $W(x)=\sum a^n\cos(3^n\pi x)$, $a\in\{0.3,0.5,0.7\}$ | Continua y **no diferenciable en ningún punto**: el error baja como $N^{-\alpha}$ ($\alpha$ = exponente de Hölder); red escalera construida a mano frente a mínimos cuadrados |
+| `src/scripts/ejemplo_sir.py` (4.3) | Tamaño final de una epidemia SIR con vacunación, $z(R_0,p)$ | **Modelo conocido** con solución exacta; no diferenciable sobre el umbral de inmunidad de rebaño $R_0(1-p)=1$, donde se concentra el error |
+| `src/scripts/linea_tiempo.py` | — | Figura 1: línea de tiempo de los teoremas de aproximación |
+| `src/scripts/ejemplo_fbm.py` | Superficie browniana fraccionaria, $H\in\{0.8,0.5,0.3\}$ | Continua y **rugosa**; no está en el manuscrito |
+| `src/scripts/ejemplo_sir_ruido.py` | $z(R_0,p)$ con **ruido** de una encuesta serológica | **Sobreajuste**; no está en el manuscrito |
+| `src/scripts/generar_visualizaciones_sombrero_franke.py` | Sombrero mexicano y función de Franke | Exploratorio (no está en el `Snakefile`) |
 
 El tamaño final resuelve $z=(1-p)\bigl(1-e^{-R_0 z}\bigr)$, cuya solución es
 $z=(1-p)+W_0(-a e^{-a})/R_0$ con $a=R_0(1-p)$ si $a>1$, y $z=0$ si $a\le 1$
@@ -67,28 +73,49 @@ src/scripts/*.py  ──Snakefile──►  src/tex/figures/, src/tex/output/  �
   a las 07:00 (hora de Hermosillo) por GitHub Actions.
 - Se requiere el secreto `OVERLEAF_TOKEN` (Overleaf → Account settings → Git integration).
 
+## Retomar en una máquina nueva
+
+```bash
+git clone https://github.com/SaulDiazInfante/cybenko-ejemplos.git
+cd cybenko-ejemplos
+gh auth login                  # para gh run list / gh workflow run
+gh run list --limit 3          # estado del último build
+```
+
+Luego leer `PENDIENTES.md` (estado y tareas) y `CLAUDE.md` (reglas y trampas conocidas).
+El PDF compilado más reciente está en la rama `main-pdf`
+(`git fetch origin main-pdf && git show origin/main-pdf:main.pdf > main.pdf`).
+
+Para editar el texto con Claude Code, instalar el MCP de Overleaf:
+`claude mcp add --transport http --scope user overleaf https://mcp.overleaf.com/mcp`.
+
 ## Uso local
+
+Con showyourwork (corre todos los scripts y compila `main.pdf` con tectonic; crea solo el
+entorno de `environment.yml`):
 
 ```bash
 conda create -n showyourwork -c conda-forge python=3.11 pip
 conda activate showyourwork
 pip install "git+https://github.com/showyourwork/showyourwork@b1c274b351852c21db3fc8bfff0132b330f7b1a8"
 export OVERLEAF_TOKEN=...   # solo si se quiere sincronizar con Overleaf desde aquí
-showyourwork build          # corre los scripts y compila main.pdf
+showyourwork build
 ```
 
 Sin showyourwork, cada ejemplo se puede correr directo:
 
 ```bash
-pip install -r requirements.txt
-python src/scripts/ejemplo_fbm.py
+conda env create -n cybenko -f environment.yml && conda activate cybenko
+# o: pip install -r requirements.txt   (y torch para el sombrero)
+python src/scripts/visualizar_optimizacion_sombrero.py
+python src/scripts/ejemplo_weierstrass.py
 python src/scripts/ejemplo_sir.py
-python src/scripts/ejemplo_sir_ruido.py
-python src/scripts/ejemplo_sir.py --adam   # comparación con Adam (requiere torch)
+python src/scripts/linea_tiempo.py
 ```
 
-Las figuras (PDF y PNG a 300 dpi) se guardan en `src/tex/figures/` y las tablas (CSV y `.tex`)
-en `src/tex/output/`.
+Las figuras (PDF y PNG a 300 dpi) se guardan en `src/tex/figures/` y las tablas y macros
+(CSV y `.tex`) en `src/tex/output/`. Estas carpetas no se versionan: las regenera el CI y
+las sube a Overleaf.
 
 ## Estructura
 
@@ -97,7 +124,9 @@ showyourwork.yml          # configuración: proyecto de Overleaf, archivos pull/
 Snakefile                 # qué script genera cada figura y tabla
 environment.yml           # entorno de conda con el que se ejecutan los scripts
 src/scripts/cybenko/      # funciones objetivo (fBm, SIR) y RedCybenko
-src/scripts/ejemplo_*.py  # un script por ejemplo
+src/scripts/*.py          # un script por figura (ver tabla de ejemplos)
+CLAUDE.md                 # reglas del proyecto y trampas conocidas
+PENDIENTES.md             # estado y lista de tareas
 src/tex/                  # manuscrito (copia de Overleaf; no editar aquí)
 ```
 

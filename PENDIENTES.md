@@ -1,61 +1,64 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 16-dic-2026 (cierre de la revista: 15-ene-2027).
+Estado al 18-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 18 páginas
+(rama `main-pdf`).
 
 ## Cómo retomar
 
 ```bash
-cd ~/Desktop/2026/2026_q4/30_investigacion/2026-12-14_ms_cybenko-ejemplos
-git pull                      # el CI hace commits "[showyourwork] overleaf sync"
+git clone https://github.com/SaulDiazInfante/cybenko-ejemplos.git   # o git pull si ya existe
+cd cybenko-ejemplos
 gh run list --limit 3         # ver el último build
 ```
 
-- El texto se edita **solo en Overleaf**; el código, aquí. No editar `src/tex/` localmente.
-- PDF compilado: rama `main-pdf` (se regenera en cada push y a diario a las 07:00).
-- Para forzar una sincronización: `gh workflow run build.yml --ref main`.
+- Reglas del proyecto y trampas conocidas: `CLAUDE.md`. Instalación: `README.md`.
+- El texto se edita **solo en Overleaf** (id `6b023e135875e9e66444310c`); el código, aquí.
+  No editar `src/tex/` localmente.
+- Para forzar una sincronización: `gh workflow run build.yml --ref main`, esperar y `git pull`.
 - No escribir la marca de "saltar CI" en los mensajes de commit: GitHub no compila ese commit.
 
-## Hecho hoy
+## Estructura actual del artículo
 
-- Migración a showyourwork (Overleaf ↔ GitHub); repo `Numero-especial-para-Sahuarus` archivado.
-- Sección 5.1: modelo SIR, R0, tamaño final con W de Lambert; figura 1 (vista 3D,
-  sombreado, curvas de nivel).
-- Sección 5.2: función de Weierstrass, redes escalera y mínimos cuadrados, tasa N^-alfa,
-  Barron (con descripción de f gorro) y redes profundas; figura 2 y tabla 1 generadas por código.
-- siunitx en `estilo/paquetes.tex` (agrupa desde 4 dígitos: 1 024) y en la sección 5.
+Resumen estructurado (245 palabras) · 1 Introducción (págs. 2–4, con la línea de tiempo) ·
+2 Contexto (redes, notación, ejemplo de juguete) · 3 Teorema de Cybenko (preliminares y
+demostración) · 4 Ejemplos numéricos: 4.1 sombrero mexicano, 4.2 Weierstrass, 4.3 SIR
+(págs. 9–13) · 5 Conclusiones y discusión (vacía) · Agradecimientos (vacío) · Apéndice.
 
-## Hecho el 16-dic
+## Hecho el 17 y 18-dic
 
-- Sección 5.2: teorema de Hardy, definición del exponente de Hölder, condiciones de
-  Weierstrass (1872) frente a Hardy, justificación de la convergencia uniforme de W' si ab<1,
-  tabla de los valores de a (Tabla 1); notación unificada W_{a,b} / W_{a,3} (texto y figura).
-- Introducción: párrafos "Authors' objectives", "Introduction to the literature" y
-  "Review of the literature" (libros recientes y artículos más citados, búsqueda con
-  Consensus, Undermind y web). La antigua sección 2 quedó condensada ahí y comentada en main.tex.
-- Citas a Folland1999 para Hahn--Banach y Riesz; 18 referencias nuevas en referencias.bib.
-- Figura 1 (línea de tiempo): `src/scripts/linea_tiempo.py`; los marcadores [n] son una capa
-  LaTeX (`output/linea-tiempo-citas.tex`) para que sigan a la numeración de la bibliografía.
+- Sección 4.1 nueva: sombrero mexicano entrenado con Adam (tasa coseno, reproducible) y
+  paisaje de pérdida en el plano PCA (`visualizar_optimizacion_sombrero.py`, regla
+  `optimizacion_sombrero`). Superficies rasterizadas para que no salgan negras en el PDF.
+- Introducción condensada a ~3 páginas (de 1 870 a ~1 200 palabras) y resumen estructurado
+  según Wallwork (sec. 12.5).
+- Sección 4 condensada de ~7 a ~4 páginas; párrafo introductorio con el plan de la sección;
+  orden final sombrero → Weierstrass → SIR (también en la introducción y el resumen).
+- Repositorio público y citado como `\cite{DiazInfante2026codigo}` (referencia [10]).
+- `CLAUDE.md` con las reglas y trampas del proyecto para retomar desde un clon.
 
 ## Pendiente
 
-- [ ] Revisar la redacción de 5.1 y 5.2 (hay `\todo{[SDI/DP] ...}` en ambas).
+- [ ] **Escribir Conclusiones y discusión** (sección 5) y Agradecimientos: están vacías.
+- [ ] `\todo` abiertos en el texto: [SDI] revisar el resumen estructurado; [DG] preliminares
+      y demostración (sección 3); [DG/DP] decidir si se usa el apéndice; [SDI] agradecimientos
+      y financiamiento. Los de la sección 4 se quitaron al reformatearla el 18-dic, pero su
+      redacción (sobre todo 4.1, sombrero) sigue pendiente de revisión por SDI/DP.
 - [ ] Que David González revise la cota C N^-alfa de la red escalera y la dimensión fractal.
-- [x] Pie de la figura 1: mencionar las curvas de nivel y la línea del umbral (15-dic, vía MCP).
-- [x] `\notaautores` en `main.tex` (15-dic, vía MCP): ordenar como el nuevo orden de autores
-      (Peña, Díaz Infante, González).
-- [x] `eq:DLObjective` indefinida (15-dic: ecuación movida a `ejemplo-juguete.tex`; si se vuelve a incluir `problema-aprendizaje.tex`, quitar una de las dos etiquetas): `problema-aprendizaje.tex` está comentado en `main.tex`.
-- [x] Usar `\num{}` en las demás secciones (15-dic: 28 × 28 con \numproduct, 784 y 70 000 en 03-contexto; los años y los exponentes de \mathbb{R}^{28\times28} se dejan igual).
-- [x] Leyendas pequeñas en el tercer panel de la figura 2 (15-dic: dos leyendas, la de estilo y la del acercamiento debajo del panel).
-- [x] README de Overleaf (15-dic) (`src/tex/README.md`): actualizar el flujo (showyourwork,
-      no subir nada a `figures/` ni `output/`).
-- [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
-      tag `v1.0` + DOI de Zenodo y `CITATION.cff`.
-- [ ] Ejemplos fBm y SIR con ruido: aún no están en el manuscrito.
-- [ ] Verificar contra las fuentes: enunciado del teorema de Hardy, entrada Weierstrass1872,
-      capítulos de Folland (5 y 7), y lo que se afirma de Lu et al. (ancho n+4, L^1) y
-      Shen, Yang y Zhang (módulo de continuidad). Fecha del libro de la AMS (2025 o 2026).
 - [ ] Que David Peña revise la condensación de su sección 2 en la introducción.
-- [ ] Párrafo "Review of the literature": decidir si se fusiona con "Accepted state of the art"
-      (hay solapamiento) y redactar "Authors' contribution", "Aim", "Main results" y "Outline".
+- [ ] Decidir el autor de la referencia del código (hoy solo S. Díaz Infante; ¿los tres?).
+- [ ] Verificar contra las fuentes: enunciado del teorema de Hardy, entrada Weierstrass1872,
+      capítulos de Folland (5 y 7), lo que se afirma de Lu et al. (ancho n+4, L^1) y
+      Shen, Yang y Zhang (módulo de continuidad). Fecha del libro de la AMS (2025 o 2026).
+- [ ] Bajar a 17 páginas si hace falta: hoy la bibliografía desborda unas líneas a la pág. 18.
+- [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
+      tag `v1.0` + DOI de Zenodo, `CITATION.cff` y licencia del código (el repo no tiene).
 - [ ] Antes de enviar: si la revista pide figuras sueltas, generar una versión PNG de la
       figura 1 con los números [n] ya fijos (hoy solo aparecen en el PDF compilado).
+- [ ] Ejemplos fBm y SIR con ruido: siguen fuera del manuscrito (decidir si entran).
+
+## Historial (14–16-dic)
+
+- Migración a showyourwork (Overleaf ↔ GitHub); repo `Numero-especial-para-Sahuarus` archivado.
+- Ejemplos SIR y Weierstrass con figuras y tabla generadas por código; siunitx en todo el texto.
+- Teorema de Hardy, exponente de Hölder, revisión de la literatura (18 referencias nuevas),
+  citas a Folland1999, línea de tiempo (`linea_tiempo.py`) con marcadores [n] como capa LaTeX.

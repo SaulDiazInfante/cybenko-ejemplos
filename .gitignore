@@ -27,3 +27,8 @@ src/tex/figures/*
 *.synctex.gz
 *.toc
 *.tdo
+
+# Locales (no se versionan)
+_to_delete/
+/build/
+.claude/settings.local.json
