@@ -221,7 +221,10 @@ cmap_surf = plt.get_cmap("viridis")
 vista = dict(elev=32, azim=-55)
 luz_loss = LightSource(azdeg=190, altdeg=40)
 cmap_loss = plt.get_cmap("coolwarm_r")
-rgb_loss = luz_loss.shade(Z_loss, cmap=cmap_loss, vert_exag=0.9, blend_mode="soft")
+# El sombreado se calcula sobre índices de malla: sin exageración vertical el relieve
+# (≈4 décadas en 70 celdas) apenas cambia la luz y la superficie se ve plana.
+rgb_loss = luz_loss.shade(Z_loss, cmap=cmap_loss, vert_exag=12.0, blend_mode="overlay",
+                          fraction=0.9)
 z_floor = Z_loss.min() - 0.75
 idx_80 = traj_epochs.index(80)
 
@@ -249,8 +252,10 @@ class Flecha3D(FancyArrowPatch):
 def panel_funcion(ax, Z, titulo, zoom=0.9):
     """Superficie de la red (o del objetivo) en el dominio [0,1]^2."""
     rgb = luz.shade(Z, cmap=cmap_surf, vert_exag=1.5, blend_mode="soft")
-    ax.plot_surface(X1, X2, Z, facecolors=rgb, rstride=2, cstride=2, shade=False,
-                    linewidth=0.05, edgecolor=(0, 0, 0, 0.15))
+    # Sin aristas y rasterizada: en el PDF cada arista se dibuja con al menos un píxel
+    # de ancho y miles de ellas ennegrecen la superficie.
+    ax.plot_surface(X1, X2, Z, facecolors=rgb, rstride=1, cstride=1, shade=False,
+                    linewidth=0, edgecolor="none", antialiased=False, rasterized=True)
     ax.contour(X1, X2, Z, levels=8, zdir="z", offset=-0.6, cmap=cmap_surf, linewidths=0.5)
     ax.view_init(**vista)
     ax.set_zlim(-0.6, 1.05)
@@ -290,8 +295,15 @@ def panel_paisaje(ax, zoom):
         ax.scatter([coords_traj[k, 0]], [coords_traj[k, 1]], [z_floor], color=col, marker=mk,
                    s=s_, edgecolor="black", linewidths=0.4, zorder=1)
 
+    # Sin aristas y rasterizada (ver panel_funcion); malla gris tenue cada 7 nodos para
+    # que se lea la curvatura del valle.
     ax.plot_surface(U_grid, V_grid, Z_loss, facecolors=rgb_loss, rstride=1, cstride=1,
-                    shade=False, alpha=0.85, linewidth=0.05, edgecolor=(0, 0, 0, 0.06), zorder=2)
+                    shade=False, linewidth=0, edgecolor="none", antialiased=False,
+                    rasterized=True, zorder=2)
+    for k in range(0, grid_res, 7):
+        for uu, vv, zz in ((U_grid[k], V_grid[k], Z_loss[k]), (U_grid[:, k], V_grid[:, k], Z_loss[:, k])):
+            trazar_ocluida(ax, uu, vv, zz, dict(color="0.25", lw=0.3, alpha=0.55, zorder=2.5),
+                           dict(lw=0, alpha=0))
 
     # Trayectoria SOBRE la variedad: tramos visibles sólidos, tramos tras el relieve tenues
     trazar_ocluida(ax, coords_traj[:, 0], coords_traj[:, 1], z_manifold,
@@ -418,7 +430,7 @@ def figura(orientacion, out_path):
         panel_leyenda_barra(fig, sub_ley, ax_land, ncol_ley, 0.85 if ncol_ley == 2 else 0.6)
 
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out_path.with_suffix(".pdf"))
+        fig.savefig(out_path.with_suffix(".pdf"), dpi=300)
         fig.savefig(out_path.with_suffix(".png"), dpi=300)
         plt.close(fig)
     print(f"Figura generada: {out_path} ({ANCHO_MM:.0f} x {alto/MM:.0f} mm)")
