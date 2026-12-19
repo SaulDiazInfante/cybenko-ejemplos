@@ -10,7 +10,9 @@
 \subsection{Cómo se encuentran los parámetros: el sombrero mexicano}\label{sec:ejemplo-sombrero}
 \todo{[SDI] Revisar el texto del ejemplo del sombrero mexicano (borrador).}
 
-\begin{figure}[tbp]
+% [!tb] sin p: la figura ocupa más de media página y con p queda sola en una
+% página de flotantes.
+\begin{figure}[!tb]
 	\centering
 	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
 	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
@@ -138,6 +140,23 @@ $x\in[0,1]$ y $a=\num{0.3}$ ($C^1$, $\alpha=1$), $a=\num{0.5}$
 dos últimos casos la gráfica es un fractal de dimensión
 $2-\alpha$~\cite{Kaplan1984}.
 
+% La figura va aquí en el fuente para que flote antes de las Conclusiones.
+\begin{figure}[!tb]
+	\centering
+	\includegraphics[width=\linewidth]{weierstrass.pdf}
+	\caption{Función de Weierstrass $W_{a,3}$ con $a=\num{0.5}$, redes de una capa
+		ajustadas por mínimos cuadrados con $N=\num{16}$, $\num{128}$ y
+		$\num{4096}$ neuronas y red escalera con $N=\num{4096}$. Fila superior: $W_{a,3}$
+		y las redes en $[0,1]$ y en dos acercamientos sucesivos ($\times 10$ y
+		$\times 100$); el rectángulo marca la ventana del panel siguiente. Fila
+		central: error local, el máximo de $|W_{a,3}-G_N|$ en ventanas móviles del
+		\qty{2}{\percent} del ancho de cada panel (de al menos $2/\num{4096}$), en
+		escala logarítmica. Fila inferior: error uniforme relativo contra $N$ para
+		$a=\num{0.3}$, $\num{0.5}$ y $\num{0.7}$; las bandas tienen pendiente $-\alpha$.}
+	\label{fig:weierstrass}
+	\script{ejemplo_weierstrass.py}
+\end{figure}
+
 Comparamos dos redes con $N$ sigmoides. La \emph{red escalera}, construida sin
 entrenamiento con los nodos $x_j=j/N$ y los puntos medios $m_j$ de
 $[x_{j-1},x_j]$,
@@ -161,22 +180,6 @@ $a=\num{0.5}$ y de $\num{0.35}$ y $\num{0.30}$ para $a=\num{0.7}$
 (\cref{tab:weierstrass-tasas}). Reducir el error a la mitad exige, entonces,
 multiplicar el número de neuronas por $2^{1/\alpha}$: unas $\num{3}$ veces si
 $a=\num{0.5}$, pero casi $\num{9}$ si $a=\num{0.7}$.
-
-\begin{figure}[!tbp]
-	\centering
-	\includegraphics[width=\linewidth]{weierstrass.pdf}
-	\caption{Función de Weierstrass $W_{a,3}$ con $a=\num{0.5}$, redes de una capa
-		ajustadas por mínimos cuadrados con $N=\num{16}$, $\num{128}$ y
-		$\num{4096}$ neuronas y red escalera con $N=\num{4096}$. Fila superior: $W_{a,3}$
-		y las redes en $[0,1]$ y en dos acercamientos sucesivos ($\times 10$ y
-		$\times 100$); el rectángulo marca la ventana del panel siguiente. Fila
-		central: error local, el máximo de $|W_{a,3}-G_N|$ en ventanas móviles del
-		\qty{2}{\percent} del ancho de cada panel (de al menos $2/\num{4096}$), en
-		escala logarítmica. Fila inferior: error uniforme relativo contra $N$ para
-		$a=\num{0.3}$, $\num{0.5}$ y $\num{0.7}$; las bandas tienen pendiente $-\alpha$.}
-	\label{fig:weierstrass}
-	\script{ejemplo_weierstrass.py}
-\end{figure}
 
 \begin{table}[htbp]
 	\centering
