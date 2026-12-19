@@ -105,22 +105,22 @@ usa su prueba y la demostración completa, de modo que un estudiante con uno o
 dos cursos de análisis real pueda seguirla. Segundo, ilustra con tres
 ejemplos numéricos qué garantiza el teorema y qué deja sin responder: el
 sombrero mexicano, una función suave con la que seguimos el entrenamiento de
-la red; el tamaño final de una epidemia SIR con vacunación, una función de dos
-variables que no es diferenciable sobre una curva; y la función de
-Weierstrass, que no es diferenciable en ningún punto. 
+la red; la función de Weierstrass, que no es diferenciable en ningún punto; y
+el tamaño final de una epidemia SIR con vacunación, una función de dos
+variables que no es diferenciable sobre una curva. 
 El código que genera cada figura y cada tabla es 
 público~\cite{DiazInfante2026codigo}.
 
 \paragraph{Resultados principales}
     En el ejemplo del sombrero, el descenso de gradiente encuentra una red
 precisa, pero avanza despacio por un valle mal condicionado de la función de
-pérdida (\cref{sec:ejemplo-sombrero}). En el segundo ejemplo, una red con 
-$N=\num{512}$ neuronas reproduce el tamaño final de la epidemia, y su error se 
-concentra en el umbral de inmunidad de rebaño, donde la función deja de ser 
-diferenciable (\cref{sec:ejemplo-sir}). Para la función de Weierstrass, el error 
+pérdida (\cref{sec:ejemplo-sombrero}). Para la función de Weierstrass, el error 
 uniforme decae como $N^{-\alpha}$, donde $\alpha$ es su exponente de Hölder, así 
 que reducir el error a la mitad exige multiplicar el número de neuronas por 
-$2^{1/\alpha}$ (\cref{sec:ejemplo-weierstrass}). La
+$2^{1/\alpha}$ (\cref{sec:ejemplo-weierstrass}). En el último ejemplo, una red con 
+$N=\num{512}$ neuronas reproduce el tamaño final de la epidemia, y su error se 
+concentra en el umbral de inmunidad de rebaño, donde la función deja de ser 
+diferenciable (\cref{sec:ejemplo-sir}). La
 existencia de la red no basta: importan también cuántas neuronas hacen falta
 y cómo encontrar sus parámetros.
 
