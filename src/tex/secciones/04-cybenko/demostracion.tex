@@ -55,17 +55,21 @@ Para cada $a\in\R$,
 \[
 T_y^{-1}((a,\infty))=\{x\in\In:y^\top x-a>0\}=H_{y,-a}.
 \]
-Luego $\nu_y((a,\infty))=\mu(H_{y,-a})=0$. Por la unicidad a partir de semirrectas (\ref{aux:semirrectas}), $\nu_y=0$.
+Luego $\nu_y((a,\infty))=\mu(H_{y,-a})=0$ y, por A6, $\nu_y=0$.
 
-Aplicamos ahora la f\'ormula de Cambio de variable A5, con $g=\cos$ y con $g=\sin$. Como $\nu_y=0$,
-\[
-\int_{\In}\cos(y^\top x)\,d\mu(x)=\int_\R\cos u\,d\nu_y(u)=0,\qquad
-\int_{\In}\sin(y^\top x)\,d\mu(x)=\int_\R\sin u\,d\nu_y(u)=0.
-\]
+Aplicamos ahora la F\'ormula de cambio de variable A5 con $g=\cos$ y con $g=\sen$. Como $\nu_y=0$,
+\begin{align*}
+\int_{\In}\cos(y^\top x)\,d\mu(x)&=\int_\R\cos u\,d\nu_y(u)\\
+&=0,\\
+\int_{\In}\sen(y^\top x)\,d\mu(x)&=\int_\R\sen u\,d\nu_y(u)\\
+&=0.
+\end{align*}
 Por lo tanto,
-\[
-\widehat\mu(y)=\int_{\In}e^{iy^\top x}\,d\mu(x)=\int_{\In}\cos(y^\top x)\,d\mu(x)+i\int_{\In}\sin(y^\top x)\,d\mu(x)=0.
-\]
+\begin{align*}
+\widehat\mu(y)&=\frac{1}{(2\pi)^{n/2}}\int_{\In}e^{-iy^\top x}\,d\mu(x)\\
+&=\frac{1}{(2\pi)^{n/2}}\Bigl(\int_{\In}\cos(y^\top x)\,d\mu(x)-i\int_{\In}\sen(y^\top x)\,d\mu(x)\Bigr)\\
+&=0.
+\end{align*}
 Como $y$ es arbitrario, la inyectividad de la transformada de Fourier A7 implica $\mu=0$. Esto prueba que $\sigma$ es discriminatoria.
 \end{proof}
 

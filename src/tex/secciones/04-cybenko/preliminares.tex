@@ -1,8 +1,11 @@
 
 \todo{[DG] Resultados preliminares.}
 
-A continuaci\'on reunimos los resultados necesarios para las demostraciones de los Lemas \ref{lem:densidad} y \ref{lem:sigmoides}. Todas las medidas se definen sobre la $\sigma$-\'algebra de Borel $\mathcal B$.  Denotamos por $\mathcal M(\In)$ al espacio de las medidas signadas finitas sobre $\In$. La descomposici\'on de Jordan de cualquier medida con signo est\'a dada por $\mu=\mu^+-\mu^-$, donde $\mu^+$ y $\mu^-$ son medidas positivas finitas \'unicas \cite[Teo.~3.4]{Folland1999}.
- %La \emph{variaci\'on total} de $\mu$ es $|\mu|=\mu^++\mu^-$ y la norma de $\mu$ es $\|\mu\|=|\mu|(\In)$.
+A continuaci\'on reunimos los resultados necesarios para las demostraciones de los Lemas \ref{lem:densidad} y \ref{lem:sigmoides}. Todas las medidas se definen sobre la $\sigma$-\'algebra de Borel $\mathcal B$.  Denotamos por $\mathcal M(\In)$ al espacio de las medidas signadas finitas sobre $\In$. Cada $\mu\in\mathcal M(\In)$ se escribe de manera \'unica como $\mu=\mu^+-\mu^-$, con $\mu^+$ y $\mu^-$ medidas positivas finitas y mutuamente singulares; \'esta es la \emph{descomposici\'on de Jordan} de $\mu$ \cite[Teo.~3.4]{Folland1999}. La \emph{variaci\'on total} de $\mu$ es la medida positiva finita $|\mu|=\mu^++\mu^-$.
+
+
+
+
 
 
 \begin{enumerate}
@@ -18,17 +21,17 @@ Este resultado se sigue de [A1] y el Teorema de convergencia dominada para medid
 
 \item[A3]\label{aux:hahnbanach} \textbf{Teorema de Hahn--Banach \cite[Teo.~5.8(a)]{Folland1999}.} Si $X$ es un espacio normado y $R\subsetneq X$ es un subespacio cerrado, existe $L\in X^*$, $L\ne0$, tal que $L(r)=0$ para todo $r\in R$.
 
-\item[A4]\label{aux:riesz} \textbf{Teorema de representaci\'on de Riesz \cite[Teo.~7.17]{Folland1999}.} Para $\mu\in\mathcal M(\In)$ y $f\in C(\In)$, sea $I_\mu(f)=\int f\,d\mu$. Entonces el mapeo  $\mu\mapsto I_\mu$ es un isomorfismo isom\'etrico de $\mathcal M(\In)$ sobre $C(\In)^*$. 
+\item[A4]\label{aux:riesz} \textbf{Teorema de representaci\'on de Riesz \cite[Teo.~7.17]{Folland1999}.} Para $\mu\in\mathcal M(\In)$ y $f\in C(\In)$, sea $L_\mu(f)=\int f\,d\mu$. Entonces el mapeo  $\mu\mapsto L_\mu$ es un isomorfismo isom\'etrico de $\mathcal M(\In)$ sobre $C(\In)^*$. 
 
- En el Lema~\ref{lem:densidad} s\'olo usaremos que $\mu\mapsto I_\mu$ es suprayectiva, es decir, que todo $L\in C(\In)^*$ es de la forma $I_\mu$ para alguna $\mu\in\mathcal M(\In)$. %Adem\'as, si $I_\mu\ne0$ entonces $\mu\ne0$, pues $I_0=0$.
+ En el Lema~\ref{lem:densidad} s\'olo usaremos que $\mu\mapsto L_\mu$ es suprayectiva, es decir, que todo $L\in C(\In)^*$ es de la forma $L_\mu$ para alguna $\mu\in\mathcal M(\In)$. %Adem\'as, si $I_\mu\ne0$ entonces $\mu\ne0$, pues $I_0=0$.
 
-\item[A5]\label{aux:imagen} \textbf{Cambio de variable \cite[Prop. 10.1]{Folland1999}.} Sean $\mu$ una medida signada finita sobre $\In$, $T:\In\to\R$ medible y $\nu(E)=\mu(T^{-1}(E))$ para $E\subset\R$ boreliano. Entonces $\nu$ es una medida signada finita sobre $\R$ y, para toda $g:\R\to\R$ medible y acotada,
+\item[A5]\label{aux:imagen} \textbf{F\'ormula de cambio de variable \cite[Prop. 10.1]{Folland1999}.} Sean $\mu$ una medida signada finita sobre $\In$, $T:\In\to\R$ medible y $\nu(E)=\mu(T^{-1}(E))$ para $E\subset\R$ boreliano. Entonces $\nu$ es una medida signada finita sobre $\R$ y, para toda $g:\R\to\R$ medible y acotada,
 \[
 \int_\R g\,d\nu=\int_{\In}(g\circ T)\,d\mu.
 \]
 
+Folland~\cite{Folland1999} enuncia este resultado para medidas positivas. Si $\mu$ es signada finita, basta aplicarlo a $\mu^+$ y  $\mu^-$, dadas por la descomposici\'on de Jordan, y restar.
 
-Folland \cite{Folland1999} enuncia este resultado para medidas positivas. Si $\mu$ es signada finita, basta usar la descomposici\'on de Hahn.
 
  
 \item[A6]\label{aux:semirrectas}  Sea $\nu$ una medida signada finita sobre $\R$ tal que $\nu((a,\infty))=0$ para todo $a\in\R$. Entonces $\nu=0$.
