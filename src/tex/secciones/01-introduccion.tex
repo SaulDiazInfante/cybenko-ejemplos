@@ -1,13 +1,4 @@
-\todo{[SDI] Revisar el borrador de la introducción.}
-% Estructura de la introducción según Wallwork (cap. 14): un \paragraph por
-% parte. Revisión de redacción completa: SDI/Claude, 16-dic.
-% 18-dic (SDI/Claude): versión corta, 3--4 páginas con la figura. Se unieron
-% "Objetivos" y "Propósito" con "Contribución", y "Panorama general" con
-% "Revisión de la literatura"; "Implicaciones" pasó a "Resultados principales".
-% Se conservan todas las citas porque la línea de tiempo las muestra.
-
-\paragraph{Tema y antecedentes}
-
+%\paragraph{Tema y antecedentes}
     Un algoritmo de aprendizaje automático (\emph{machine learning}) reconstruye
 una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$. Las redes
 neuronales lo hacen con una familia de funciones muy sencilla: una red de una
@@ -33,7 +24,6 @@ redes neuronales, este resultado desempeña el papel que el teorema de
 Weierstrass desempeña para los polinomios.
 
 \paragraph{Estado del arte}
-
     El mismo año, Hornik, Stinchcombe y White~\cite{Hornik1989} probaron que
 estas redes aproximan en medida cualquier función Borel-medible. No se puede
 pedir más: el límite uniforme de funciones continuas es continuo, así que las
@@ -82,12 +72,9 @@ continuas~\cite{Petersen2018,Shen2022}; y la aproximación de operadores no
 lineales~\cite{Chen1995}, en la que se basa la arquitectura
 DeepONet~\cite{Lu2021}.
 
-% --- Figura generada por código (showyourwork): src/scripts/linea_tiempo.py
 \begin{figure}[tbp]
 	\centering
 	\includegraphics[width=\linewidth]{linea-tiempo.png}%
-	% Marcadores [n] de cada entrada, sobre la imagen (los genera
-	% src/scripts/linea_tiempo.py; no editar).
 	\variable{output/linea-tiempo-citas.tex}
 	\caption{Línea de tiempo de las obras citadas en la introducción, una fila
 		por obra en orden cronológico; el eje vertical no es proporcional al
@@ -109,7 +96,7 @@ Bishop y Bishop~\cite{Bishop2024}. Se dirigen sobre todo a estudiantes de
 posgrado e investigadores, y suponen conocidos los resultados de análisis
 funcional que usa la prueba de Cybenko.
 
-\paragraph{Contribución y propósito}
+\paragraph{Nuestro propósito}
 
     Este trabajo atiende los dos problemas anteriores para lectores con
 formación de licenciatura. Primero, reúne en un solo texto, y en español, el
@@ -120,24 +107,22 @@ ejemplos numéricos qué garantiza el teorema y qué deja sin responder: el
 sombrero mexicano, una función suave con la que seguimos el entrenamiento de
 la red; el tamaño final de una epidemia SIR con vacunación, una función de dos
 variables que no es diferenciable sobre una curva; y la función de
-Weierstrass, que no es diferenciable en ningún punto. El código que genera cada figura
-y cada tabla es público.
+Weierstrass, que no es diferenciable en ningún punto. 
+El código que genera cada figura y cada tabla es 
+público~\cite{DiazInfante2026codigo}.
 
 \paragraph{Resultados principales}
-
-    En el sombrero mexicano, el descenso de gradiente encuentra una red
+    En el ejemplo del sombrero, el descenso de gradiente encuentra una red
 precisa, pero avanza despacio por un valle mal condicionado de la función de
-pérdida (\cref{sec:ejemplo-sombrero}). Una red con $N=\num{512}$ neuronas
-reproduce el tamaño final de la epidemia, y su error se concentra en el umbral de inmunidad de rebaño, donde
-la función deja de ser diferenciable (\cref{sec:ejemplo-sir}). Para la
-función de Weierstrass, el error uniforme decae como $N^{-\alpha}$, donde
-$\alpha$ es su exponente de Hölder, así que reducir el error a la mitad exige
-multiplicar el número de neuronas por $2^{1/\alpha}$
-(\cref{sec:ejemplo-weierstrass}). La
+pérdida (\cref{sec:ejemplo-sombrero}). En el segundo ejemplo, una red con 
+$N=\num{512}$ neuronas reproduce el tamaño final de la epidemia, y su error se 
+concentra en el umbral de inmunidad de rebaño, donde la función deja de ser 
+diferenciable (\cref{sec:ejemplo-sir}). Para la función de Weierstrass, el error 
+uniforme decae como $N^{-\alpha}$, donde $\alpha$ es su exponente de Hölder, así 
+que reducir el error a la mitad exige multiplicar el número de neuronas por 
+$2^{1/\alpha}$ (\cref{sec:ejemplo-weierstrass}). La
 existencia de la red no basta: importan también cuántas neuronas hacen falta
 y cómo encontrar sus parámetros.
-
-\paragraph{Organización del artículo}
 
     La \cref{sec:contexto} presenta las redes neuronales, su notación y un
 ejemplo sencillo; la \cref{sec:cybenko} reúne los resultados preliminares y
