@@ -55,6 +55,9 @@ PALETA = ListedColormap(plt.get_cmap("plasma")(np.linspace(0.0, 0.88, 256)))
 # Las curvas de nivel se proyectan en un piso por debajo de z = 0 para que la
 # meseta (sin epidemia) no las tape.
 PISO = -0.45
+# Sin aristas y rasterizada: en el PDF cada arista mide al menos 1 px y
+# ennegrece la superficie. Lo rasterizado se guarda a 300 dpi.
+plt.rcParams["savefig.dpi"] = 300
 NIVELES = np.linspace(0.1, 0.9, 9)
 r_umbral = np.linspace(1.0, R0_MAX, 200)
 fig = plt.figure(figsize=(14, 4.4))
@@ -65,8 +68,8 @@ paneles_3d = exterior[0, 0].subgridspec(1, 2, wspace=0.12)
 for k, (sup, titulo) in enumerate([(Z, "Exacta $z(R_0,p)$"), (G, f"Red $G$ con $N={N_vis}$")]):
     a = fig.add_subplot(paneles_3d[0, k], projection="3d")
     colores = LUZ.shade(sup, cmap=PALETA, norm=Normalize(0, 1), vert_exag=4, blend_mode="soft")
-    a.plot_surface(R0, P, sup, facecolors=colores, rstride=2, cstride=2, shade=False,
-                   linewidth=0.15, edgecolor=(0, 0, 0, 0.25))
+    a.plot_surface(R0, P, sup, facecolors=colores, rstride=1, cstride=1, shade=False,
+                   linewidth=0, edgecolor="none", antialiased=False, rasterized=True)
     a.contour(R0, P, sup, levels=NIVELES, zdir="z", offset=PISO, cmap=PALETA,
               vmin=0, vmax=1, linewidths=1.0)
     a.plot(r_umbral, 1 - 1 / r_umbral, PISO, "k--", lw=1.0)
