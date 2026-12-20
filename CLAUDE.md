@@ -40,12 +40,15 @@ aparece, alguien más editó: volver a leer el archivo.
 
 | Subsección | Etiqueta | Script | Figura / tabla |
 |---|---|---|---|
-| 4.1 Sombrero mexicano (descenso de gradiente, paisaje de pérdida) | `sec:ejemplo-sombrero` | `visualizar_optimizacion_sombrero.py` | `fig:optimizacion-sombrero`, macros `\Sombrero*` |
+| 4.1 Función de Ricker (descenso de gradiente, paisaje de pérdida) | `sec:ejemplo-sombrero` | `visualizar_optimizacion_sombrero.py` | `fig:optimizacion-sombrero`, macros `\Sombrero*` |
 | 4.2 Función de Weierstrass (tasa $N^{-\alpha}$) | `sec:ejemplo-weierstrass` | `ejemplo_weierstrass.py` | `fig:weierstrass`, `tab:weierstrass-tasas`, macros `\NeuronasAjuste*` |
 | 4.3 Tamaño final SIR | `sec:ejemplo-sir` | `ejemplo_sir.py` | `fig:sir-superficies` |
 
 La introducción (`01-introduccion.tex`) y el resumen (`00-resumen.tex`) enumeran los
 ejemplos en ese mismo orden: si se reordena la sección, actualizar ambos.
+En el texto se dice **función de Ricker**, no "sombrero mexicano" (decisión del 20-dic-2026);
+"ondícula de Ricker" solo para el perfil $\psi$ de una variable. Los nombres internos
+(archivos, etiquetas y macros `Sombrero*`) se conservan.
 `ejemplo_fbm.py` y `ejemplo_sir_ruido.py` existen pero no están en el manuscrito.
 `generar_visualizaciones_sombrero_franke.py` es exploratorio (no está en el `Snakefile`).
 
