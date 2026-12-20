@@ -9,7 +9,7 @@ $$G(x)=\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^\top x+\theta_j),\qquad x\in I_2=[0,1]
 
 En los ejemplos de Weierstrass y SIR los pesos internos $(w_j,\theta_j)$ se eligen al azar
 (sigmoides empinadas cuyo hiperplano cruza el cuadrado) y los coeficientes $\alpha_j$ se
-obtienen por mínimos cuadrados; en el del sombrero mexicano se entrenan todos los parámetros
+obtienen por mínimos cuadrados; en el de la función de Ricker se entrenan todos los parámetros
 con Adam. El error se mide en norma del supremo sobre una malla más fina que la de ajuste.
 
 ## Ejemplos
@@ -18,13 +18,13 @@ Los tres primeros forman la sección 4 del artículo, en este orden:
 
 | Script | Función objetivo | Qué ilustra |
 |---|---|---|
-| `src/scripts/visualizar_optimizacion_sombrero.py` (4.1) | Sombrero mexicano $f(x)=\psi(\lVert x-c\rVert/s)$, $\psi(t)=(1-t^2)e^{-t^2/2}$ | Función **suave**; se entrenan todos los parámetros por **descenso de gradiente** (Adam, tasa coseno) y se dibuja el paisaje de pérdida en el plano PCA de la trayectoria. Requiere PyTorch |
+| `src/scripts/visualizar_optimizacion_sombrero.py` (4.1) | Función de Ricker $f(x)=\psi(\lVert x-c\rVert/s)$, $\psi(t)=(1-t^2)e^{-t^2/2}$ | Función **suave**; se entrenan todos los parámetros por **descenso de gradiente** (Adam, tasa coseno) y se dibuja el paisaje de pérdida en el plano PCA de la trayectoria. Requiere PyTorch |
 | `src/scripts/ejemplo_weierstrass.py` (4.2) | Función de Weierstrass $W(x)=\sum a^n\cos(3^n\pi x)$, $a\in\{0.3,0.5,0.7\}$ | Continua y **no diferenciable en ningún punto**: el error baja como $N^{-\alpha}$ ($\alpha$ = exponente de Hölder); red escalera construida a mano frente a mínimos cuadrados |
 | `src/scripts/ejemplo_sir.py` (4.3) | Tamaño final de una epidemia SIR con vacunación, $z(R_0,p)$ | **Modelo conocido** con solución exacta; no diferenciable sobre el umbral de inmunidad de rebaño $R_0(1-p)=1$, donde se concentra el error |
 | `src/scripts/linea_tiempo.py` | — | Figura 1: línea de tiempo de los teoremas de aproximación |
 | `src/scripts/ejemplo_fbm.py` | Superficie browniana fraccionaria, $H\in\{0.8,0.5,0.3\}$ | Continua y **rugosa**; no está en el manuscrito |
 | `src/scripts/ejemplo_sir_ruido.py` | $z(R_0,p)$ con **ruido** de una encuesta serológica | **Sobreajuste**; no está en el manuscrito |
-| `src/scripts/generar_visualizaciones_sombrero_franke.py` | Sombrero mexicano y función de Franke | Exploratorio (no está en el `Snakefile`) |
+| `src/scripts/generar_visualizaciones_sombrero_franke.py` | Función de Ricker y función de Franke | Exploratorio (no está en el `Snakefile`) |
 
 El tamaño final resuelve $z=(1-p)\bigl(1-e^{-R_0 z}\bigr)$, cuya solución es
 $z=(1-p)+W_0(-a e^{-a})/R_0$ con $a=R_0(1-p)$ si $a>1$, y $z=0$ si $a\le 1$

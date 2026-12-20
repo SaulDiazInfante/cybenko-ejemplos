@@ -1,5 +1,5 @@
 """Visualización del Descenso de Gradiente y Optimización de la Función de Pérdida
-para la aproximación del Sombrero Mexicano mediante una red de Cybenko.
+para la aproximación de la función de Ricker mediante una red de Cybenko.
 
 Muestra la evolución morfológica en R^2 -> R (Fila 1) y el Paisaje de Pérdida como
 una Superficie 3D rigurosamente proyectada sobre la variedad PCA con barra de color
@@ -25,7 +25,7 @@ import paths  # noqa: E402
 torch.manual_seed(42)
 np.random.seed(42)
 
-# 1. Dominio y función objetivo (Sombrero Mexicano)
+# 1. Dominio y función objetivo (función de Ricker)
 n = 60
 g = np.linspace(0.0, 1.0, n)
 X1, X2 = np.meshgrid(g, g, indexing="ij")
@@ -388,7 +388,7 @@ def panel_leyenda_barra(fig, sub_ley, ax_land, ncol, shrink=0.85):
 
 
 titulos_ep = [
-    (Z_exact, "Objetivo $f(x_1,x_2)$\n(sombrero mexicano)"),
+    (Z_exact, "Objetivo $f(x_1,x_2)$\n(función de Ricker)"),
     (snapshots[0], "Época 0\n" + rf"$\Lambda = {historial_loss[0]:.3f}$"),
     (snapshots[80], "Época 80\n" + rf"$\Lambda = {historial_loss[80]:.4f}$"),
     (snapshots[799], "Época 800\n" + rf"$\Lambda = {historial_loss[-1]:.5f}$"),
