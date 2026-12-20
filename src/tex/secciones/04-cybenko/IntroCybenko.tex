@@ -14,13 +14,13 @@ $
 $. 
 
 \begin{teorema}[Cybenko, 1989]\label{thm:cybenko}
-Si $\sigma$ es continua y sigmoidal, $\mathcal{F}_\sigma$ es denso en $C(\In)$: para toda $f\in C(\In)$ y todo $\varepsilon>0$ existen $N$ y par\'ametros $\alpha_j,y_j,\theta_j$ tales que $\|G-f\|_\infty<\varepsilon$, con $G$ como en~\eqref{eq:red-cybenko}.
+Si $\sigma$ es sigmoidal, $\mathcal{F}_\sigma$ es denso en $C(\In)$. Es decir, para toda $f\in C(\In)$ y todo $\varepsilon>0$ existen $N$ y par\'ametros $\alpha_j,y_j,\theta_j$ tales que $\|G-f\|_\infty<\varepsilon$, con $G$ como en~\eqref{eq:red-cybenko}.
 \end{teorema}
 
  La siguiente propiedad es clave para la demostraci\'on del Teorema de Cybenko.
 
 \begin{definicion}[Funci\'on discriminatoria]\label{def:discriminatoria}
-Sea $\sigma:\R\to\R$ medible y acotada en cada intervalo acotado. Decimos que $\sigma$ es \emph{discriminatoria} en $\In$ si, para cada medida signada  $\mu$ en $\In$,
+Sea $\sigma:\R\to\R$ medible y acotada en cada intervalo acotado. Decimos que $\sigma$ es \emph{discriminatoria} en $\In$ si, para cada medida signada finita  $\mu$ en $\In$,
 \[
 \int_{\In}g\,d\mu=0\quad\forall g\in\mathcal F_{\sigma}^{1}
 \quad\Longrightarrow\quad \mu=0.
@@ -32,5 +32,5 @@ La hip\'otesis equivale a $\int_{\In}\sigma(y^\top x+\theta)\,d\mu(x)=0$ para to
 El esquema de la demostraci\'on del Teorema de Cybenko es el siguiente:
 \begin{enumerate}
 \item \emph{$\sigma$ continua y discriminatoria $\Rightarrow$ $\mathcal F_\sigma$ denso en $C(\In)$} (Lema~\ref{lem:densidad});
-\item \emph{$\sigma$ sigmoidal y medible $\Rightarrow$ $\sigma$ discriminatoria} (Lema~\ref{lem:sigmoides}).
+\item \emph{$\sigma$ sigmoidal $\Rightarrow$ $\sigma$ discriminatoria} (Lema~\ref{lem:sigmoides}).
 \end{enumerate}
