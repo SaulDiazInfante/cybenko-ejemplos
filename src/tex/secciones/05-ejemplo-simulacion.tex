@@ -1,6 +1,6 @@
 En esta sección ilustramos con tres ejemplos qué garantiza el teorema de
 Cybenko y qué deja sin responder. En la~\cref{sec:ejemplo-sombrero}
-aproximamos el sombrero mexicano, una función de clase $C^\infty$, y
+aproximamos la función de Ricker, de clase $C^\infty$, y
 entrenamos todos los parámetros de la red por descenso de gradiente para ver
 cómo se encuentran en la práctica. En la~\cref{sec:ejemplo-weierstrass}
 usamos la función de Weierstrass, continua pero no diferenciable en ningún
@@ -14,14 +14,14 @@ coeficientes $\alpha_j$ por mínimos cuadrados. El código de cada figura y
 tabla es público~\cite{DiazInfante2026codigo}.
 
 \subsection{
-    Cómo se encuentran los parámetros: el sombrero mexicano
+    Cómo se encuentran los parámetros: la función de Ricker
 }
     \label{sec:ejemplo-sombrero}
     \begin{figure}[!tb]
     	\centering
     	\includegraphics[width=\linewidth]{optimizacion-sombrero.pdf}
     	\caption{Entrenamiento de una red de Cybenko con $N=\num{64}$ sigmoides
-    		para aproximar el sombrero mexicano. Fila superior: la función
+    		para aproximar la función de Ricker. Fila superior: la función
     		objetivo $f$ y la red en las épocas $0$, $80$ y $800$, con el error
     		cuadrático medio $\Lambda$. Abajo a la izquierda: paisaje de pérdida
     		$\log_{10}\Lambda$ en el plano de las dos primeras componentes
@@ -43,7 +43,7 @@ tabla es público~\cite{DiazInfante2026codigo}.
     \providecommand{\SombreroPerdidaFinal}{?}%
     \providecommand{\SombreroVarianzaPCA}{?}%
     Entrenamos todos los parámetros por descenso de gradiente, como se hace en la
-    práctica, para aproximar el \emph{sombrero mexicano}
+    práctica, para aproximar la \emph{función de Ricker}
     
     \begin{equation}\label{eq:sombrero}
 	   f(x)
@@ -58,7 +58,8 @@ tabla es público~\cite{DiazInfante2026codigo}.
     $ y 
     $
         s=\num{0.18}
-    $ (ondícula de Ricker). 
+    $. El perfil $\psi$ es la ondícula de Ricker, usada en sismología; por su
+    forma, la gráfica de $f$ recuerda a un sombrero. 
     La función es de clase $C^\infty$ y radial, con un pico $f(c)=1$ rodeado de un 
     valle circular de profundidad $-2e^{-3/2}\approx\num{-0.45}$; 
     su constante de Lipschitz, $\approx\num{7.7}$, 

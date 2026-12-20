@@ -8,3 +8,45 @@
 % =====================================================================
 
 \todo{[Todos] Conclusiones y discusión.}
+% Borrador del 20-dic, por revisar entre los tres autores. Sin la tabla de
+% "quién demostró qué". Las macros \EpsWeierstrass y \NeuronasAjuste* se
+% cargan en 05-ejemplo-simulacion.tex.
+La demostración del teorema de Cybenko explica tanto su alcance como sus
+límites. Cada hipótesis cumple una función: la continuidad de $\sigma$ coloca a
+las redes en $C(\In)$, donde se aplican los teoremas de Hahn--Banach y de Riesz,
+y sus límites en $\pm\infty$ la hacen discriminatoria. Pero el argumento procede
+por contradicción: prueba que la red existe sin construirla. Por eso no indica
+cuántas neuronas usar ni cómo elegir sus parámetros.
+
+Los ejemplos numéricos muestran que estas dos preguntas son distintas. El número
+de neuronas depende de la regularidad de la función: según las tasas medidas, un
+error relativo de $\EpsWeierstrass$ pide unas \NeuronasAjusteA{} neuronas para la
+función de Weierstrass de clase $C^1$ y unas \NeuronasAjusteC{} para la más
+rugosa (\cref{sec:ejemplo-weierstrass}). El teorema cubre ambos casos, pero solo
+el primero es viable en la práctica. Encontrar los parámetros es otra dificultad:
+aun para una función suave como la de Ricker, el entrenamiento avanza
+despacio (\cref{sec:ejemplo-sombrero}). Además, el error no se reparte por igual:
+en la epidemia se concentra en el umbral de inmunidad de rebaño, justo donde más
+interesa la predicción (\cref{sec:ejemplo-sir}).
+
+Estos ejemplos tienen tres limitaciones. Usan funciones de una o dos variables,
+así que no muestran cómo crece el número de neuronas con la dimensión. Los datos
+no tienen ruido, por lo que medimos aproximación y no generalización. Por último,
+las tasas de la \cref{tab:weierstrass-tasas} corresponden a dos construcciones
+particulares, y otra elección de los pesos internos podría mejorarlas.
+
+Varios resultados posteriores responden en parte lo que el teorema deja abierto.
+La sigmoide no es esencial: basta una activación localmente acotada, continua por
+pedazos y no polinomial~\cite{Leshno1993}. Hay cotas del número de neuronas para
+funciones suaves~\cite{Barron1993,Mhaskar1996} y, en redes ReLU profundas, también
+para funciones que solo son continuas~\cite{Shen2022}. La profundidad puede
+reducir de manera exponencial el tamaño de la
+red~\cite{Eldan2016,Telgarsky2016}, y la universalidad se extiende a operadores
+no lineales~\cite{Chen1995,Lu2021}. Estos resultados tampoco garantizan que el
+descenso de gradiente encuentre la red cuya existencia aseguran.
+
+Para quien estudia análisis, el teorema muestra que Hahn--Banach, Riesz y Fourier
+bastan para responder una pregunta central del aprendizaje automático: qué
+funciones puede representar una red. Cuántas neuronas necesita y cómo
+encontrarlas son preguntas que siguen activas, y el código
+público~\cite{DiazInfante2026codigo} permite empezar a explorarlas.
