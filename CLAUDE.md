@@ -20,6 +20,7 @@ Autores: David Peña, Saúl Díaz Infante y David González. Reglas de la revist
   localmente lo que lista `overleaf.pull` en `showyourwork.yml` (todo `src/tex/` salvo
   `figures/` y `output/`): showyourwork se niega a sobrescribirlo y la sincronización se detiene.
 - **Código, datos y figuras aquí** (`src/scripts/`, `Snakefile`, `environment.yml`).
+- Borradores de texto aún no aprobados: `notas/` (fuera de `src/tex/`, no se sincroniza).
 - Al empezar: `git pull` y `gh run list --limit 3`.
 - Después de editar en Overleaf: `gh workflow run build.yml --ref main`, esperar
   (`gh run watch <id> --exit-status`) y `git pull`. El CI hace commits

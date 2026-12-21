@@ -1,0 +1,50 @@
+% Borrador de la sección 2.2 (archivo de Overleaf: secciones/03-contexto/ejemplo-juguete.tex)
+% Propuesto por SDI con Claude el 20-dic-2026; NO está en Overleaf todavía.
+% Responsable de la sección: David Peña (DP).
+% Decisiones abiertas:
+%   1. Se quitó la notación \ell_y(y'), \mathcal X, \mathcal Y (no se usa después);
+%      recuperarla si se activan las subsecciones comentadas.
+%   2. Título propuesto: "Modelos, pérdida y entrenamiento" (hoy "Un ejemplo de juguete").
+%   3. La 2.1 (Motivación) está vacía: propuesta, quitar el título.
+% Notas: se conserva \label{eq:loss_function-regression} (lo cita la sección 4.1);
+% eq:MSE desaparece (no se cita fuera); p = N(n+2) da los 256 parámetros de 4.1 (N=64, n=2).
+
+    En un problema de regresión se tienen $M$ datos $(x_m,y_m)$, con
+$x_m\in\mathbb{R}^n$ y $y_m\in\mathbb{R}$, y se busca una función que prediga
+$y$ a partir de $x$. Para ello se elige un \emph{modelo}
+$\mathfrak{m}:\mathbb{R}^n\times\Theta\to\mathbb{R}$, es decir, una familia de
+funciones $x\mapsto\mathfrak{m}(x;\boldsymbol\theta)$ que depende de un vector
+de parámetros $\boldsymbol\theta$ en un conjunto $\Theta\subset\mathbb{R}^p$.
+Por ejemplo:
+\begin{itemize}
+    \item en la regresión lineal,
+        $\mathfrak{m}(x;\boldsymbol\theta)=\boldsymbol\theta^\top x$, con $p=n$;
+    \item en la regresión exponencial, con $n=1$,
+        $\mathfrak{m}(x;\boldsymbol\theta)=a\,e^{bx}$ y
+        $\boldsymbol\theta=(a,b)$;
+    \item en una red de una capa oculta, $\mathfrak{m}$ es la función $G$
+        de~\eqref{eq:red-cybenko} y $\boldsymbol\theta$ reúne todos los
+        $\alpha_j$, $y_j$ y $\theta_j$, así que $p=N(n+2)$.
+\end{itemize}
+
+    Para comparar parámetros medimos el error de cada predicción con
+$(y_m-\mathfrak{m}(x_m;\boldsymbol\theta))^2$ y promediamos sobre los datos. Así
+se obtiene la \emph{función de pérdida}, en este caso el error cuadrático medio,
+\begin{equation}
+    \label{eq:loss_function-regression}
+    \Lambda(\boldsymbol\theta) = \frac{1}{M}\sum_{m=1}^{M}
+        \bigl(y_m-\mathfrak{m}(x_m;\boldsymbol\theta)\bigr)^2 .
+\end{equation}
+\emph{Entrenar} el modelo es buscar parámetros que la minimicen:
+\begin{equation}
+    \label{eq:DLObjective}
+    \boldsymbol\theta^*\in\arg\min_{\boldsymbol\theta\in\Theta}
+        \Lambda(\boldsymbol\theta).
+\end{equation}
+
+    La dificultad de~\eqref{eq:DLObjective} depende del modelo. Si
+$\mathfrak{m}$ es lineal en $\boldsymbol\theta$, es un problema de mínimos
+cuadrados. En una red, en cambio, $\Lambda$ no es convexa en general y se recurre
+a métodos iterativos, como el descenso de gradiente. Antes de buscar los
+parámetros conviene preguntar si el modelo puede aproximar la función buscada:
+eso es lo que responde el teorema de Cybenko.

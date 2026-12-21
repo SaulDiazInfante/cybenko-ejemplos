@@ -17,6 +17,13 @@ gh run list --limit 3         # ver el último build
 - Para forzar una sincronización: `gh workflow run build.yml --ref main`, esperar y `git pull`.
 - No escribir la marca de "saltar CI" en los mensajes de commit: GitHub no compila ese commit.
 
+## Para retomar (siguiente paso)
+
+1. **Sección 2.2:** el borrador corregido está en `notas/borrador-2.2.tex`, con las decisiones
+   abiertas en el encabezado (título, notación quitada, 2.1 vacía). Falta que SDI lo apruebe y
+   ponerlo en Overleaf con un `\todo{[DP] revisar}` para David Peña; luego CI + `git pull`.
+2. Seguir con la lista "Pendiente" de abajo.
+
 ## Estructura actual del artículo
 
 Resumen estructurado (~247 palabras) · 1 Introducción (págs. 2–4, con la línea de tiempo) ·
@@ -52,7 +59,7 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 - [ ] **Revisar entre los tres el borrador de Conclusiones** (sección 5).
 - [ ] **Escribir** la Motivación (2.1) y los Agradecimientos: están vacíos.
 - [ ] **Corregir la sección 2.2** (DP): índices de las sumas, $\mathcal Y=\mathbb R$,
-      $\mathfrak m$ y $\Theta$ sin definir, erratas y frase final.
+      $\mathfrak m$ y $\Theta$ sin definir, erratas y frase final. Borrador: `notas/borrador-2.2.tex`.
 - [ ] **Versión anónima para el envío** (la pide `src/tex/sahuarus.md`): sin autores, correos ni
       ORCID, sin apellidos en el encabezado y sin la cita ni los enlaces al repositorio.
 - [ ] Confirmar con SahuarUS que acepta el `.bst` modificado (DOI con enlace y en libros/misc);
