@@ -1960,7 +1960,7 @@ FUNCTION {format.doi}
 { this.to.prev.status
 this.status.std
 cap.yes 'status.cap :=
-"DOI: " doi *
+"DOI: \href{https://doi.org/" doi * "}{\nolinkurl{" * doi * "}}" *
 punct.no 'this.status.punct :=
 punct.period 'prev.status.punct :=
 space.normal 'this.status.space :=
@@ -2016,6 +2016,7 @@ if$
 format.address.publisher.date output
 format.volume output
 format.number output
+format.doi output			%% enlace DOI en libros
 format.note output
 format.url output
 fin.entry
@@ -2094,6 +2095,7 @@ format.volume output
 format.number output
 format.chapter output
 format.pages output
+format.doi output			%% enlace DOI en capítulos
 format.note output
 format.url output
 fin.entry
@@ -2173,6 +2175,7 @@ format.organization "organization" bibinfo.check output
 format.address "address" bibinfo.check output
 format.pages output
 format.date output
+format.doi output			%% enlace DOI en misc (arXiv)
 format.note output
 format.url output
 fin.entry
