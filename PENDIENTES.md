@@ -31,6 +31,8 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 - Borrador de Conclusiones y discusión en Overleaf, sin la tabla de "quién demostró qué".
 - Figura 4 (SIR): superficies sin aristas y rasterizadas; ya no salen grises en el PDF.
 - Bibliografía sin los 19 `url` que repetían el DOI.
+- DOI como enlaces a `https://doi.org/…` (cambio en `Sahuarus_IEEEtranS.bst`); ahora también
+  salen en libros, capítulos y `misc` (arXiv).
 - Sección 3 revisada en Overleaf: el Lema 4 ya pide $\sigma$ acotada.
 
 ## Hecho el 17 y 18-dic
@@ -53,6 +55,8 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
       $\mathfrak m$ y $\Theta$ sin definir, erratas y frase final.
 - [ ] **Versión anónima para el envío** (la pide `src/tex/sahuarus.md`): sin autores, correos ni
       ORCID, sin apellidos en el encabezado y sin la cita ni los enlaces al repositorio.
+- [ ] Confirmar con SahuarUS que acepta el `.bst` modificado (DOI con enlace y en libros/misc);
+      si no, revertir las 4 líneas de `format.doi`.
 - [ ] Encabezado de portada en la página donde empieza la bibliografía (pág. 14): quitarlo.
 - [ ] Lema 4: $s$ es a la vez la función $s(x)$ y la constante $\sup|\sigma|$; cambiar una.
 - [ ] Confirmar en Ricker (1953) la forma $(1-t^2)e^{-t^2/2}$.
