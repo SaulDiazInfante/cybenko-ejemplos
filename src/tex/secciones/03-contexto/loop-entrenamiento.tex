@@ -14,19 +14,23 @@ Una entrada $x\in\In=[0,1]^n$ se propaga hacia adelante a través de la capa ocu
 donde cada neurona calcula $\sigma(w_j^\top x+\theta_j)$, con $w_j\in\R^n$ y
 $\theta_j\in\R$, para $j=1,\dots,N$;
 estas activaciones se combinan linealmente en la capa de salida mediante los
-pesos $\alpha_j\in\R$ para producir una predicción $Y'$. Durante el entrenamiento,
-esta predicción se compara --mediante una función de pérdida-- contra los
-valores esperados del conjunto de entrenamiento, produciendo un valor de
-pérdida que el optimizador utiliza para actualizar los pesos
-$w_j,\theta_j,\alpha_j$. Este ciclo se repite hasta que la red aproxima
+pesos $\alpha_j\in\R$ para producir una predicción $G(x)$. Durante el
+entrenamiento, la red recibe los datos $x_m$ del conjunto de entrenamiento
+$\mathcal D=\{(x_m,y_m)\}_{m=1}^{M}$, con $y_m=f(x_m)$, y sus predicciones
+$G(x_m)$ se comparan --mediante una función de pérdida $\Lambda(\boldsymbol\theta)$--
+contra las etiquetas $y_m$. El optimizador utiliza el valor de la pérdida para
+actualizar los parámetros $\boldsymbol\theta=(w_j,\theta_j,\alpha_j)_{j=1}^{N}$.
+Cada recorrido completo por $\mathcal D$ se llama \emph{época}, y el ciclo se
+repite durante $K$ épocas, $k=0,\dots,K-1$, hasta que la red aproxima
 suficientemente bien la función objetivo, que es precisamente la pregunta que
 resuelve el Teorema de Cybenko: ¿puede una red de este tipo aproximar
 \emph{cualquier} función continua?
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{loop-entrenamiento.pdf}
+    \includegraphics[width=\textwidth]{ciclo-entrenamiento.pdf}
     \caption{Relación entre la red \emph{shallow}, la función de pérdida y el
-    optimizador durante el entrenamiento. Adaptada de \cite{Chollet2021}.}
+    optimizador durante el entrenamiento. Adaptada de~\cite{Chollet2021}, con la
+    notación de~\cite{Spiliopoulos2025}.}
     \label{fig:loop-entrenamiento}
 \end{figure}
