@@ -88,6 +88,16 @@ rule optimizacion_sombrero:
         "python src/scripts/visualizar_optimizacion_sombrero.py"
 
 
+rule ciclo_entrenamiento:
+    input:
+        "src/scripts/ciclo_entrenamiento.py",
+        "src/scripts/ciclo_entrenamiento.tex",
+    output:
+        [FIG + "ciclo-entrenamiento" + ext for ext in (".pdf", ".svg", ".eps", ".png")],
+    shell:
+        "python src/scripts/ciclo_entrenamiento.py"
+
+
 # showyourwork resuelve todas las imágenes con la primera carpeta de
 # \graphicspath (figures/). Los logos de la plantilla y las figuras hechas
 # a mano (figuras/) se copian ahí para que el flujo las encuentre.
@@ -113,5 +123,5 @@ rule figura_a_mano:
         "cp {input} {output}"
 
 
-ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > linea_tiempo > optimizacion_sombrero > logo_plantilla > figura_a_mano
+ruleorder: ejemplo_sir > ejemplo_fbm > ejemplo_sir_ruido > ejemplo_weierstrass > linea_tiempo > optimizacion_sombrero > ciclo_entrenamiento > logo_plantilla > figura_a_mano
 

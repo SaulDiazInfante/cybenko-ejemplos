@@ -32,3 +32,7 @@ src/tex/figures/*
 _to_delete/
 /build/
 .claude/settings.local.json
+
+# Vista previa local de la figura del ciclo de entrenamiento
+notas/figura-loop/build/
+notas/figura-loop/prueba-figura.pdf

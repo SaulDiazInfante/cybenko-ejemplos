@@ -1,0 +1,105 @@
+% Figura: el ciclo de entrenamiento (la exporta ciclo_entrenamiento.py) de una red con una capa oculta.
+% Rediseño (22-dic-2026) del diagrama de David Peña, adaptado de Chollet (2021).
+% Notación de la ec. (eq:red-cybenko): G(x) = sum_j alpha_j sigma(w_j^T x + theta_j),
+% con x en I_n = [0,1]^n, w_j en R^n y alpha_j, theta_j en R.
+% Tamaño: ancho de texto de SahuarUS (165.9 mm) y alto = ancho / phi.
+\documentclass[10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\definecolor{azul}{HTML}{DCE6F5}
+\definecolor{azulborde}{HTML}{3B5B8C}
+\definecolor{naranja}{HTML}{FBE3CF}
+\definecolor{naranjaborde}{HTML}{B5651D}
+\definecolor{gris}{HTML}{555555}
+
+\begin{document}
+\begin{tikzpicture}[
+    >={Stealth[length=2.2mm]},
+    flecha/.style={->, thick, draw=gris},
+    conexion/.style={draw=gris!70, line width=0.5pt},
+    entrada/.style={circle, draw=gris, thick, fill=white, minimum size=9.5mm,
+                    inner sep=0pt, font=\small},
+    oculta/.style={rectangle, rounded corners=4mm, draw=azulborde, thick,
+                   fill=azul, minimum height=8mm, minimum width=27mm,
+                   inner sep=2pt},
+    salida/.style={rectangle, rounded corners=3mm, draw=azulborde, thick,
+                   fill=azul, minimum height=14mm, inner xsep=4pt},
+    caja/.style={rectangle, rounded corners=2mm, draw=naranjaborde, thick,
+                 fill=naranja, align=center, minimum height=11mm,
+                 minimum width=30mm, inner sep=3pt},
+    etiqueta/.style={font=\small, text=gris},
+]
+% Fondo blanco que fija el tamaño exacto: 165.9 mm x 102.5 mm. Va pintado (no
+% \useasboundingbox) para que el EPS de Ghostscript no recorte los márgenes.
+% Va en la capa de fondo, debajo del marco punteado de la red.
+\begin{scope}[on background layer]
+  \fill[white] (0,0) rectangle (16.59,10.25);
+\end{scope}
+\useasboundingbox (0,0) rectangle (16.59,10.25);
+
+% --- Capa de entrada ---------------------------------------------------
+% Cada nodo es una coordenada del dato x_m = (x_{m,1}, ..., x_{m,n}) en I_n.
+\node[entrada] (x1) at (0.75,8.0) {$x_{m,1}$};
+\node[entrada] (x2) at (0.75,6.4) {$x_{m,2}$};
+\node at (0.75,5.0) {$\vdots$};
+\node[entrada] (xn) at (0.75,3.4) {$x_{m,n}$};
+
+% --- Capa oculta -------------------------------------------------------
+\node[oculta] (h1) at (4.3,8.0) {$\sigma(w_1^{\top}x+\theta_1)$};
+\node[oculta] (h2) at (4.3,6.4) {$\sigma(w_2^{\top}x+\theta_2)$};
+\node at (4.3,5.0) {$\vdots$};
+\node[oculta] (hN) at (4.3,3.4) {$\sigma(w_N^{\top}x+\theta_N)$};
+
+\foreach \i in {x1,x2,xn}
+  \foreach \j in {h1,h2,hN}
+    \draw[conexion] (\i) -- (\j.west);
+
+% --- Capa de salida ----------------------------------------------------
+% La salida muestra la suma que define G(x) (ec. eq:red-cybenko).
+\node[salida] (G) at (8.45,5.7)
+  {$\displaystyle\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^{\top}x+\theta_j)$};
+\draw[conexion] (h1.east) -- node[pos=0.45, above right=-1pt, font=\footnotesize] {$\alpha_1$} (G.west);
+\draw[conexion] (h2.east) -- node[pos=0.35, above, font=\footnotesize] {$\alpha_2$} (G.west);
+\draw[conexion] (hN.east) -- node[pos=0.45, below right=-1pt, font=\footnotesize] {$\alpha_N$} (G.west);
+
+% --- Marco de la red ---------------------------------------------------
+\begin{scope}[on background layer]
+  \node[draw=azulborde, dashed, thick, rounded corners=3mm, inner xsep=4mm,
+        inner ysep=4mm, fit=(h1)(hN)(G)] (red) {};
+\end{scope}
+\node[etiqueta, anchor=south] at (red.north)
+  {Red con una capa oculta: $G(x)$};
+
+% --- Ciclo de entrenamiento -------------------------------------------
+% Notación de datos, pérdida y actualización como en Spiliopoulos, Sowers y
+% Sirignano (2025), secs. 1.3 y 7.3: D = {(x_m, y_m)}, Lambda(theta), ec. (7.3).
+\node[caja] (datos) at (13.3,8.75)
+  {Datos de entrenamiento\\$\mathcal D=\{(x_m,y_m)\}_{m=1}^{M}$\\[1pt]
+   \footnotesize$y_m=f(x_m)$};
+\node[caja] (pred) at (13.3,5.7) {Predicción\\$G(x_m)$};
+\node[caja] (perdida) at (13.3,3.0)
+  {Función de pérdida\\\small$\Lambda(\boldsymbol\theta)=\frac{1}{M}\sum_{m=1}^{M}\bigl(y_m-G(x_m)\bigr)^2$};
+\node[caja] (opt) at (13.3,0.75)
+  {Optimizador\\$\boldsymbol\theta_{k+1}=\boldsymbol\theta_k-\eta_k\nabla_{\boldsymbol\theta}\Lambda(\boldsymbol\theta_k)$};
+\node[caja] (param) at (5.2,0.75)
+  {Parámetros $\boldsymbol\theta=(w_j,\theta_j,\alpha_j)_{j=1}^{N}$};
+
+\draw[flecha] (G) -- (pred);
+\draw[flecha] (pred) -- (perdida);
+% El dato x_m entra a la red por arriba; la etiqueta y_m va a la pérdida.
+\draw[flecha] (datos.north) -- ++(0,0.45) -| node[etiqueta, pos=0.75, right]
+  {$x_m\in I_n$} (x1.north);
+\draw[flecha] (datos.east) -- (16.25,0 |- datos.east) |- node[etiqueta, pos=0.3, left]
+  {$y_m$} (perdida.east);
+\draw[flecha] (perdida) -- node[etiqueta, right] {valor de la pérdida} (opt);
+\draw[flecha] (opt) -- node[etiqueta, above] {actualiza}
+  node[etiqueta, below] {época $k\to k+1$} (param);
+% Qué es una época (entrenamiento con todo D en cada paso, como en la sec. 4.1).
+\node[etiqueta, font=\footnotesize, align=center] at (9.3,1.8)
+  {una época: un recorrido\\por todo $\mathcal D$, $k=0,\dots,K-1$};
+\draw[flecha] (param) -- (red.south -| param);
+\end{tikzpicture}
+\end{document}

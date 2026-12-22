@@ -8,3 +8,7 @@ dependencies:
   - scipy=1.15
   - matplotlib=3.10
   - pytorch=2.7  # visualizar_optimizacion_sombrero.py (entrenamiento con Adam)
+  # ciclo_entrenamiento.py (TikZ -> PDF, SVG, EPS y PNG)
+  - tectonic=0.17
+  - ghostscript=10
+  - pymupdf

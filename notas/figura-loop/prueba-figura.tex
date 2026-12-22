@@ -1,0 +1,65 @@
+% =====================================================================
+%  notas/figura-loop/prueba-figura.tex
+%  Vista previa local de la figura del ciclo de entrenamiento (sec. 2.2)
+%  con el preámbulo y la geometría reales del artículo (src/tex/estilo/).
+%  Compilar con:  make         (en esta carpeta)
+%  No se sincroniza con Overleaf: es solo para revisar la figura.
+% =====================================================================
+\documentclass[12pt,letterpaper,oneside]{book}
+
+% Los \input{estilo/...} se buscan en src/tex/ sin copiar nada.
+\makeatletter
+\def\input@path{{../../src/tex/}}
+\makeatother
+
+\input{estilo/paquetes}
+\newcommand{\encabezadotitulo}{El teorema de Cybenko}
+\newcommand{\encabezadoautores}{Peña, Díaz Infante y González}
+\input{estilo/sahuarus}
+\input{estilo/teoremas}
+\input{estilo/macros}
+
+% La figura compilada por el Makefile queda en build/.
+\graphicspath{{build/}{../../src/tex/estilo/logos/}}
+
+\begin{document}
+% Numeración como en el artículo: sección 2.2 y figura 2.
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\setcounter{section}{2}
+\setcounter{subsection}{1}
+\setcounter{figure}{1}
+
+\subsection{El loop de entrenamiento en machine learning}
+\label{sec:loop-entrenamiento}
+
+% Texto de David Peña; único cambio propuesto: G(x) en lugar de Y' (como en la figura).
+Antes de formalizar la construcción de una red neuronal, conviene fijar la idea
+intuitiva de cómo una red \emph{aprende}. La Figura~\ref{fig:loop-entrenamiento}
+ilustra este ciclo para una red \emph{shallow} (una sola capa oculta), que es el
+tipo de arquitectura que nos ocupará más adelante en el Teorema de Cybenko.
+
+Una entrada $x\in\In=[0,1]^n$ se propaga hacia adelante a través de la capa oculta,
+donde cada neurona calcula $\sigma(w_j^\top x+\theta_j)$, con $w_j\in\R^n$ y
+$\theta_j\in\R$, para $j=1,\dots,N$;
+estas activaciones se combinan linealmente en la capa de salida mediante los
+pesos $\alpha_j\in\R$ para producir una predicción $G(x)$. Durante el entrenamiento,
+esta predicción se compara --mediante una función de pérdida-- contra los
+valores esperados del conjunto de entrenamiento, produciendo un valor de
+pérdida que el optimizador utiliza para actualizar los pesos
+$w_j,\theta_j,\alpha_j$. Este ciclo se repite hasta que la red aproxima
+suficientemente bien la función objetivo, que es precisamente la pregunta que
+resuelve el Teorema de Cybenko: ¿puede una red de este tipo aproximar
+\emph{cualquier} función continua?
+
+\begin{figure}[!tb]
+    \centering
+    \includegraphics[width=\textwidth]{ciclo_entrenamiento.pdf}
+    \caption{Relación entre la red \emph{shallow}, la función de pérdida y el
+    optimizador durante el entrenamiento. Adaptada de \cite{Chollet2021}.}
+    \label{fig:loop-entrenamiento}
+\end{figure}
+
+\bibliographystyle{plain}
+\bibliography{../../src/tex/bibliografia/referencias}
+\end{document}
