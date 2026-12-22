@@ -10,10 +10,11 @@ intuitiva de cómo una red \emph{aprende}. La Figura~\ref{fig:loop-entrenamiento
 ilustra este ciclo para una red \emph{shallow} (una sola capa oculta), que es el
 tipo de arquitectura que nos ocupará más adelante en el Teorema de Cybenko.
 
-Una entrada $x\in\REAL^{n}$ se propaga hacia adelante a través de la capa oculta,
-donde cada neurona calcula $\sigma(w_j^\top x+\theta_j)$ para $j=1,\dots,N$;
+Una entrada $x\in\In=[0,1]^n$ se propaga hacia adelante a través de la capa oculta,
+donde cada neurona calcula $\sigma(w_j^\top x+\theta_j)$, con $w_j\in\R^n$ y
+$\theta_j\in\R$, para $j=1,\dots,N$;
 estas activaciones se combinan linealmente en la capa de salida mediante los
-pesos $\alpha_j$ para producir una predicción $Y'$. Durante el entrenamiento,
+pesos $\alpha_j\in\R$ para producir una predicción $Y'$. Durante el entrenamiento,
 esta predicción se compara --mediante una función de pérdida-- contra los
 valores esperados del conjunto de entrenamiento, produciendo un valor de
 pérdida que el optimizador utiliza para actualizar los pesos

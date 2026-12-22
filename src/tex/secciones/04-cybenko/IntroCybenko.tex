@@ -1,7 +1,7 @@
 En esta secci\'on, $n\ge 1$ y $\sigma:\R \to \R$ es una 
 funci\'on de activaci\'on fija. Denotamos por $\mathcal F_\sigma^1$
-el conjunto de las funciones $x \mapsto \alpha\,\sigma(y^\top x+\theta)$, con 
-$\alpha,\theta \in \mathbb{R}$ y $y\in\mathbb{R}^n$, y por
+el conjunto de las funciones $x \mapsto \alpha\,\sigma(w^\top x+\theta)$, con 
+$\alpha,\theta \in \mathbb{R}$ y $w\in\mathbb{R}^n$, y por
 \[
     \mathcal F_\sigma=\operatorname{span}\mathcal F_\sigma^1
 \]
@@ -14,7 +14,7 @@ $
 $. 
 
 \begin{teorema}[Cybenko, 1989]\label{thm:cybenko}
-Si $\sigma$ es sigmoidal, $\mathcal{F}_\sigma$ es denso en $C(\In)$. Es decir, para toda $f\in C(\In)$ y todo $\varepsilon>0$ existen $N$ y par\'ametros $\alpha_j,y_j,\theta_j$ tales que $\|G-f\|_\infty<\varepsilon$, con $G$ como en~\eqref{eq:red-cybenko}.
+Si $\sigma$ es sigmoidal, $\mathcal{F}_\sigma$ es denso en $C(\In)$. Es decir, para toda $f\in C(\In)$ y todo $\varepsilon>0$ existen $N$ y par\'ametros $\alpha_j,\theta_j\in\R$ y $w_j\in\R^n$ tales que $\|G-f\|_\infty<\varepsilon$, con $G$ como en~\eqref{eq:red-cybenko}.
 \end{teorema}
 
  La siguiente propiedad es clave para la demostraci\'on del Teorema de Cybenko.
@@ -27,7 +27,7 @@ Sea $\sigma:\R\to\R$ medible y acotada en cada intervalo acotado. Decimos que $\
 \]
 \end{definicion}
 
-La hip\'otesis equivale a $\int_{\In}\sigma(y^\top x+\theta)\,d\mu(x)=0$ para todos $y\in\mathbb R^n$, $\theta\in\R$. No toda funci\'on de activaci\'on es discriminatoria. Si $\sigma(t)=t$, $n=1$, la medida $\mu=\delta_0+\delta_1-2\delta_{1/2}$ sobre $I_1$ cumple $\mu(I_1)=0$ y  $\int_0^1t\,d\mu=0$, as\'{\i} que $\int_0^1(yt+\theta)\,d\mu=0$ para todos $y,\theta$, aunque $\mu\ne0$. 
+La hip\'otesis equivale a $\int_{\In}\sigma(w^\top x+\theta)\,d\mu(x)=0$ para todos $w\in\mathbb R^n$, $\theta\in\R$. No toda funci\'on de activaci\'on es discriminatoria. Si $\sigma(t)=t$, $n=1$, la medida $\mu=\delta_0+\delta_1-2\delta_{1/2}$ sobre $I_1$ cumple $\mu(I_1)=0$ y  $\int_0^1t\,d\mu=0$, as\'{\i} que $\int_0^1(wt+\theta)\,d\mu=0$ para todos $w,\theta\in\R$, aunque $\mu\ne0$. 
 
 El esquema de la demostraci\'on del Teorema de Cybenko es el siguiente:
 \begin{enumerate}

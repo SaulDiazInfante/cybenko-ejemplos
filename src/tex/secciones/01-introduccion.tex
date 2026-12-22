@@ -4,14 +4,14 @@ una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$. Las redes
 neuronales lo hacen con una familia de funciones muy sencilla: una red de una
 capa oculta con $N$ neuronas tiene la forma
 \begin{equation}\label{eq:red-cybenko}
-	\red{x} = \sum_{j=1}^{N} \alpha_j\, \sigma\bigl(y_j^{\top} x + \theta_j\bigr),
+	\red{x} = \sum_{j=1}^{N} \alpha_j\, \sigma\bigl(w_j^{\top} x + \theta_j\bigr),
 	\qquad x\in\In=[0,1]^n,
 \end{equation}
-donde $y_j\in\R^n$ y $\alpha_j,\theta_j\in\R$ son los parámetros de la red y
+donde $w_j\in\R^n$ y $\alpha_j,\theta_j\in\R$ son los parámetros de la red y
 $\sigma$ es una función sigmoidal: continua, con $\sigma(t)\to 1$ cuando
 $t\to\infty$ y $\sigma(t)\to 0$ cuando $t\to-\infty$. El ejemplo más común es
 la función logística $\sigma(t)=1/(1+e^{-t})$. Cada neurona produce un
-escalón suave que sube en la dirección $y_j$, y la red suma esos escalones con
+escalón suave que sube en la dirección $w_j$, y la red suma esos escalones con
 pesos $\alpha_j$.
 
     Estas redes, y sus versiones con muchas capas, han resuelto problemas que

@@ -19,15 +19,15 @@ Si $\sigma$ es medible y acotada, con $\lim_{t\to-\infty}\sigma(t)=0$ y $\lim_{t
 \begin{proof}
 Sea $\mu\in\mathcal M(\In)$ tal que $\int_{\In}g\,d\mu=0$ para toda $g\in\mathcal F_\sigma^1$, es decir,
 \begin{equation}\label{annihilate}
-    \int_{\In}\sigma(y^\top x+\theta)\,d\mu(x)=0\qquad\forall y\in
+    \int_{\In}\sigma(w^\top x+\theta)\,d\mu(x)=0\qquad\forall w\in
     \mathbb{R}^n,\ \forall\theta\in
     \R.
 \end{equation}
-Fijemos $y,\theta$ y pongamos $s(x)=y^\top x+\theta$,
+Fijemos $w,\theta$ y pongamos $s(x)=w^\top x+\theta$,
 \[
-H_{y,\theta}=\{x\in\In:s(x)>0\},\qquad P_{y,\theta}=\{x\in\In:s(x)=0\}.
+H_{w,\theta}=\{x\in\In:s(x)>0\},\qquad P_{w,\theta}=\{x\in\In:s(x)=0\}.
 \]
-Para cada $c\in\R$ y cada entero $k\ge1$, la ecuaci\'on \eqref{annihilate} se cumple con  $ky$ y $k\theta+c$, por lo que
+Para cada $c\in\R$ y cada entero $k\ge1$, la ecuaci\'on \eqref{annihilate} se cumple con  $kw$ y $k\theta+c$, por lo que
 \[
 \int_{\In}\sigma(k\,s(x)+c)\,d\mu(x)=0.
 \]
@@ -39,41 +39,41 @@ en el caso $s(x)=0$ la sucesi\'on es constante.
 
 Si $s=\sup_{t\in\R}|\sigma(t)|$, entonces $|\sigma(k\,s(x)+c)|\le s$ y la constante $s$ es integrable porque $|\mu|(\In)<\infty$. El Teorema de convergencia dominada (A2) implica
 \begin{equation}\label{half-id}
-0=\mu(H_{y,\theta})+\sigma(c)\,\mu(P_{y,\theta}).
+0=\mu(H_{w,\theta})+\sigma(c)\,\mu(P_{w,\theta}).
 \end{equation}
 Por hip\'otesis, los l\'{\i}mites al infinito de $\sigma$ son $0$ y $1$, entonces existen $c_1,c_2$ con $\sigma(c_1)\ne\sigma(c_2)$. Restando \eqref{half-id} para esos valores,
 \[
-(\sigma(c_1)-\sigma(c_2))\,\mu(P_{y,\theta})=0,
+(\sigma(c_1)-\sigma(c_2))\,\mu(P_{w,\theta})=0,
 \]
-de modo que $\mu(P_{y,\theta})=0$ y, por \eqref{half-id}, $\mu(H_{y,\theta})=0$, para todos $y,\theta$.
+de modo que $\mu(P_{w,\theta})=0$ y, por \eqref{half-id}, $\mu(H_{w,\theta})=0$, para todos $w\in\R^n$, $\theta\in\R$.
 
 
-Ahora fijemos $y$ y sea $\nu_y$ la medida imagen de $\mu$ bajo $T_y:\In\to\R$ dada por $T_y(x)=y^\top x$. Es decir,
+Ahora fijemos $w\in\R^n$ y sea $\nu_w$ la medida imagen de $\mu$ bajo $T_w:\In\to\R$ dada por $T_w(x)=w^\top x$. Es decir,
 \[
-\nu_y(E)=\mu(T_y^{-1}(E)),\qquad E\in\mathcal B(\mathbb R).
+\nu_w(E)=\mu(T_w^{-1}(E)),\qquad E\in\mathcal B(\mathbb R).
 \]
 Para cada $a\in\R$,
 \[
-T_y^{-1}((a,\infty))=\{x\in\In:y^\top x-a>0\}=H_{y,-a}.
+T_w^{-1}((a,\infty))=\{x\in\In:w^\top x-a>0\}=H_{w,-a}.
 \]
-Luego $\nu_y((a,\infty))=\mu(H_{y,-a})=0$ y, por (A6), $\nu_y=0$.
+Luego $\nu_w((a,\infty))=\mu(H_{w,-a})=0$ y, por (A6), $\nu_w=0$.
 
 Aplicamos ahora la F\'ormula de cambio de variable (A5) con $g=\cos$ y $g=\sen$,
 \[
-\int_{\In}\cos(y^\top x)\,d\mu(x)=\int_\R\cos u\,d\nu_y(u)
+\int_{\In}\cos(w^\top x)\,d\mu(x)=\int_\R\cos u\,d\nu_w(u)
 =0,
 \]
 y
 \[
-\int_{\In}\sen(y^\top x)\,d\mu(x)=\int_\R\sen u\,d\nu_y(u)=0,
+\int_{\In}\sen(w^\top x)\,d\mu(x)=\int_\R\sen u\,d\nu_w(u)=0,
 \]
-ya que  $\nu_y=0$. Por lo tanto,
+ya que  $\nu_w=0$. Por lo tanto,
 \begin{align*}
-\widehat\mu(y)&=\frac{1}{(2\pi)^{n/2}}\int_{\In}e^{-iy^\top x}\,d\mu(x)\\
-&=\frac{1}{(2\pi)^{n/2}}\Bigl(\int_{\In}\cos(y^\top x)\,d\mu(x)-i\int_{\In}\sen(y^\top x)\,d\mu(x)\Bigr)\\
+\widehat\mu(w)&=\frac{1}{(2\pi)^{n/2}}\int_{\In}e^{-iw^\top x}\,d\mu(x)\\
+&=\frac{1}{(2\pi)^{n/2}}\Bigl(\int_{\In}\cos(w^\top x)\,d\mu(x)-i\int_{\In}\sen(w^\top x)\,d\mu(x)\Bigr)\\
 &=0.
 \end{align*}
-Como $y$ es arbitrario, la inyectividad de la transformada de Fourier (A7) implica $\mu=0$. Esto prueba que $\sigma$ es discriminatoria.
+Como $w\in\R^n$ es arbitrario, la inyectividad de la transformada de Fourier (A7) implica $\mu=0$. Esto prueba que $\sigma$ es discriminatoria.
 \end{proof}
 
 Finalmente, si $\sigma$ es sigmoidal, es continua y, por tener l\'{\i}mites finitos en $\pm\infty$, es acotada; por el Lema~4 es discriminatoria. Luego, por el Lema~3, $\mathcal F_\sigma$ es denso en $C(\In)$. Esto demuestra el Teorema de Cybenko.
