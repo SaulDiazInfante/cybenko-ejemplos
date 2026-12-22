@@ -3,42 +3,50 @@
 %  Responsable: David Peña
 % =====================================================================
 
+Para visualizar la intuición considere el siguiente ejercicio. Construir una red neuronal $\mathfrak{m}$ tal que aproxime la función de distribución de la distribución normal estándar. 
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    En un problema de regresión $\mathcal{X}=\mathbb{R}^d$ y 
-$\mathcal{Y}\in \mathbb{R}$, entonces, 
-$\mathfrak{m}:\mathbb{R}^d \times \Theta \to \mathbb{R}$. Por lo general, este 
-problema resuelve minimizando el error cuadrático medio 
-\begin{equation}
-    \label{eq:MSE}
-    MSE(\theta) = \dfrac{1}{M}\sum_{i=1}^M (y_m-f(x_m;\theta))^2,
-\end{equation}
-donde la función $f$ dota al problema de nombres conocidos como regresión 
-lineal 
 $$
-    f(x;\theta) = \theta^\top x.\mathcal{X}\in \mathbb{R}^d, \theta\in \mathbb{R}^d
-$$ 
-o exponencial ($f(x;\theta) = a\exp(bx)$) cuando $\mathcal{X}\in \mathbb{R}$.
+    F(x) = \dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^x\exp\left(-\dfrac{1}{2}t^2\right)\mathrm{d}t.
+$$
 
-    Reescribiendo el problema bajo la nociones que estamos trabajando. El error 
-de predicción esta dado por $\ell_y(y') = (y-y')^2$, la función $f$ es nuestro 
-modelo $f(x_m,\theta) = \mathfrak{m}(x_m;\theta)$ y nuestra función de pérdida 
-es la siguiente 
-\begin{equation}
-    \label{eq:loss_function-regression}
-    \Lambda(\theta) = \dfrac{1}{M}\sum_{i=1}^M (y_m - \mathfrak{m}(x_m;\theta))^2.
-\end{equation}
-En general, buscamos los parámetros $\theta^*\in\Theta$ que minimizan la
-función de pérdida,
-% Ecuación traída de 03-contexto/problema-aprendizaje.tex (comentado en main.tex)
-\begin{equation}
-    \label{eq:DLObjective}
-    \theta^* = \arg \min_{\theta'\in\Theta}\Lambda(\theta').
-\end{equation}
-Viendo el problema de regresión como un caso especial de \eqref{eq:DLObjective}. 
+Como nuestro interés esta en calcular $\mathcal{P}(Z\leq x)$ basta aproximarla en el intervalo $[-4, 4]$. 
 
-    En general, un problema de optimización puede cambiar según la forma en 
-que medimos el error de nuestra aproximación $\Lambda(\theta)$ y como encontrar 
-el modelo $\mathfrak{m}$ óptimo consiste en eso. Dedicaremos la siguiente 
-sección a profundizar en el error 
+\subsection{Conjunto de Datos}
+
+En general, para calcular probabilidades de una distribución normal estándar, sin uso de computadora, se realiza con una tabla donde fueron previamente calculados.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Distribución normal estándar acumulada
+             $\Phi(z)=P(Z\leq z)$.}
+    \label{tab:extract_normal_estandar}
+    \begin{tabular}{c|ccccc}
+        \toprule
+        $z$ & $0.00$ & $0.01$ & $0.02$ & $0.03$ & $0.04$ \\
+        \midrule
+        0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 \\
+        0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 \\
+        0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 \\
+        0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 \\
+        0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 \\
+        0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Muestra de una tabla para calcular probabilidades de una distribución normal estándar}
+\end{table}
+
+Por ejemplo, para calcular $\mathcal{P}(Z\leq 0.52)$ cruzamos en \ref{tab:extract_normal_estandar} el renglon, columna que la suma nos de $0.52$ obteniendo $0.6985$. 
+
+Entonces, a partir de la Figura $\ref{fig:loop-entrenamiento}$, vemos que los datos de entrada serán los valores que cruzamos en la tabla, esperando el dato obtenido al cruzar. Esto podemos verlo con 
+
+$$
+    0.52 \to \text{Figura \ref{fig:loop-entrenamiento}} \to 0.6985.
+$$
+
+Con la red neuronal esperamos algo parecido
+$$
+    x \to \mathfrak{m}(x;\Theta) \to y.
+$$
+
+Pero usando la función que genero la tabla. 
+Entonces, los datos que usaremos para entrenar la red neuronal será una partición de 10 puntos del intervalo $[-4,4]$ y el resultado esperado estará dado calculando la integral en los puntos de interés. 

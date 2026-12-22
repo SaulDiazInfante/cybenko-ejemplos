@@ -1,0 +1,31 @@
+% =====================================================================
+%  secciones/03-contexto/loop-entrenamiento.tex
+%  Responsable: David Peña
+% =====================================================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    Antes de formalizar la construcción de una red neuronal, conviene fijar la idea
+intuitiva de cómo una red \emph{aprende}. La Figura~\ref{fig:loop-entrenamiento}
+ilustra este ciclo para una red \emph{shallow} (una sola capa oculta), que es el
+tipo de arquitectura que nos ocupará más adelante en el Teorema de Cybenko.
+
+Una entrada $x\in\REAL^{n}$ se propaga hacia adelante a través de la capa oculta,
+donde cada neurona calcula $\sigma(w_j^\top x+\theta_j)$ para $j=1,\dots,N$;
+estas activaciones se combinan linealmente en la capa de salida mediante los
+pesos $\alpha_j$ para producir una predicción $Y'$. Durante el entrenamiento,
+esta predicción se compara --mediante una función de pérdida-- contra los
+valores esperados del conjunto de entrenamiento, produciendo un valor de
+pérdida que el optimizador utiliza para actualizar los pesos
+$w_j,\theta_j,\alpha_j$. Este ciclo se repite hasta que la red aproxima
+suficientemente bien la función objetivo, que es precisamente la pregunta que
+resuelve el Teorema de Cybenko: ¿puede una red de este tipo aproximar
+\emph{cualquier} función continua?
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{loop-entrenamiento.pdf}
+    \caption{Relación entre la red \emph{shallow}, la función de pérdida y el
+    optimizador durante el entrenamiento. Adaptada de \cite{Chollet2021}.}
+    \label{fig:loop-entrenamiento}
+\end{figure}
