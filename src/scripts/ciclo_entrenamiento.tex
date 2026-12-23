@@ -21,8 +21,8 @@
     flecha/.style={->, thick, draw=gris},
     conexion/.style={draw=gris!70, line width=0.5pt},
     arista/.style={conexion, -{Stealth[length=1.6mm, width=1.2mm]}, shorten >=0.4pt},
-    entrada/.style={circle, draw=gris, thick, fill=white, minimum size=9.5mm,
-                    inner sep=0pt, font=\small},
+    entrada/.style={rectangle, rounded corners=3mm, draw=gris, thick,
+                    fill=white, inner xsep=4pt, inner ysep=3pt},
     oculta/.style={rectangle, rounded corners=4mm, draw=azulborde, thick,
                    fill=azul, minimum height=8mm, minimum width=27mm,
                    inner sep=2pt},
@@ -42,27 +42,24 @@
 \useasboundingbox (0,0) rectangle (16.59,10.25);
 
 % --- Capa de entrada ---------------------------------------------------
-% Cada nodo es una coordenada del dato x_m = (x_{m,1}, ..., x_{m,n}) en I_n.
-\node[entrada] (x1) at (0.75,8.0) {$x_{m,1}$};
-\node[entrada] (x2) at (0.75,6.4) {$x_{m,2}$};
-\node at (0.75,5.0) {$\vdots$};
-\node[entrada] (xn) at (0.75,3.4) {$x_{m,n}$};
+% Un solo nodo para el dato x_m = (x_{m,1}, ..., x_{m,n})^T en I_n (vector
+% columna, como en w_j^T x), centrado a la altura de la salida G.
+\node[entrada, font=\small] (x) at (1.3,5.7)
+  {$x_m=\begin{pmatrix}x_{m,1}\\ \vdots\\ x_{m,n}\end{pmatrix}$};
 
 % --- Capa oculta -------------------------------------------------------
-\node[oculta] (h1) at (4.3,8.0) {$\sigma(w_1^{\top}x+\theta_1)$};
-\node[oculta] (h2) at (4.3,6.4) {$\sigma(w_2^{\top}x+\theta_2)$};
-\node at (4.3,5.0) {$\vdots$};
-\node[oculta] (hN) at (4.3,3.4) {$\sigma(w_N^{\top}x+\theta_N)$};
+\node[oculta] (h1) at (4.8,8.0) {$\sigma(w_1^{\top}x+\theta_1)$};
+\node[oculta] (h2) at (4.8,6.4) {$\sigma(w_2^{\top}x+\theta_2)$};
+\node at (4.8,5.0) {$\vdots$};
+\node[oculta] (hN) at (4.8,3.4) {$\sigma(w_N^{\top}x+\theta_N)$};
 
-% Grafo dirigido: cada entrada x_{m,i} llega a cada neurona oculta; las puntas
-% de las tres aristas que llegan a una neurona se separan verticalmente.
-\foreach \i/\dy in {x1/0.14,x2/0,xn/-0.14}
-  \foreach \j in {h1,h2,hN}
-    \draw[arista] (\i.east) -- ($(\j.west)+(0,\dy)$);
+% Grafo dirigido: el dato x_m llega a cada neurona oculta.
+\foreach \j in {h1,h2,hN}
+  \draw[arista] (x.east) -- (\j.west);
 
 % --- Capa de salida ----------------------------------------------------
 % La salida muestra la suma que define G(x) (ec. eq:red-cybenko).
-\node[salida] (G) at (8.45,5.7)
+\node[salida] (G) at (8.6,5.7)
   {$\displaystyle\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^{\top}x+\theta_j)$};
 \draw[arista] (h1.east) -- node[pos=0.45, above right=-1pt, font=\footnotesize] {$\alpha_1$} ($(G.west)+(0,0.14)$);
 \draw[arista] (h2.east) -- node[pos=0.35, above, font=\footnotesize] {$\alpha_2$} (G.west);
@@ -94,7 +91,7 @@
 \draw[flecha] (pred) -- (perdida);
 % El dato x_m entra a la red por arriba; la etiqueta y_m va a la pérdida.
 \draw[flecha] (datos.north) -- ++(0,0.45) -| node[etiqueta, pos=0.75, right]
-  {$x_m\in I_n$} (x1.north);
+  {$x_m\in I_n$} (x.north);
 \draw[flecha] (datos.east) -- (16.25,0 |- datos.east) |- node[etiqueta, pos=0.3, left]
   {$y_m$} (perdida.east);
 \draw[flecha] (perdida) -- node[etiqueta, right] {valor de la pérdida} (opt);
