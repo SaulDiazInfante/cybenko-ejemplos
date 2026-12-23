@@ -1,6 +1,6 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 20-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 18 páginas
+Estado al 22-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 20 páginas
 (rama `main-pdf`).
 
 ## Cómo retomar
@@ -19,10 +19,14 @@ gh run list --limit 3         # ver el último build
 
 ## Para retomar (siguiente paso)
 
-1. **Sección 2.2:** el borrador corregido está en `notas/borrador-2.2.tex`, con las decisiones
-   abiertas en el encabezado (título, notación quitada, 2.1 vacía). Falta que SDI lo apruebe y
-   ponerlo en Overleaf con un `\todo{[DP] revisar}` para David Peña; luego CI + `git pull`.
-2. Seguir con la lista "Pendiente" de abajo.
+1. **"¿" sale como "£" en el PDF del CI** (p. ej. "£puede una red…" al final de 2.2, pág. 6);
+   en Overleaf sale bien. Probablemente afecta todos los "¿" del artículo. Investigar la
+   compilación de showyourwork/tectonic (codificación o `fontenc`) antes de enviar.
+2. **Sección 2.2–2.4 (DP):** David reescribió 2.2 el 21–22-dic y ya usa la figura nueva. Faltan
+   en 2.3–2.4: intervalo $[-4,4]$ en vez de $I_1$, la red escrita $\mathfrak m$ (unificar con
+   $G$), pie de tabla duplicado, "cruzamos en 1" sin "Tabla~" y erratas ("esta", "renglon").
+   `notas/borrador-2.2.tex` quedó en parte superado por esa versión: revisarlo contra Overleaf.
+3. Seguir con la lista "Pendiente" de abajo.
 
 ## Estructura actual del artículo
 
@@ -30,6 +34,23 @@ Resumen estructurado (~247 palabras) · 1 Introducción (págs. 2–4, con la l�
 2 Contexto (redes, notación, ejemplo de juguete) · 3 Teorema de Cybenko (preliminares y
 demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass, 4.3 SIR
 (págs. 9–13) · 5 Conclusiones y discusión (borrador) · Agradecimientos (vacío) · Apéndice.
+
+## Hecho el 22-dic
+
+- **Figura 2 (ciclo de entrenamiento) rehecha en TikZ**: fuente `src/scripts/ciclo_entrenamiento.tex`,
+  exportada por `src/scripts/ciclo_entrenamiento.py` (regla `ciclo_entrenamiento`) a
+  `src/tex/figures/ciclo-entrenamiento.{pdf,svg,eps,png}` (tectonic + Ghostscript + PyMuPDF;
+  165.9 × 102.5 mm). Vista previa local: `make` en `notas/figura-loop/`.
+  - Red como grafo dirigido: un nodo $x_m=(x_{m,1},\dots,x_{m,n})^{\top}$, $m=1,\dots,M$;
+    neuronas $\sigma(w_j^{\top}x_m+\theta_j)$; salida $\sum_j\alpha_j\sigma(w_j^{\top}x_m+\theta_j)$.
+  - Ciclo con la notación de Spiliopoulos et al. (2025): $\mathcal D=\{(x_m,y_m)\}_{m=1}^M$,
+    $\Lambda(\boldsymbol\theta)$, $\boldsymbol\theta_{k+1}=\boldsymbol\theta_k-\eta_k\nabla\Lambda$, épocas $k=0,\dots,K-1$.
+  - En Overleaf: `\includegraphics{ciclo-entrenamiento.pdf}`, pie "Adaptada de Chollet2021, con la
+    notación de Spiliopoulos2025" y párrafo de 2.2 con $\mathcal D$, $y_m$ y épocas.
+- **Pesos con $w$ en todo el artículo** (antes $y$): introducción (`eq:red-cybenko`), enunciado
+  del teorema y demostración (17 cambios); $x\in I_n=[0,1]^n$, $w_j\in\mathbb R^n$, $\alpha_j,\theta_j\in\mathbb R$.
+- Arreglos del CI: `\includegraphics` sin extensión (MissingInputException) y un "ret" suelto
+  antes de `\documentclass` en `main.tex`.
 
 ## Hecho el 20-dic
 
@@ -58,8 +79,13 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 
 - [ ] **Revisar entre los tres el borrador de Conclusiones** (sección 5).
 - [ ] **Escribir** la Motivación (2.1) y los Agradecimientos: están vacíos.
-- [ ] **Corregir la sección 2.2** (DP): índices de las sumas, $\mathcal Y=\mathbb R$,
-      $\mathfrak m$ y $\Theta$ sin definir, erratas y frase final. Borrador: `notas/borrador-2.2.tex`.
+- [ ] **Corregir 2.3–2.4** (DP): ver "Para retomar", punto 2.
+- [ ] Referencia `eq:loss_function-regression` en 4.1 sale "??": su etiqueta está en
+      `problema-aprendizaje.tex`, comentado en `main.tex`. Quitar la referencia o la etiqueta.
+- [ ] Quitar de Overleaf `figuras/loop-entrenamiento.pdf` (ya no se usa).
+- [ ] Locales sin seguimiento: `src/scripts/loop_entrenamiento.{tex,pdf}` (versión vieja de la
+      figura 2) y `src/tex/main.pdf`; moverlos a `_to_delete/` si nadie los usa.
+- [ ] `notas/figura-loop/prueba-figura.tex`: su párrafo no tiene la redacción final de 2.2.
 - [ ] **Versión anónima para el envío** (la pide `src/tex/sahuarus.md`): sin autores, correos ni
       ORCID, sin apellidos en el encabezado y sin la cita ni los enlaces al repositorio.
 - [ ] Confirmar con SahuarUS que acepta el `.bst` modificado (DOI con enlace y en libros/misc);
@@ -77,7 +103,7 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 - [ ] Verificar contra las fuentes: enunciado del teorema de Hardy, entrada Weierstrass1872,
       capítulos de Folland (5 y 7), lo que se afirma de Lu et al. (ancho n+4, L^1) y
       Shen, Yang y Zhang (módulo de continuidad). Fecha del libro de la AMS (2025 o 2026).
-- [ ] Bajar a 17 páginas si hace falta: hoy la bibliografía ocupa unos 2/3 de la pág. 18.
+- [ ] Revisar la extensión: el PDF pasó de 18 a 20 páginas con la sección 2 de DP.
 - [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
       tag `v1.0` + DOI de Zenodo, `CITATION.cff` y licencia del código (el repo no tiene).
 - [ ] Antes de enviar: si la revista pide figuras sueltas, generar una versión PNG de la
