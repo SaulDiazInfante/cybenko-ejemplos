@@ -20,6 +20,7 @@
     >={Stealth[length=2.2mm]},
     flecha/.style={->, thick, draw=gris},
     conexion/.style={draw=gris!70, line width=0.5pt},
+    arista/.style={conexion, -{Stealth[length=1.6mm, width=1.2mm]}, shorten >=0.4pt},
     entrada/.style={circle, draw=gris, thick, fill=white, minimum size=9.5mm,
                     inner sep=0pt, font=\small},
     oculta/.style={rectangle, rounded corners=4mm, draw=azulborde, thick,
@@ -53,17 +54,19 @@
 \node at (4.3,5.0) {$\vdots$};
 \node[oculta] (hN) at (4.3,3.4) {$\sigma(w_N^{\top}x+\theta_N)$};
 
-\foreach \i in {x1,x2,xn}
+% Grafo dirigido: cada entrada x_{m,i} llega a cada neurona oculta; las puntas
+% de las tres aristas que llegan a una neurona se separan verticalmente.
+\foreach \i/\dy in {x1/0.14,x2/0,xn/-0.14}
   \foreach \j in {h1,h2,hN}
-    \draw[conexion] (\i) -- (\j.west);
+    \draw[arista] (\i.east) -- ($(\j.west)+(0,\dy)$);
 
 % --- Capa de salida ----------------------------------------------------
 % La salida muestra la suma que define G(x) (ec. eq:red-cybenko).
 \node[salida] (G) at (8.45,5.7)
   {$\displaystyle\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^{\top}x+\theta_j)$};
-\draw[conexion] (h1.east) -- node[pos=0.45, above right=-1pt, font=\footnotesize] {$\alpha_1$} (G.west);
-\draw[conexion] (h2.east) -- node[pos=0.35, above, font=\footnotesize] {$\alpha_2$} (G.west);
-\draw[conexion] (hN.east) -- node[pos=0.45, below right=-1pt, font=\footnotesize] {$\alpha_N$} (G.west);
+\draw[arista] (h1.east) -- node[pos=0.45, above right=-1pt, font=\footnotesize] {$\alpha_1$} ($(G.west)+(0,0.14)$);
+\draw[arista] (h2.east) -- node[pos=0.35, above, font=\footnotesize] {$\alpha_2$} (G.west);
+\draw[arista] (hN.east) -- node[pos=0.45, below right=-1pt, font=\footnotesize] {$\alpha_N$} ($(G.west)+(0,-0.14)$);
 
 % --- Marco de la red ---------------------------------------------------
 \begin{scope}[on background layer]
