@@ -48,10 +48,10 @@
   {$x_m=\begin{pmatrix}x_{m,1}\\ \vdots\\ x_{m,n}\end{pmatrix}$};
 
 % --- Capa oculta -------------------------------------------------------
-\node[oculta] (h1) at (4.8,8.0) {$\sigma(w_1^{\top}x+\theta_1)$};
-\node[oculta] (h2) at (4.8,6.4) {$\sigma(w_2^{\top}x+\theta_2)$};
+\node[oculta] (h1) at (4.8,8.0) {$\sigma(w_1^{\top}x_m+\theta_1)$};
+\node[oculta] (h2) at (4.8,6.4) {$\sigma(w_2^{\top}x_m+\theta_2)$};
 \node at (4.8,5.0) {$\vdots$};
-\node[oculta] (hN) at (4.8,3.4) {$\sigma(w_N^{\top}x+\theta_N)$};
+\node[oculta] (hN) at (4.8,3.4) {$\sigma(w_N^{\top}x_m+\theta_N)$};
 
 % Grafo dirigido: el dato x_m llega a cada neurona oculta.
 \foreach \j in {h1,h2,hN}
@@ -60,7 +60,7 @@
 % --- Capa de salida ----------------------------------------------------
 % La salida muestra la suma que define G(x) (ec. eq:red-cybenko).
 \node[salida] (G) at (8.6,5.7)
-  {$\displaystyle\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^{\top}x+\theta_j)$};
+  {$\displaystyle\sum_{j=1}^{N}\alpha_j\,\sigma(w_j^{\top}x_m+\theta_j)$};
 \draw[arista] (h1.east) -- node[pos=0.45, above right=-1pt, font=\footnotesize] {$\alpha_1$} ($(G.west)+(0,0.14)$);
 \draw[arista] (h2.east) -- node[pos=0.35, above, font=\footnotesize] {$\alpha_2$} (G.west);
 \draw[arista] (hN.east) -- node[pos=0.45, below right=-1pt, font=\footnotesize] {$\alpha_N$} ($(G.west)+(0,-0.14)$);
