@@ -6,6 +6,11 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,mexico]{babel}
+% El CI de GitHub compila con tectonic (XeTeX): con fuentes T1, los signos de
+% apertura salen como otros caracteres (libra esterlina, a con ogonek).
+\usepackage{newunicodechar}
+\newunicodechar{¿}{\textquestiondown}
+\newunicodechar{¡}{\textexclamdown}
 
 % --- Tablas
 \usepackage{booktabs}

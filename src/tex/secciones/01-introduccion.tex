@@ -106,38 +106,37 @@ Bishop y Bishop~\cite{Bishop2024}. Se dirigen sobre todo a estudiantes de
 posgrado e investigadores, y suponen conocidos los resultados de análisis
 funcional que usa la prueba de Cybenko.
 
-\paragraph{Nuestro propósito}
+%\paragraph{Nuestro propósito}
+    Este trabajo se dirige a lectores con uno o dos cursos de análisis real y
+tiene dos objetivos. El primero es presentar, en español, una demostración
+autocontenida del teorema de Cybenko a partir de resultados clásicos. Para
+hacerla más legible, adaptamos los teoremas de Hahn--Banach y de Riesz y la
+inyectividad de la transformada de Fourier a lo que la prueba necesita. Además,
+organizamos la prueba original en dos lemas, cada uno con su demostración
+detallada.
 
-    Este trabajo se dirige a lectores con formación de licenciatura y tiene dos
-propósitos. El primero es presentar en español una demostración autocontenida
-del teorema de Cybenko, a partir de resultados clásicos. Adaptamos los de
-Hahn--Banach, Riesz y Fourier a lo que la prueba necesita, y organizamos la
-prueba original en dos lemas con demostración detallada. Así, un estudiante con
-uno o dos cursos de análisis real puede seguirla.
-
-    El segundo es mostrar la utilidad del teorema con tres ejemplos numéricos,
-que sugieren cómo la irregularidad de una función afecta el ajuste de la red por
-optimización. La función de Ricker, que es suave, ilustra la convergencia del
-entrenamiento. La función de Weierstrass, continua pero no diferenciable en
-ningún punto, muestra que una función más irregular requiere más neuronas. El
-tamaño final de una epidemia con vacunación es una aplicación clásica en dos
-variables, donde el error se concentra en la curva en que la función no es
-diferenciable. El código que genera cada figura y cada tabla es
+    El segundo objetivo es mostrar la utilidad del teorema con tres ejemplos
+numéricos. En conjunto, sugieren cómo la irregularidad de una función afecta el
+ajuste de la red por optimización. La función de Ricker, que es suave, ilustra
+la convergencia del entrenamiento. La de Weierstrass, continua pero no
+diferenciable en ningún punto, muestra que una función más irregular requiere
+más neuronas. El tercer ejemplo es una aplicación clásica en dos variables: el
+tamaño final de una epidemia con vacunación. En él, el error se concentra en la
+curva donde la función no es diferenciable. El código que genera cada figura y cada tabla es
 público~\cite{DiazInfante2026codigo}.
 
-\paragraph{Resultados principales}
-    Organizamos la demostración del teorema en dos lemas: las redes son densas
-si la activación es continua y discriminatoria (Lema~\ref{lem:densidad}), y toda
-función sigmoidal es discriminatoria (Lema~\ref{lem:sigmoides}). En los
-ejemplos, el descenso de gradiente encuentra una red precisa para la función de
-Ricker tras \num{800} épocas (\cref{sec:ejemplo-sombrero}). Para la función de
-Weierstrass, el error uniforme decae aproximadamente como $N^{-\alpha}$, donde
-$\alpha$ es su exponente de Hölder. Reducir el error a la mitad exige entonces
-multiplicar el número de neuronas por $2^{1/\alpha}$
-(\cref{sec:ejemplo-weierstrass}). Una red con $N=\num{512}$ neuronas reproduce
-el tamaño final de la epidemia. Su error se concentra en el umbral de inmunidad
-de rebaño, donde la función deja de ser diferenciable
-(\cref{sec:ejemplo-sir}).
+%\paragraph{Resultados principales}
+    El primer lema muestra que las redes son densas si la activación es continua
+y discriminatoria (Lema~\ref{lem:densidad}); el segundo, que toda función
+sigmoidal es discriminatoria (Lema~\ref{lem:sigmoides}). En los
+ejemplos, el descenso de gradiente encuentra una red precisa para la función 
+de Ricker tras \num{800} épocas (\cref{sec:ejemplo-sombrero}). Para la 
+de Weierstrass, el error uniforme decae aproximadamente como 
+$N^{-\alpha}$, donde $\alpha$ es su exponente de Hölder. Reducir el error a 
+la mitad exige entonces multiplicar el número de neuronas por $2^{1/\alpha}$
+(\cref{sec:ejemplo-weierstrass}). Para la epidemia basta una red con
+$N=\num{512}$ neuronas, y la curva donde se concentra el error es el umbral de
+inmunidad de rebaño (\cref{sec:ejemplo-sir}).
 
     La \cref{sec:contexto} presenta las redes neuronales, su notación y un
 ejemplo sencillo; la \cref{sec:cybenko} reúne los resultados preliminares y
