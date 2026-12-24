@@ -1,16 +1,15 @@
-En esta sección ilustramos con tres ejemplos qué garantiza el teorema de
-Cybenko y qué deja sin responder. En la~\cref{sec:ejemplo-sombrero}
-aproximamos la función de Ricker, de clase $C^\infty$, y
-entrenamos todos los parámetros de la red por descenso de gradiente para ver
-cómo se encuentran en la práctica. En la~\cref{sec:ejemplo-weierstrass}
-usamos la función de Weierstrass, continua pero no diferenciable en ningún
-punto, para medir cómo decae el error al aumentar el número de neuronas.
-Por último, en la~\cref{sec:ejemplo-sir} aplicamos el teorema a la
-epidemiología: aproximamos el tamaño final de una epidemia SIR con
-vacunación, una función de dos variables que no es diferenciable sobre una
-curva, y vemos dónde se concentra el error. En estos dos últimos ejemplos no usamos
-descenso de gradiente: fijamos los pesos internos al azar y ajustamos los
-coeficientes $\alpha_j$ por mínimos cuadrados. El código de cada figura y
+En esta sección mostramos la utilidad del teorema de Cybenko con tres ejemplos.
+En conjunto, sugieren cómo la irregularidad de una función afecta el ajuste de
+la red por optimización. En la~\cref{sec:ejemplo-sombrero} aproximamos la
+función de Ricker, de clase $C^\infty$: entrenamos todos los parámetros por
+descenso de gradiente y seguimos la convergencia. En
+la~\cref{sec:ejemplo-weierstrass} usamos la función de Weierstrass, continua
+pero no diferenciable en ningún punto, para medir cómo decae el error al
+aumentar el número de neuronas. En la~\cref{sec:ejemplo-sir} desarrollamos una
+aplicación clásica: el tamaño final de una epidemia con vacunación. Es una
+función de dos variables que no es diferenciable sobre una curva, y ahí se
+concentra el error. En los dos últimos ejemplos fijamos los pesos internos al
+azar y ajustamos los coeficientes $\alpha_j$ por mínimos cuadrados. El código de cada figura y
 tabla es público~\cite{DiazInfante2026codigo}.
 
 \subsection{
