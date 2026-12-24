@@ -19,10 +19,10 @@ gh run list --limit 3         # ver el último build
 
 ## Para retomar (siguiente paso)
 
-1. **Sección 2.2–2.4 (DP):** David reescribió 2.2 el 21–22-dic y ya usa la figura nueva. Faltan
-   en 2.3–2.4: intervalo $[-4,4]$ en vez de $I_1$, la red escrita $\mathfrak m$ (unificar con
-   $G$), pie de tabla duplicado, "cruzamos en 1" sin "Tabla~" y erratas ("esta", "renglon").
-   `notas/borrador-2.2.tex` quedó en parte superado por esa versión: revisarlo contra Overleaf.
+1. **Secciones 2.3 y 2.4 (DP):** la lista de correcciones y un texto completo ya corregido están en
+   `notas/correcciones-2.3-2.4.md`. Falta que David Peña los apruebe y decida si el ejemplo termina
+   con una red entrenada y si 2.4 conserva su encabezado. No está aplicado en Overleaf.
+   `notas/borrador-2.2.tex` quedó en parte superado por la 2.2 actual: revisarlo contra Overleaf.
 2. Seguir con la lista "Pendiente" de abajo.
 
 ## Estructura actual del artículo
@@ -30,7 +30,8 @@ gh run list --limit 3         # ver el último build
 Resumen estructurado (247 palabras; máximo 250) · 1 Introducción (págs. 2–4, con la línea de tiempo) ·
 2 Contexto (redes, notación, ejemplo de juguete) · 3 Teorema de Cybenko (preliminares y
 demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass, 4.3 SIR
-(págs. 9–13) · 5 Conclusiones y discusión (borrador) · Agradecimientos (vacío) · Apéndice.
+(págs. 9–13) · 5 Conclusiones y discusión (borrador) · Declaración sobre el uso de IA (borrador) ·
+Agradecimientos (vacío) · Apéndice.
 
 ## Hecho el 23-dic (texto, en Overleaf)
 
@@ -45,6 +46,10 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 - **"¿" salía como "£" en el PDF del CI**: tectonic usa XeTeX y, con fuentes T1, el código de "¿" es "£".
   Arreglo con `newunicodechar` en `estilo/paquetes.tex` ("¿" y "¡"). Con ese motor también fallan
   « » “ ” – — escritos directamente: usar `<<`, `>>`, ``` `` ```, `''`, `--` y `---`.
+- **Sección 4 (inicio), Conclusiones y "Estado del arte"** alineados con ese enfoque. Las Conclusiones
+  siguen pendientes de revisión por los tres.
+- **Declaración de diligencia sobre el uso de IA**, sin número, entre Conclusiones y Agradecimientos
+  (marco 4D de Dakan y Feller, `Dakan2025`). Es un borrador con `\todo`.
 - Sección 4.1: quitado el `\eqref{eq:loss_function-regression}` que salía "??".
 
 ## Hecho el 22-dic
@@ -94,8 +99,10 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 - [ ] **Corregir 2.3–2.4** (DP): ver "Para retomar", punto 1.
 - [ ] Que David González revise el párrafo nuevo de los preliminares y confirme con el artículo
       original que la división en dos lemas ya está en Cybenko (1989).
-- [ ] Alinear las Conclusiones y el inicio de la sección 4 con el enfoque del 23-dic: aún dicen
-      "qué deja sin responder" y "no indica cuántas neuronas usar".
+- [ ] **Declaración de diligencia sobre el uso de IA** (`secciones/07-diligencia-ia.tex`): resolver sus
+      cuatro `\todo`. Los tres: confirmar autoría de las ideas, confidencialidad, otras herramientas de
+      IA y la revisión final. DG: uso de IA en la demostración. DP: uso de IA en la sección 2.
+- [ ] Preguntar a SahuarUS si tiene política o formato para declarar el uso de IA.
 - [ ] Quitar de Overleaf `figuras/loop-entrenamiento.pdf` (ya no se usa).
 - [ ] Locales sin seguimiento: `src/scripts/loop_entrenamiento.{tex,pdf}` (versión vieja de la
       figura 2) y `src/tex/main.pdf`; moverlos a `_to_delete/` si nadie los usa.
