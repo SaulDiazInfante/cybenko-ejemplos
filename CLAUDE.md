@@ -72,7 +72,11 @@ En el texto se dice **función de Ricker**, no "sombrero mexicano" (decisión de
    dependían del número de hilos; se usa `CosineAnnealingLR` y la figura del CI coincide
    con la local (pérdida final 1.8e-4, varianza PCA 98.1 %).
 6. Los números que cita el texto salen de macros que escriben los scripts en
-   `src/tex/output/`; no escribirlos a mano en el `.tex`.
+   `src/tex/output/`; no escribirlos a mano en el `.tex`. Excepción: las 800 épocas y las 512
+   neuronas van a mano en el resumen, la introducción, la sección 4 y las conclusiones.
+7. **Caracteres en el CI**: tectonic usa XeTeX con fuentes T1. "¿" y "¡" salían como "£" y "ą"; lo
+   arregla `newunicodechar` en `estilo/paquetes.tex` (no quitarlo). « » “ ” – — escritos
+   directamente también fallan: usar los comandos de LaTeX.
 
 ## Estilo
 
@@ -81,6 +85,9 @@ En el texto se dice **función de Ricker**, no "sombrero mexicano" (decisión de
 - Redacción: guía de A. Wallwork, *English for Writing Research Papers* (3.ª ed., 2023);
   resumen estructurado (contexto, objetivo, método, resultados, conclusiones), máximo 250
   palabras, sin abreviaturas ni referencias.
+- Enfoque acordado (23-dic-2026): demostración autocontenida a partir de resultados clásicos
+  adaptados, en dos lemas; los ejemplos sugieren cómo la irregularidad de la función afecta el ajuste
+  por optimización. No plantearlo como lo que el teorema "deja sin responder". Oraciones cortas.
 - Citar `Folland1999` (cap. 5 Hahn–Banach, cap. 7 Riesz) cuando se mencionen esos teoremas;
   confirmar números de teorema con el libro antes de enviar.
 - Notación: pérdida $\Lambda(\boldsymbol\theta)$; red `eq:red-cybenko`; `\num{}`/`\qty{}` de siunitx.

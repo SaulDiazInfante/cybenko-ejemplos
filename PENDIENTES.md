@@ -1,6 +1,6 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 23-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 20 páginas
+Estado al 23-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 21 páginas
 (rama `main-pdf`).
 
 ## Cómo retomar
@@ -23,7 +23,11 @@ gh run list --limit 3         # ver el último build
    `notas/correcciones-2.3-2.4.md`. Falta que David Peña los apruebe y decida si el ejemplo termina
    con una red entrenada y si 2.4 conserva su encabezado. No está aplicado en Overleaf.
    `notas/borrador-2.2.tex` quedó en parte superado por la 2.2 actual: revisarlo contra Overleaf.
-2. Seguir con la lista "Pendiente" de abajo.
+2. **SDI, sin esperar a nadie:** confirmar el párrafo "Creación" de la declaración de IA, escribir los
+   agradecimientos y el financiamiento, y cotejar con el libro los números de Folland que faltan.
+3. **DP:** además del punto 1, escribir la Motivación (2.1) e indicar si usó IA en la sección 2.
+4. **DG:** revisar el párrafo nuevo de los preliminares e indicar si usó IA en la demostración.
+5. **Los tres:** revisar las Conclusiones. Luego, seguir con la lista "Pendiente" de abajo.
 
 ## Estructura actual del artículo
 
@@ -128,7 +132,8 @@ Agradecimientos (vacío) · Apéndice.
 - [ ] Decidir el autor de la referencia del código (hoy solo S. Díaz Infante; ¿los tres?).
 - [ ] Cotejar con el libro o el artículo: Folland 1.16, 2.24, 3.4, 10.1 y pág. 88; Mhaskar (1996),
       fórmula $\varepsilon^{-n/r}$ (solo se leyó el resumen). Lo demás se cotejó el 23-dic (ver arriba).
-- [ ] Revisar la extensión: el PDF pasó de 18 a 20 páginas con la sección 2 de DP.
+- [ ] Revisar la extensión: el PDF pasó de 18 a 20 páginas con la sección 2 de DP y a 21 con la
+      declaración de uso de IA.
 - [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
       tag `v1.0` + DOI de Zenodo, `CITATION.cff` y licencia del código (el repo no tiene).
 - [ ] Antes de enviar: si la revista pide figuras sueltas, generar una versión PNG de la
