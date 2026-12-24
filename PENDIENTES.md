@@ -1,6 +1,6 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 22-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 20 páginas
+Estado al 23-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 20 páginas
 (rama `main-pdf`).
 
 ## Cómo retomar
@@ -19,21 +19,33 @@ gh run list --limit 3         # ver el último build
 
 ## Para retomar (siguiente paso)
 
-1. **"¿" sale como "£" en el PDF del CI** (p. ej. "£puede una red…" al final de 2.2, pág. 6);
-   en Overleaf sale bien. Probablemente afecta todos los "¿" del artículo. Investigar la
-   compilación de showyourwork/tectonic (codificación o `fontenc`) antes de enviar.
-2. **Sección 2.2–2.4 (DP):** David reescribió 2.2 el 21–22-dic y ya usa la figura nueva. Faltan
+1. **Sección 2.2–2.4 (DP):** David reescribió 2.2 el 21–22-dic y ya usa la figura nueva. Faltan
    en 2.3–2.4: intervalo $[-4,4]$ en vez de $I_1$, la red escrita $\mathfrak m$ (unificar con
    $G$), pie de tabla duplicado, "cruzamos en 1" sin "Tabla~" y erratas ("esta", "renglon").
    `notas/borrador-2.2.tex` quedó en parte superado por esa versión: revisarlo contra Overleaf.
-3. Seguir con la lista "Pendiente" de abajo.
+2. Seguir con la lista "Pendiente" de abajo.
 
 ## Estructura actual del artículo
 
-Resumen estructurado (~247 palabras) · 1 Introducción (págs. 2–4, con la línea de tiempo) ·
+Resumen estructurado (247 palabras; máximo 250) · 1 Introducción (págs. 2–4, con la línea de tiempo) ·
 2 Contexto (redes, notación, ejemplo de juguete) · 3 Teorema de Cybenko (preliminares y
 demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass, 4.3 SIR
 (págs. 9–13) · 5 Conclusiones y discusión (borrador) · Agradecimientos (vacío) · Apéndice.
+
+## Hecho el 23-dic (texto, en Overleaf)
+
+- **Resumen** revisado parte por parte con SDI; se quitó su `\todo`. Las 800 épocas y las 512
+  neuronas están escritas a mano: actualizarlas si cambian los scripts.
+- **Introducción**: párrafos 1 y 2, objetivos y resultados principales reescritos. Los encabezados
+  "Nuestro propósito" y "Resultados principales" están comentados. Enfoque acordado: demostración
+  autocontenida a partir de resultados clásicos adaptados, en dos lemas; los ejemplos sugieren cómo
+  la irregularidad afecta el ajuste por optimización (no hablar de lo que el teorema "deja sin responder").
+- Dato de citas en la introducción: Crossref, 11 685 el 23-dic-2026 (el texto dice "más de 11 000").
+- **Preliminares** (sección 3): párrafo nuevo que aclara que (A3), (A4) y (A7) se enuncian sin demostrar.
+- **"¿" salía como "£" en el PDF del CI**: tectonic usa XeTeX y, con fuentes T1, el código de "¿" es "£".
+  Arreglo con `newunicodechar` en `estilo/paquetes.tex` ("¿" y "¡"). Con ese motor también fallan
+  « » “ ” – — escritos directamente: usar `<<`, `>>`, ``` `` ```, `''`, `--` y `---`.
+- Sección 4.1: quitado el `\eqref{eq:loss_function-regression}` que salía "??".
 
 ## Hecho el 22-dic
 
@@ -79,9 +91,11 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 
 - [ ] **Revisar entre los tres el borrador de Conclusiones** (sección 5).
 - [ ] **Escribir** la Motivación (2.1) y los Agradecimientos: están vacíos.
-- [ ] **Corregir 2.3–2.4** (DP): ver "Para retomar", punto 2.
-- [ ] Referencia `eq:loss_function-regression` en 4.1 sale "??": su etiqueta está en
-      `problema-aprendizaje.tex`, comentado en `main.tex`. Quitar la referencia o la etiqueta.
+- [ ] **Corregir 2.3–2.4** (DP): ver "Para retomar", punto 1.
+- [ ] Que David González revise el párrafo nuevo de los preliminares y confirme con el artículo
+      original que la división en dos lemas ya está en Cybenko (1989).
+- [ ] Alinear las Conclusiones y el inicio de la sección 4 con el enfoque del 23-dic: aún dicen
+      "qué deja sin responder" y "no indica cuántas neuronas usar".
 - [ ] Quitar de Overleaf `figuras/loop-entrenamiento.pdf` (ya no se usa).
 - [ ] Locales sin seguimiento: `src/scripts/loop_entrenamiento.{tex,pdf}` (versión vieja de la
       figura 2) y `src/tex/main.pdf`; moverlos a `_to_delete/` si nadie los usa.
@@ -93,7 +107,7 @@ demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass
 - [ ] Encabezado de portada en la página donde empieza la bibliografía (pág. 14): quitarlo.
 - [ ] Lema 4: $s$ es a la vez la función $s(x)$ y la constante $\sup|\sigma|$; cambiar una.
 - [ ] Confirmar en Ricker (1953) la forma $(1-t^2)e^{-t^2/2}$.
-- [ ] `\todo` abiertos en el texto: [SDI] revisar el resumen estructurado; [DG] preliminares
+- [ ] `\todo` abiertos en el texto: [DG] preliminares
       y demostración (sección 3); [DG/DP] decidir si se usa el apéndice; [SDI] agradecimientos
       y financiamiento. Los de la sección 4 se quitaron al reformatearla el 18-dic, pero su
       redacción (sobre todo 4.1, Ricker) sigue pendiente de revisión por SDI/DP.
