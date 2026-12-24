@@ -50,6 +50,11 @@ Agradecimientos (vacío) · Apéndice.
   siguen pendientes de revisión por los tres.
 - **Declaración de diligencia sobre el uso de IA**, sin número, entre Conclusiones y Agradecimientos
   (marco 4D de Dakan y Feller, `Dakan2025`). Es un borrador con `\todo`.
+- **Referencias cotejadas**: Hardy (1916), Weierstrass (1872/1895), Lu et al. (2017), Shen, Yang y Zhang
+  (2022), libro de la AMS (2025, vol. 252), van Neerven 5.30, Folland caps. 5 y 7 (5.8, 7.8, 7.15, 7.17).
+  La división en dos partes es de Cybenko (su teorema 1 y su lema 1). Los autores deben confirmarlo.
+- **Barron corregido** (introducción y 4.2): acota el error cuadrático por $(2rC_f)^2/N$; el orden
+  $C_f/\sqrt N$ es el de la norma $L^2$.
 - Sección 4.1: quitado el `\eqref{eq:loss_function-regression}` que salía "??".
 
 ## Hecho el 22-dic
@@ -97,8 +102,7 @@ Agradecimientos (vacío) · Apéndice.
 - [ ] **Revisar entre los tres el borrador de Conclusiones** (sección 5).
 - [ ] **Escribir** la Motivación (2.1) y los Agradecimientos: están vacíos.
 - [ ] **Corregir 2.3–2.4** (DP): ver "Para retomar", punto 1.
-- [ ] Que David González revise el párrafo nuevo de los preliminares y confirme con el artículo
-      original que la división en dos lemas ya está en Cybenko (1989).
+- [ ] Que David González revise el párrafo nuevo de los preliminares.
 - [ ] **Declaración de diligencia sobre el uso de IA** (`secciones/07-diligencia-ia.tex`): resolver sus
       cuatro `\todo`. Los tres: confirmar autoría de las ideas, confidencialidad, otras herramientas de
       IA y la revisión final. DG: uso de IA en la demostración. DP: uso de IA en la sección 2.
@@ -113,7 +117,8 @@ Agradecimientos (vacío) · Apéndice.
       si no, revertir las 4 líneas de `format.doi`.
 - [ ] Encabezado de portada en la página donde empieza la bibliografía (pág. 14): quitarlo.
 - [ ] Lema 4: $s$ es a la vez la función $s(x)$ y la constante $\sup|\sigma|$; cambiar una.
-- [ ] Confirmar en Ricker (1953) la forma $(1-t^2)e^{-t^2/2}$.
+- [ ] Ricker (1953): falta ver el original. Wang (2015, doi 10.1093/gji/ggu384) le atribuye
+      $(1-\omega_p^2\tau^2/2)e^{-\omega_p^2\tau^2/4}$, que con $t=\omega_p\tau/\sqrt2$ es nuestra $\psi(t)$.
 - [ ] `\todo` abiertos en el texto: [DG] preliminares
       y demostración (sección 3); [DG/DP] decidir si se usa el apéndice; [SDI] agradecimientos
       y financiamiento. Los de la sección 4 se quitaron al reformatearla el 18-dic, pero su
@@ -121,9 +126,8 @@ Agradecimientos (vacío) · Apéndice.
 - [ ] Que David González revise la cota C N^-alfa de la red escalera y la dimensión fractal.
 - [ ] Que David Peña revise la condensación de su sección 2 en la introducción.
 - [ ] Decidir el autor de la referencia del código (hoy solo S. Díaz Infante; ¿los tres?).
-- [ ] Verificar contra las fuentes: enunciado del teorema de Hardy, entrada Weierstrass1872,
-      capítulos de Folland (5 y 7), lo que se afirma de Lu et al. (ancho n+4, L^1) y
-      Shen, Yang y Zhang (módulo de continuidad). Fecha del libro de la AMS (2025 o 2026).
+- [ ] Cotejar con el libro o el artículo: Folland 1.16, 2.24, 3.4, 10.1 y pág. 88; Mhaskar (1996),
+      fórmula $\varepsilon^{-n/r}$ (solo se leyó el resumen). Lo demás se cotejó el 23-dic (ver arriba).
 - [ ] Revisar la extensión: el PDF pasó de 18 a 20 páginas con la sección 2 de DP.
 - [ ] Antes de enviar: copia del .tex sin `\usepackage{showyourwork}` ni `\script{}`,
       tag `v1.0` + DOI de Zenodo, `CITATION.cff` y licencia del código (el repo no tiene).
