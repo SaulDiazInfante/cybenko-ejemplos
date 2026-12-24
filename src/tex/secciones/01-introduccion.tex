@@ -1,11 +1,12 @@
 %\paragraph{Tema y antecedentes}
-    Un algoritmo de aprendizaje automático (\emph{machine learning}) reconstruye
+    Un modelo de aprendizaje automático (\emph{machine learning}) reconstruye
 una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$. Las redes
-neuronales lo pueden hacer a partir de una una familia de funciones conocida como redes superficiales. Estas redes superficiales consntan de una capa oculta con $N$ neuronas. Para fijar ideas, denotemos con
-$w_j\in\R^n$ y $\alpha_j,\theta_j\in\R$ los parámetros de la red y
-$\sigma$ una función sigmoidal: continua, con $\sigma(t)\to 1$ cuando
-$t\to\infty$ y $\sigma(t)\to 0$ cuando $t\to-\infty$.
-
+neuronales pueden hacerlo con una familia de funciones conocida como
+\emph{redes superficiales}. Estas redes constan de una sola capa oculta con $N$ neuronas. Para fijar ideas, denotemos con $w_j\in\R^n$ y
+$\alpha_j,\theta_j\in\R$ los parámetros de la red, y con $\sigma$ una función
+sigmoidal: continua, con $\sigma(t)\to 1$ cuando $t\to\infty$ y
+$\sigma(t)\to 0$ cuando $t\to-\infty$. Una red superficial tiene entonces la
+forma
 \begin{equation}\label{eq:red-cybenko}
 	\red{x} = 
         \sum_{j=1}^{N} 
@@ -13,9 +14,9 @@ $t\to\infty$ y $\sigma(t)\to 0$ cuando $t\to-\infty$.
         \sigma\bigl(
             w_j^{\top} x + \theta_j
         \bigr),
-	\qquad x\in\In=[0,1]^n,
+	\qquad x\in\In=[0,1]^n.
 \end{equation}
-  El ejemplo más común es
+El ejemplo más común de $\sigma$ es
 la función logística $\sigma(t)=1/(1+e^{-t})$. Cada neurona produce un
 escalón suave que sube en la dirección $w_j$, y la red suma esos escalones con
 pesos $\alpha_j$.
@@ -23,13 +24,14 @@ pesos $\alpha_j$.
     Estas redes, y sus versiones con muchas capas, han resuelto problemas que
 parecían fuera de alcance, desde clasificar imágenes~\cite{Krizhevsky2012}
 hasta traducir textos~\cite{Vaswani2017}. El teorema de aproximación
-universal de Cybenko~\cite{Cybenko1989} justifica, al menos en principio, que
-puedan hacerlo: para toda $f\in\Cn$ y todo $\varepsilon>0$ existe una red $G$
-de la forma~\eqref{eq:red-cybenko} con $\normsup{G-f}<\varepsilon$. El
-artículo original es de los más citados del área: Crossref registra más de
-\num{11000} citas (consulta del 23 de diciembre de 2026). Para las
-redes neuronales, este resultado desempeña el papel que el teorema de
-Weierstrass desempeña para los polinomios.
+universal de Cybenko~\cite{Cybenko1989} explica, en parte, por qué es
+posible: para toda $f\in\Cn$ y todo $\varepsilon>0$ existe una red $G$
+de la forma~\eqref{eq:red-cybenko} con $\normsup{G-f}<\varepsilon$. Es
+decir, una sola capa oculta basta para aproximar cualquier función continua.
+Para las redes neuronales, este resultado desempeña el papel que el teorema de
+Weierstrass desempeña para los polinomios. El artículo original es de los más
+citados del área: Crossref registra más de \num{11000} citas (consulta del 23
+de diciembre de 2026).
 
 \paragraph{Estado del arte}
     En 1989, Hornik, Stinchcombe y White~\cite{Hornik1989} probaron que
@@ -106,31 +108,36 @@ funcional que usa la prueba de Cybenko.
 
 \paragraph{Nuestro propósito}
 
-    Este trabajo atiende los dos problemas anteriores para lectores con
-formación de licenciatura. Primero, reúne en un solo texto, y en español, el
-enunciado del teorema de Cybenko, los resultados de análisis funcional que
-usa su prueba y la demostración completa, de modo que un estudiante con uno o
-dos cursos de análisis real pueda seguirla. Segundo, ilustra con tres
-ejemplos numéricos qué garantiza el teorema y qué deja sin responder: la
-función de Ricker, que es suave y con la que seguimos el entrenamiento de
-la red; la función de Weierstrass, que no es diferenciable en ningún punto; y
-el tamaño final de una epidemia SIR con vacunación, una función de dos
-variables que no es diferenciable sobre una curva. 
-El código que genera cada figura y cada tabla es 
+    Este trabajo se dirige a lectores con formación de licenciatura y tiene dos
+propósitos. El primero es presentar en español una demostración autocontenida
+del teorema de Cybenko, a partir de resultados clásicos. Adaptamos los de
+Hahn--Banach, Riesz y Fourier a lo que la prueba necesita, y organizamos la
+prueba original en dos lemas con demostración detallada. Así, un estudiante con
+uno o dos cursos de análisis real puede seguirla.
+
+    El segundo es mostrar la utilidad del teorema con tres ejemplos numéricos,
+que sugieren cómo la irregularidad de una función afecta el ajuste de la red por
+optimización. La función de Ricker, que es suave, ilustra la convergencia del
+entrenamiento. La función de Weierstrass, continua pero no diferenciable en
+ningún punto, muestra que una función más irregular requiere más neuronas. El
+tamaño final de una epidemia con vacunación es una aplicación clásica en dos
+variables, donde el error se concentra en la curva en que la función no es
+diferenciable. El código que genera cada figura y cada tabla es
 público~\cite{DiazInfante2026codigo}.
 
 \paragraph{Resultados principales}
-    En el ejemplo de la función de Ricker, el descenso de gradiente encuentra una red
-precisa, pero avanza despacio por un valle mal condicionado de la función de
-pérdida (\cref{sec:ejemplo-sombrero}). Para la función de Weierstrass, el error 
-uniforme decae como $N^{-\alpha}$, donde $\alpha$ es su exponente de Hölder, así 
-que reducir el error a la mitad exige multiplicar el número de neuronas por 
-$2^{1/\alpha}$ (\cref{sec:ejemplo-weierstrass}). En el último ejemplo, una red con 
-$N=\num{512}$ neuronas reproduce el tamaño final de la epidemia, y su error se 
-concentra en el umbral de inmunidad de rebaño, donde la función deja de ser 
-diferenciable (\cref{sec:ejemplo-sir}). La
-existencia de la red no basta: importan también cuántas neuronas hacen falta
-y cómo encontrar sus parámetros.
+    Organizamos la demostración del teorema en dos lemas: las redes son densas
+si la activación es continua y discriminatoria (Lema~\ref{lem:densidad}), y toda
+función sigmoidal es discriminatoria (Lema~\ref{lem:sigmoides}). En los
+ejemplos, el descenso de gradiente encuentra una red precisa para la función de
+Ricker tras \num{800} épocas (\cref{sec:ejemplo-sombrero}). Para la función de
+Weierstrass, el error uniforme decae aproximadamente como $N^{-\alpha}$, donde
+$\alpha$ es su exponente de Hölder. Reducir el error a la mitad exige entonces
+multiplicar el número de neuronas por $2^{1/\alpha}$
+(\cref{sec:ejemplo-weierstrass}). Una red con $N=\num{512}$ neuronas reproduce
+el tamaño final de la epidemia. Su error se concentra en el umbral de inmunidad
+de rebaño, donde la función deja de ser diferenciable
+(\cref{sec:ejemplo-sir}).
 
     La \cref{sec:contexto} presenta las redes neuronales, su notación y un
 ejemplo sencillo; la \cref{sec:cybenko} reúne los resultados preliminares y
