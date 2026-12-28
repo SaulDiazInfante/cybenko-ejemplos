@@ -1,15 +1,4 @@
-% =====================================================================
-%  secciones/06-conclusiones.tex — Conclusiones y discusión
-%  Responsables: todos (coordina Saúl Díaz Infante)
-%  Acuerdo (reunión 10-dic): implicaciones y limitaciones del teorema
-%  (existencia sin arquitectura ni tasas), variantes y extensiones
-%  recientes (p. ej. estimaciones del número de neuronas dado epsilon),
-%  tabla actualizada de "quién demostró qué y en qué contexto".
-% =====================================================================
 
-% Borrador del 20-dic, por revisar entre los tres autores. Sin la tabla de
-% "quién demostró qué". Las macros \EpsWeierstrass y \NeuronasAjuste* se
-% cargan en 05-ejemplo-simulacion.tex.
 Presentamos una demostración autocontenida del teorema de Cybenko, organizada en
 dos lemas. Cada hipótesis cumple una función. La continuidad de $\sigma$ coloca
 a las redes en $C(\In)$, donde se aplican los teoremas de Hahn--Banach y de
@@ -23,28 +12,27 @@ Weierstrass de clase $C^1$ y unas \NeuronasAjusteC{} para la más irregular
 (\cref{sec:ejemplo-weierstrass}). El teorema cubre ambos casos, pero solo el
 primero es viable en la práctica. Para una función suave como la de Ricker, el
 descenso de gradiente encuentra una red precisa tras \num{800} épocas
-(\cref{sec:ejemplo-sombrero}). En la epidemia, el error se concentra en el
-umbral de inmunidad de rebaño, justo donde más interesa la predicción
+(\cref{sec:ejemplo-sombrero}). En el modelo de epidemia tipo SIR, 
+el error se concentra en el umbral de inmunidad de rebaño, 
+justo donde más interesa la predicción
 (\cref{sec:ejemplo-sir}).
 
-Estos ejemplos tienen tres limitaciones. Usan funciones de una o dos variables,
+    Estos ejemplos tienen tres limitaciones. Usan funciones de una o dos variables,
 así que no muestran cómo crece el número de neuronas con la dimensión. Los datos
 no tienen ruido, por lo que medimos aproximación y no generalización. Por último,
 las tasas de la \cref{tab:weierstrass-tasas} corresponden a dos construcciones
 particulares, y otra elección de los pesos internos podría mejorarlas.
 
-Varios resultados posteriores amplían el teorema.
+    Varios resultados posteriores amplían el teorema.
 La sigmoide no es esencial: basta una activación localmente acotada, continua por
 pedazos y no polinomial~\cite{Leshno1993}. Hay cotas del número de neuronas para
 funciones suaves~\cite{Barron1993,Mhaskar1996} y, en redes ReLU profundas, también
 para funciones que solo son continuas~\cite{Shen2022}. La profundidad puede
-reducir de manera exponencial el tamaño de la
-red~\cite{Eldan2016,Telgarsky2016}, y la universalidad se extiende a operadores
-no lineales~\cite{Chen1995,Lu2021}. Ninguno de ellos garantiza, sin embargo,
-que el descenso de gradiente encuentre la red.
+reducir de manera exponencial el tamaño de la red~\cite{Eldan2016,Telgarsky2016}, y la 
+universalidad se extiende a operadores no lineales~\cite{Chen1995,Lu2021}. Ninguno de 
+ellos garantiza, sin embargo, que el descenso de gradiente converja y 
+encuentre los parametros de una red.
 
-Para quien estudia análisis, el teorema muestra que Hahn--Banach, Riesz y Fourier
+    Para quien estudia análisis, el teorema muestra que Hahn--Banach, Riesz y Fourier
 bastan para responder una pregunta central del aprendizaje automático: qué
-funciones puede aproximar una red. El código
-público~\cite{DiazInfante2026codigo} permite repetir los ejemplos y explorar
-otras funciones.
+funciones puede aproximar una red. 

@@ -126,17 +126,17 @@ curva donde la función no es diferenciable. El código que genera cada figura y
 público~\cite{DiazInfante2026codigo}.
 
 %\paragraph{Resultados principales}
-    El primer lema muestra que las redes son densas si la activación es continua
-y discriminatoria (Lema~\ref{lem:densidad}); el segundo, que toda función
+    El primer lema muestra que las redes son densas si la función de activación es 
+continua y discriminatoria (Lema~\ref{lem:densidad}); el segundo, que toda función
 sigmoidal es discriminatoria (Lema~\ref{lem:sigmoides}). En los
-ejemplos, el descenso de gradiente encuentra una red precisa para la función 
-de Ricker tras \num{800} épocas (\cref{sec:ejemplo-sombrero}). Para la 
+ejemplos, el descenso de gradiente parametriza una red precisa para la función 
+de Ricker tras \num{800} épocas (\cref{sec:ejemplo-sombrero}). Para la función
 de Weierstrass, el error uniforme decae aproximadamente como 
 $N^{-\alpha}$, donde $\alpha$ es su exponente de Hölder. Reducir el error a 
 la mitad exige entonces multiplicar el número de neuronas por $2^{1/\alpha}$
-(\cref{sec:ejemplo-weierstrass}). Para la epidemia basta una red con
-$N=\num{512}$ neuronas, y la curva donde se concentra el error es el umbral de
-inmunidad de rebaño (\cref{sec:ejemplo-sir}).
+(\cref{sec:ejemplo-weierstrass}). Para la un modelo de epidemia tipo SIR
+basta una red con $N=\num{512}$ neuronas, y la curva donde se concentra
+el error es el umbral de inmunidad de rebaño (\cref{sec:ejemplo-sir}).
 
     La \cref{sec:contexto} presenta las redes neuronales, su notación y un
 ejemplo sencillo; la \cref{sec:cybenko} reúne los resultados preliminares y
