@@ -1,6 +1,6 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 28-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 21 páginas
+Estado al 28-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 20 páginas
 (rama `main-pdf`).
 
 ## Cómo retomar
