@@ -1,6 +1,6 @@
 # Pendientes — manuscrito Cybenko (SahuarUS)
 
-Estado al 23-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 21 páginas
+Estado al 28-dic-2026 (cierre de la revista: 15-ene-2027). PDF actual: 21 páginas
 (rama `main-pdf`).
 
 ## Cómo retomar
@@ -19,15 +19,19 @@ gh run list --limit 3         # ver el último build
 
 ## Para retomar (siguiente paso)
 
-1. **Secciones 2.3 y 2.4 (DP):** la lista de correcciones y un texto completo ya corregido están en
-   `notas/correcciones-2.3-2.4.md`. Falta que David Peña los apruebe y decida si el ejemplo termina
-   con una red entrenada y si 2.4 conserva su encabezado. No está aplicado en Overleaf.
-   `notas/borrador-2.2.tex` quedó en parte superado por la 2.2 actual: revisarlo contra Overleaf.
-2. **SDI, sin esperar a nadie:** confirmar el párrafo "Creación" de la declaración de IA, escribir los
-   agradecimientos y el financiamiento, y cotejar con el libro los números de Folland que faltan.
-3. **DP:** además del punto 1, escribir la Motivación (2.1) e indicar si usó IA en la sección 2.
-4. **DG:** revisar el párrafo nuevo de los preliminares e indicar si usó IA en la demostración.
-5. **Los tres:** revisar las Conclusiones. Luego, seguir con la lista "Pendiente" de abajo.
+1. **Ejemplo de juguete, 2.3 (DP):** su texto se borró en Overleaf (sincronizado el 25-dic) y solo queda
+   la primera oración. Preguntar a David Peña si lo está reescribiendo. El texto anterior está en git
+   (`git show 97a1f2c:src/tex/secciones/03-contexto/ejemplo-juguete.tex`) y una versión corregida, en
+   `notas/correcciones-2.3-2.4.md` (no aplicada). `notas/borrador-2.2.tex` quedó en parte superado por la
+   2.2 actual: revisarlo contra Overleaf.
+2. **Motivación, 2.1 (DP):** ya tiene texto (MNIST). Corregir acentos y cotejar dos datos con una fuente:
+   quién construyó MNIST (no parece haber sido la Oficina del Censo) y si sus imágenes son en escala de
+   grises, no 0 y 1.
+3. **Declaración de IA:** SDI confirmó el párrafo "Creación" el 28-dic y se quitó su `\todo`. Falta que DP y
+   DG digan si usaron otra herramienta de IA, si DG la usó en la demostración y DP en la sección 2.
+4. **DG:** revisar el párrafo nuevo de los preliminares.
+5. **SDI:** cotejar con el libro los números de Folland que faltan.
+6. **Los tres:** revisar las Conclusiones. Luego, seguir con la lista "Pendiente" de abajo.
 
 ## Estructura actual del artículo
 
@@ -35,7 +39,15 @@ Resumen estructurado (247 palabras; máximo 250) · 1 Introducción (págs. 2–
 2 Contexto (redes, notación, ejemplo de juguete) · 3 Teorema de Cybenko (preliminares y
 demostración) · 4 Ejemplos numéricos: 4.1 función de Ricker, 4.2 Weierstrass, 4.3 SIR
 (págs. 9–13) · 5 Conclusiones y discusión (borrador) · Declaración sobre el uso de IA (borrador) ·
-Agradecimientos (vacío) · Apéndice.
+Agradecimientos (proyecto CBF2023-2024-1358) · Apéndice.
+
+## Hecho el 28-dic (texto, en Overleaf)
+
+- **Agradecimientos** escritos: proyecto CBF2023-2024-1358 de SDI. La frase "Proyecto apoyado por el
+  Conahcyt en el año 2024" la exige el convenio C-373/2024 (cláusula décima primera): no quitarla.
+- Declaración de IA: quitado el `\todo` de "Creación".
+- Erratas corregidas en la introducción y las conclusiones, tras ediciones hechas en Overleaf. En esas
+  ediciones se quitó de las Conclusiones la oración que citaba el código; la cita sigue en la introducción.
 
 ## Hecho el 23-dic (texto, en Overleaf)
 
@@ -104,19 +116,18 @@ Agradecimientos (vacío) · Apéndice.
 ## Pendiente
 
 - [ ] **Revisar entre los tres el borrador de Conclusiones** (sección 5).
-- [ ] **Escribir** la Motivación (2.1) y los Agradecimientos: están vacíos.
-- [ ] **Corregir 2.3–2.4** (DP): ver "Para retomar", punto 1.
+- [ ] **Corregir la Motivación (2.1) y recuperar o reescribir 2.3** (DP): ver "Para retomar", puntos 1 y 2.
 - [ ] Que David González revise el párrafo nuevo de los preliminares.
 - [ ] **Declaración de diligencia sobre el uso de IA** (`secciones/07-diligencia-ia.tex`): resolver sus
-      cuatro `\todo`. Los tres: confirmar autoría de las ideas, confidencialidad, otras herramientas de
-      IA y la revisión final. DG: uso de IA en la demostración. DP: uso de IA en la sección 2.
+      tres `\todo`. DP y DG: confirmar el párrafo "Creación" (autoría de las ideas, confidencialidad, otras
+      herramientas de IA). Los tres: confirmar la revisión final. DG: uso de IA en la demostración. DP: uso de IA en la sección 2.
 - [ ] Preguntar a SahuarUS si tiene política o formato para declarar el uso de IA.
 - [ ] Quitar de Overleaf `figuras/loop-entrenamiento.pdf` (ya no se usa).
 - [ ] Locales sin seguimiento: `src/scripts/loop_entrenamiento.{tex,pdf}` (versión vieja de la
       figura 2) y `src/tex/main.pdf`; moverlos a `_to_delete/` si nadie los usa.
 - [ ] `notas/figura-loop/prueba-figura.tex`: su párrafo no tiene la redacción final de 2.2.
 - [ ] **Versión anónima para el envío** (la pide `src/tex/sahuarus.md`): sin autores, correos ni
-      ORCID, sin apellidos en el encabezado y sin la cita ni los enlaces al repositorio.
+      ORCID, sin apellidos en el encabezado, sin Agradecimientos y sin la cita ni los enlaces al repositorio.
 - [ ] Confirmar con SahuarUS que acepta el `.bst` modificado (DOI con enlace y en libros/misc);
       si no, revertir las 4 líneas de `format.doi`.
 - [ ] Encabezado de portada en la página donde empieza la bibliografía (pág. 14): quitarlo.
@@ -124,8 +135,7 @@ Agradecimientos (vacío) · Apéndice.
 - [ ] Ricker (1953): falta ver el original. Wang (2015, doi 10.1093/gji/ggu384) le atribuye
       $(1-\omega_p^2\tau^2/2)e^{-\omega_p^2\tau^2/4}$, que con $t=\omega_p\tau/\sqrt2$ es nuestra $\psi(t)$.
 - [ ] `\todo` abiertos en el texto: [DG] preliminares
-      y demostración (sección 3); [DG/DP] decidir si se usa el apéndice; [SDI] agradecimientos
-      y financiamiento. Los de la sección 4 se quitaron al reformatearla el 18-dic, pero su
+      y demostración (sección 3); [DG/DP] decidir si se usa el apéndice. Los de la sección 4 se quitaron al reformatearla el 18-dic, pero su
       redacción (sobre todo 4.1, Ricker) sigue pendiente de revisión por SDI/DP.
 - [ ] Que David González revise la cota C N^-alfa de la red escalera y la dimensión fractal.
 - [ ] Que David Peña revise la condensación de su sección 2 en la introducción.
