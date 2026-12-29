@@ -1,7 +1,7 @@
 %\paragraph{Tema y antecedentes}
     Un modelo de aprendizaje automático (\emph{machine learning}) reconstruye
-una función desconocida $f$ a partir de ejemplos $(x_m, f(x_m))$. Las redes
-neuronales pueden hacerlo con una familia de funciones conocida como
+una función desconocida $f$ a partir de ejemplos \textcolor{blue}{muestras} $(x_m, f(x_m))$. Las redes
+neuronales pueden hacerlo con una familia de funciones, conocida como
 \emph{redes superficiales}. Estas redes constan de una sola capa oculta con $N$ neuronas. Para fijar ideas, denotemos con $w_j\in\R^n$ y
 $\alpha_j,\theta_j\in\R$ los parámetros de la red, y con $\sigma$ una función
 sigmoidal: continua, con $\sigma(t)\to 1$ cuando $t\to\infty$ y
@@ -35,9 +35,9 @@ de diciembre de 2026).
 
 \paragraph{Estado del arte}
     En 1989, Hornik, Stinchcombe y White~\cite{Hornik1989} probaron que
-estas redes aproximan en medida cualquier función Borel-medible. No se puede
-pedir más: el límite uniforme de funciones continuas es continuo, así que las
-funciones discontinuas solo admiten aproximación en medida o en
+estas redes aproximan en medida cualquier función Borel-medible. (No se puede
+pedir más: el límite uniforme de funciones continuas es continuo, así que l) Las
+funciones discontinuas \textcolor{blue}{no admiten aproximación uniforme mediante funciones continuas, pero pueden aproximarse} (solo admiten aproximación) en medida o en
 $L^p(\mu)$~\cite{Hornik1991}. Leshno, Lin, Pinkus y
 Schocken~\cite{Leshno1993} mostraron después que, si $\sigma$ es localmente
 acotada y continua por pedazos, las redes de una capa oculta son universales
